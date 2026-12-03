@@ -50,11 +50,15 @@ public class PatientProfileView extends javax.swing.JFrame {
         txtAddress = new javax.swing.JTextField();
         lblEmail = new javax.swing.JLabel();
         txtEmail = new javax.swing.JTextField();
+        lblHealthIdTitle = new javax.swing.JLabel();
+        lblHealthId = new javax.swing.JLabel();
+        btnSave = new javax.swing.JButton();
 
         jLabel1.setText("jLabel1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Medica Hub - My Profile");
+        setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         pnlHeader.setBackground(new java.awt.Color(255, 255, 255));
@@ -93,33 +97,37 @@ public class PatientProfileView extends javax.swing.JFrame {
         btnProfile.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnProfile.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnProfile.addActionListener(this::btnProfileActionPerformed);
-        pnlSidebar.add(btnProfile, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 18, 186, 48));
+        pnlSidebar.add(btnProfile, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 250, 186, 48));
 
         btnHome.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         btnHome.setForeground(new java.awt.Color(11, 47, 51));
         btnHome.setText("Home");
+        btnHome.setFocusPainted(false);
         btnHome.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnHome.addActionListener(this::btnHomeActionPerformed);
-        pnlSidebar.add(btnHome, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 76, 186, 48));
+        pnlSidebar.add(btnHome, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 18, 186, 48));
 
         btnAppointments.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         btnAppointments.setForeground(new java.awt.Color(11, 47, 51));
         btnAppointments.setText("Appointments");
+        btnAppointments.setFocusPainted(false);
         btnAppointments.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        pnlSidebar.add(btnAppointments, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 134, 186, 48));
+        pnlSidebar.add(btnAppointments, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 76, 186, 48));
 
         btnMyHealth.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         btnMyHealth.setForeground(new java.awt.Color(11, 47, 51));
         btnMyHealth.setText("My Health");
+        btnMyHealth.setFocusPainted(false);
         btnMyHealth.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnMyHealth.addActionListener(this::btnMyHealthActionPerformed);
-        pnlSidebar.add(btnMyHealth, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 192, 186, 48));
+        pnlSidebar.add(btnMyHealth, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 134, 186, 48));
 
         btnBills.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         btnBills.setForeground(new java.awt.Color(11, 47, 51));
         btnBills.setText("Bills");
+        btnBills.setFocusPainted(false);
         btnBills.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        pnlSidebar.add(btnBills, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 250, 186, 48));
+        pnlSidebar.add(btnBills, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 192, 186, 48));
 
         getContentPane().add(pnlSidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 210, 640));
 
@@ -153,11 +161,11 @@ public class PatientProfileView extends javax.swing.JFrame {
         lblAddress.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         lblAddress.setForeground(new java.awt.Color(11, 47, 51));
         lblAddress.setText("Address");
-        pnlContent.add(lblAddress, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 178, 150, 26));
+        pnlContent.add(lblAddress, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 178, 150, 26));
 
         txtAddress.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         txtAddress.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(217, 230, 232), 1, true), javax.swing.BorderFactory.createEmptyBorder(0, 15, 0, 15)));
-        pnlContent.add(txtAddress, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 208, 360, 52));
+        pnlContent.add(txtAddress, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 208, 360, 52));
 
         lblEmail.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         lblEmail.setForeground(new java.awt.Color(11, 47, 51));
@@ -167,6 +175,24 @@ public class PatientProfileView extends javax.swing.JFrame {
         txtEmail.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         txtEmail.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(217, 230, 232), 1, true), javax.swing.BorderFactory.createEmptyBorder(0, 15, 0, 15)));
         pnlContent.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 210, 360, 52));
+
+        lblHealthIdTitle.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        lblHealthIdTitle.setForeground(new java.awt.Color(11, 47, 51));
+        lblHealthIdTitle.setText("Health ID");
+        pnlContent.add(lblHealthIdTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 284, 100, 30));
+
+        lblHealthId.setBackground(new java.awt.Color(232, 163, 61));
+        lblHealthId.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblHealthId.setForeground(new java.awt.Color(11, 47, 51));
+        lblHealthId.setText("  MH-0001");
+        lblHealthId.setOpaque(true);
+        pnlContent.add(lblHealthId, new org.netbeans.lib.awtextra.AbsoluteConstraints(132, 284, 90, 30));
+
+        btnSave.setBackground(new java.awt.Color(14, 124, 134));
+        btnSave.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnSave.setForeground(new java.awt.Color(255, 255, 255));
+        btnSave.setText("Save changes");
+        pnlContent.add(btnSave, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 334, 760, 52));
 
         getContentPane().add(pnlContent, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 70, 790, 640));
 
@@ -221,11 +247,14 @@ public class PatientProfileView extends javax.swing.JFrame {
     private javax.swing.JButton btnHome;
     private javax.swing.JButton btnMyHealth;
     private javax.swing.JButton btnProfile;
+    private javax.swing.JButton btnSave;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblAddress;
     private javax.swing.JLabel lblAppName;
     private javax.swing.JLabel lblAvatar;
     private javax.swing.JLabel lblEmail;
+    private javax.swing.JLabel lblHealthId;
+    private javax.swing.JLabel lblHealthIdTitle;
     private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblName;
     private javax.swing.JLabel lblPhone;
