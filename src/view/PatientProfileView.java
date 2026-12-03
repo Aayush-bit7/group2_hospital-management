@@ -39,11 +39,17 @@ public class PatientProfileView extends javax.swing.JFrame {
         btnHome = new javax.swing.JButton();
         btnAppointments = new javax.swing.JButton();
         btnMyHealth = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
+        btnBills = new javax.swing.JButton();
         pnlContent = new javax.swing.JPanel();
         lblTitle = new javax.swing.JLabel();
         lblName = new javax.swing.JLabel();
         txtName = new javax.swing.JTextField();
+        lblPhone = new javax.swing.JLabel();
+        txtPhone = new javax.swing.JTextField();
+        lblAddress = new javax.swing.JLabel();
+        txtAddress = new javax.swing.JTextField();
+        lblEmail = new javax.swing.JLabel();
+        txtEmail = new javax.swing.JTextField();
 
         jLabel1.setText("jLabel1");
 
@@ -109,11 +115,11 @@ public class PatientProfileView extends javax.swing.JFrame {
         btnMyHealth.addActionListener(this::btnMyHealthActionPerformed);
         pnlSidebar.add(btnMyHealth, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 192, 186, 48));
 
-        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(11, 47, 51));
-        jButton1.setText("Bills");
-        jButton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        pnlSidebar.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 250, 186, 48));
+        btnBills.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        btnBills.setForeground(new java.awt.Color(11, 47, 51));
+        btnBills.setText("Bills");
+        btnBills.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        pnlSidebar.add(btnBills, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 250, 186, 48));
 
         getContentPane().add(pnlSidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 210, 640));
 
@@ -134,6 +140,34 @@ public class PatientProfileView extends javax.swing.JFrame {
         txtName.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(217, 230, 232), 1, true), javax.swing.BorderFactory.createEmptyBorder(0, 15, 0, 15)));
         pnlContent.add(txtName, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 360, 52));
 
+        lblPhone.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblPhone.setForeground(new java.awt.Color(11, 47, 51));
+        lblPhone.setText("Phone");
+        pnlContent.add(lblPhone, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 90, 150, 26));
+
+        txtPhone.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        txtPhone.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(217, 230, 232), 1, true), javax.swing.BorderFactory.createEmptyBorder(0, 15, 0, 15)));
+        txtPhone.addActionListener(this::txtPhoneActionPerformed);
+        pnlContent.add(txtPhone, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 120, 360, 52));
+
+        lblAddress.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblAddress.setForeground(new java.awt.Color(11, 47, 51));
+        lblAddress.setText("Address");
+        pnlContent.add(lblAddress, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 178, 150, 26));
+
+        txtAddress.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        txtAddress.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(217, 230, 232), 1, true), javax.swing.BorderFactory.createEmptyBorder(0, 15, 0, 15)));
+        pnlContent.add(txtAddress, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 208, 360, 52));
+
+        lblEmail.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblEmail.setForeground(new java.awt.Color(11, 47, 51));
+        lblEmail.setText("Email");
+        pnlContent.add(lblEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 180, 150, 26));
+
+        txtEmail.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        txtEmail.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(217, 230, 232), 1, true), javax.swing.BorderFactory.createEmptyBorder(0, 15, 0, 15)));
+        pnlContent.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 210, 360, 52));
+
         getContentPane().add(pnlContent, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 70, 790, 640));
 
         setSize(new java.awt.Dimension(1016, 719));
@@ -151,6 +185,10 @@ public class PatientProfileView extends javax.swing.JFrame {
     private void btnHomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHomeActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnHomeActionPerformed
+
+    private void txtPhoneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPhoneActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtPhoneActionPerformed
 
     /**
      * @param args the command line arguments
@@ -179,20 +217,26 @@ public class PatientProfileView extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAppointments;
+    private javax.swing.JButton btnBills;
     private javax.swing.JButton btnHome;
     private javax.swing.JButton btnMyHealth;
     private javax.swing.JButton btnProfile;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel lblAddress;
     private javax.swing.JLabel lblAppName;
     private javax.swing.JLabel lblAvatar;
+    private javax.swing.JLabel lblEmail;
     private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblName;
+    private javax.swing.JLabel lblPhone;
     private javax.swing.JLabel lblTitle;
     private javax.swing.JLabel lblUserName;
     private javax.swing.JPanel pnlContent;
     private javax.swing.JPanel pnlHeader;
     private javax.swing.JPanel pnlSidebar;
+    private javax.swing.JTextField txtAddress;
+    private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtName;
+    private javax.swing.JTextField txtPhone;
     // End of variables declaration//GEN-END:variables
 }
