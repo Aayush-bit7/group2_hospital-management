@@ -40,6 +40,7 @@ public class PatientProfileView extends javax.swing.JFrame {
         btnAppointments = new javax.swing.JButton();
         btnMyHealth = new javax.swing.JButton();
         btnBills = new javax.swing.JButton();
+        btnLogout = new javax.swing.JButton();
         pnlContent = new javax.swing.JPanel();
         lblTitle = new javax.swing.JLabel();
         lblName = new javax.swing.JLabel();
@@ -128,6 +129,15 @@ public class PatientProfileView extends javax.swing.JFrame {
         btnBills.setFocusPainted(false);
         btnBills.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         pnlSidebar.add(btnBills, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 192, 186, 48));
+
+        btnLogout.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnLogout.setForeground(new java.awt.Color(232, 163, 61));
+        btnLogout.setText("Logout");
+        btnLogout.setToolTipText("Log out of Medica Hub");
+        btnLogout.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnLogout.setFocusPainted(false);
+        btnLogout.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        pnlSidebar.add(btnLogout, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 540, 186, 48));
 
         getContentPane().add(pnlSidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 210, 640));
 
@@ -245,6 +255,7 @@ public class PatientProfileView extends javax.swing.JFrame {
     private javax.swing.JButton btnAppointments;
     private javax.swing.JButton btnBills;
     private javax.swing.JButton btnHome;
+    private javax.swing.JButton btnLogout;
     private javax.swing.JButton btnMyHealth;
     private javax.swing.JButton btnProfile;
     private javax.swing.JButton btnSave;
