@@ -31,5 +31,15 @@ public class MySqlConnection implements DatabaseConnection {
         }
         return null ;
     }
-    
+        @Override
+    public void closeConnection(Connection conn) {
+        try {
+            if (conn != null && !conn.isClosed()) {
+                conn.close();
+                System.out.println("Connection closed");
+            }
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
     }
