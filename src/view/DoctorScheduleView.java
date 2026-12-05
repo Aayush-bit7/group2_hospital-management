@@ -29,10 +29,15 @@ public class DoctorScheduleView extends javax.swing.JFrame {
     private void initComponents() {
 
         pnlHeader = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        lblLogo = new javax.swing.JLabel();
         lblAppName = new javax.swing.JLabel();
         lblAvatar = new javax.swing.JLabel();
         lblUserName = new javax.swing.JLabel();
+        pnlSidebar = new javax.swing.JPanel();
+        btnSchedule = new javax.swing.JButton();
+        btnPatients = new javax.swing.JButton();
+        btnAppointments = new javax.swing.JButton();
+        btnLogout = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Medica Hub - Doctor Schedule");
@@ -43,9 +48,9 @@ public class DoctorScheduleView extends javax.swing.JFrame {
         pnlHeader.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(217, 230, 232)));
         pnlHeader.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
-        jLabel1.setText("jLabel1");
-        pnlHeader.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 11, 48, 48));
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
+        lblLogo.setText("jLabel1");
+        pnlHeader.add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 11, 48, 48));
 
         lblAppName.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
         lblAppName.setForeground(new java.awt.Color(11, 47, 51));
@@ -55,6 +60,7 @@ public class DoctorScheduleView extends javax.swing.JFrame {
         lblAvatar.setBackground(new java.awt.Color(14, 124, 134));
         lblAvatar.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblAvatar.setForeground(new java.awt.Color(255, 255, 255));
+        lblAvatar.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lblAvatar.setText("   D");
         lblAvatar.setOpaque(true);
         pnlHeader.add(lblAvatar, new org.netbeans.lib.awtextra.AbsoluteConstraints(820, 15, 40, 40));
@@ -66,9 +72,51 @@ public class DoctorScheduleView extends javax.swing.JFrame {
 
         getContentPane().add(pnlHeader, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1000, 70));
 
+        pnlSidebar.setBackground(new java.awt.Color(255, 255, 255));
+        pnlSidebar.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 0, 1, new java.awt.Color(217, 230, 232)));
+        pnlSidebar.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnSchedule.setBackground(new java.awt.Color(14, 124, 134));
+        btnSchedule.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        btnSchedule.setForeground(new java.awt.Color(255, 255, 255));
+        btnSchedule.setText("Schedule");
+        btnSchedule.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnSchedule.setFocusPainted(false);
+        btnSchedule.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        pnlSidebar.add(btnSchedule, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 76, 186, 48));
+
+        btnPatients.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        btnPatients.setForeground(new java.awt.Color(11, 47, 51));
+        btnPatients.setText("Patients");
+        btnPatients.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnPatients.setFocusPainted(false);
+        btnPatients.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        pnlSidebar.add(btnPatients, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 134, 186, 48));
+
+        btnAppointments.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        btnAppointments.setForeground(new java.awt.Color(11, 47, 51));
+        btnAppointments.setText("Appointments");
+        btnAppointments.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnAppointments.setFocusPainted(false);
+        btnAppointments.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        pnlSidebar.add(btnAppointments, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 18, 186, 48));
+
+        btnLogout.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnLogout.setForeground(new java.awt.Color(232, 163, 61));
+        btnLogout.setText("Logout");
+        btnLogout.setToolTipText("Log out of Medica Hub");
+        btnLogout.addActionListener(this::btnLogoutActionPerformed);
+        pnlSidebar.add(btnLogout, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 540, 186, 48));
+
+        getContentPane().add(pnlSidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 210, 640));
+
         setSize(new java.awt.Dimension(1016, 719));
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnLogoutActionPerformed
 
     /**
      * @param args the command line arguments
@@ -96,10 +144,15 @@ public class DoctorScheduleView extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JButton btnAppointments;
+    private javax.swing.JButton btnLogout;
+    private javax.swing.JButton btnPatients;
+    private javax.swing.JButton btnSchedule;
     private javax.swing.JLabel lblAppName;
     private javax.swing.JLabel lblAvatar;
+    private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblUserName;
     private javax.swing.JPanel pnlHeader;
+    private javax.swing.JPanel pnlSidebar;
     // End of variables declaration//GEN-END:variables
 }
