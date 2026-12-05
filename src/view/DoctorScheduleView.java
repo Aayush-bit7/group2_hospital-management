@@ -38,6 +38,22 @@ public class DoctorScheduleView extends javax.swing.JFrame {
         btnPatients = new javax.swing.JButton();
         btnAppointments = new javax.swing.JButton();
         btnLogout = new javax.swing.JButton();
+        pnlContent = new javax.swing.JPanel();
+        lblTitle = new javax.swing.JLabel();
+        tglFri = new javax.swing.JToggleButton();
+        tglSat = new javax.swing.JToggleButton();
+        tglMon = new javax.swing.JToggleButton();
+        tglTue = new javax.swing.JToggleButton();
+        tglWed = new javax.swing.JToggleButton();
+        tglThu = new javax.swing.JToggleButton();
+        tglSun = new javax.swing.JToggleButton();
+        lblShiftEnd = new javax.swing.JLabel();
+        txtShiftEnd = new javax.swing.JTextField();
+        lblLeaveDate = new javax.swing.JLabel();
+        txtLeaveDate = new javax.swing.JTextField();
+        lblShiftStart = new javax.swing.JLabel();
+        txtShiftStart = new javax.swing.JTextField();
+        btnSaveSchedule = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Medica Hub - Doctor Schedule");
@@ -110,6 +126,110 @@ public class DoctorScheduleView extends javax.swing.JFrame {
 
         getContentPane().add(pnlSidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 210, 640));
 
+        pnlContent.setBackground(new java.awt.Color(244, 248, 249));
+        pnlContent.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
+        lblTitle.setForeground(new java.awt.Color(11, 47, 51));
+        lblTitle.setText("My schedule");
+        pnlContent.add(lblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 400, 40));
+
+        tglFri.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        tglFri.setForeground(new java.awt.Color(11, 47, 51));
+        tglFri.setSelected(true);
+        tglFri.setText("Fri");
+        tglFri.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        tglFri.setFocusPainted(false);
+        pnlContent.add(tglFri, new org.netbeans.lib.awtextra.AbsoluteConstraints(565, 85, 96, 46));
+
+        tglSat.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        tglSat.setForeground(new java.awt.Color(11, 47, 51));
+        tglSat.setText("Sat");
+        tglSat.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        tglSat.setFocusPainted(false);
+        pnlContent.add(tglSat, new org.netbeans.lib.awtextra.AbsoluteConstraints(674, 85, 96, 46));
+
+        tglMon.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        tglMon.setForeground(new java.awt.Color(11, 47, 51));
+        tglMon.setSelected(true);
+        tglMon.setText("Mon");
+        tglMon.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        tglMon.setFocusPainted(false);
+        pnlContent.add(tglMon, new org.netbeans.lib.awtextra.AbsoluteConstraints(129, 85, 96, 46));
+
+        tglTue.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        tglTue.setForeground(new java.awt.Color(11, 47, 51));
+        tglTue.setSelected(true);
+        tglTue.setText("Tue");
+        tglTue.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        tglTue.setFocusPainted(false);
+        pnlContent.add(tglTue, new org.netbeans.lib.awtextra.AbsoluteConstraints(238, 85, 96, 46));
+
+        tglWed.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        tglWed.setForeground(new java.awt.Color(11, 47, 51));
+        tglWed.setSelected(true);
+        tglWed.setText("Wed");
+        tglWed.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        tglWed.setFocusPainted(false);
+        pnlContent.add(tglWed, new org.netbeans.lib.awtextra.AbsoluteConstraints(347, 85, 96, 46));
+
+        tglThu.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        tglThu.setForeground(new java.awt.Color(11, 47, 51));
+        tglThu.setSelected(true);
+        tglThu.setText("Thu");
+        tglThu.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        tglThu.setFocusPainted(false);
+        pnlContent.add(tglThu, new org.netbeans.lib.awtextra.AbsoluteConstraints(456, 85, 96, 46));
+
+        tglSun.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        tglSun.setForeground(new java.awt.Color(11, 47, 51));
+        tglSun.setText("Sun");
+        tglSun.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        tglSun.setFocusPainted(false);
+        pnlContent.add(tglSun, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 85, 96, 46));
+
+        lblShiftEnd.setFont(new java.awt.Font("Segoe UI", 1, 17)); // NOI18N
+        lblShiftEnd.setForeground(new java.awt.Color(11, 47, 51));
+        lblShiftEnd.setText("Shift end");
+        pnlContent.add(lblShiftEnd, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 150, 360, 26));
+
+        txtShiftEnd.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        txtShiftEnd.setText("16:00");
+        txtShiftEnd.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(217, 230, 232), 1, true), javax.swing.BorderFactory.createEmptyBorder(0, 15, 0, 15)));
+        pnlContent.add(txtShiftEnd, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 180, 360, 52));
+
+        lblLeaveDate.setFont(new java.awt.Font("Segoe UI", 1, 17)); // NOI18N
+        lblLeaveDate.setForeground(new java.awt.Color(11, 47, 51));
+        lblLeaveDate.setText("Leave date");
+        pnlContent.add(lblLeaveDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, 750, 52));
+
+        txtLeaveDate.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        txtLeaveDate.setText("20 Nov 2026");
+        txtLeaveDate.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(217, 230, 232), 1, true), javax.swing.BorderFactory.createEmptyBorder(0, 15, 0, 15)));
+        txtLeaveDate.addActionListener(this::txtLeaveDateActionPerformed);
+        pnlContent.add(txtLeaveDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 300, 750, 52));
+
+        lblShiftStart.setFont(new java.awt.Font("Segoe UI", 1, 17)); // NOI18N
+        lblShiftStart.setForeground(new java.awt.Color(11, 47, 51));
+        lblShiftStart.setText("Shift start");
+        pnlContent.add(lblShiftStart, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, 360, 26));
+
+        txtShiftStart.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        txtShiftStart.setText("09:00");
+        txtShiftStart.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(217, 230, 232), 1, true), javax.swing.BorderFactory.createEmptyBorder(0, 15, 0, 15)));
+        pnlContent.add(txtShiftStart, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 180, 360, 52));
+
+        btnSaveSchedule.setBackground(new java.awt.Color(14, 124, 134));
+        btnSaveSchedule.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnSaveSchedule.setForeground(new java.awt.Color(255, 255, 255));
+        btnSaveSchedule.setText("Save schedule");
+        btnSaveSchedule.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnSaveSchedule.setFocusPainted(false);
+        btnSaveSchedule.addActionListener(this::btnSaveScheduleActionPerformed);
+        pnlContent.add(btnSaveSchedule, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 370, 750, 52));
+
+        getContentPane().add(pnlContent, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 70, 790, 640));
+
         setSize(new java.awt.Dimension(1016, 719));
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
@@ -117,6 +237,14 @@ public class DoctorScheduleView extends javax.swing.JFrame {
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnLogoutActionPerformed
+
+    private void txtLeaveDateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtLeaveDateActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtLeaveDateActionPerformed
+
+    private void btnSaveScheduleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveScheduleActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSaveScheduleActionPerformed
 
     /**
      * @param args the command line arguments
@@ -147,12 +275,28 @@ public class DoctorScheduleView extends javax.swing.JFrame {
     private javax.swing.JButton btnAppointments;
     private javax.swing.JButton btnLogout;
     private javax.swing.JButton btnPatients;
+    private javax.swing.JButton btnSaveSchedule;
     private javax.swing.JButton btnSchedule;
     private javax.swing.JLabel lblAppName;
     private javax.swing.JLabel lblAvatar;
+    private javax.swing.JLabel lblLeaveDate;
     private javax.swing.JLabel lblLogo;
+    private javax.swing.JLabel lblShiftEnd;
+    private javax.swing.JLabel lblShiftStart;
+    private javax.swing.JLabel lblTitle;
     private javax.swing.JLabel lblUserName;
+    private javax.swing.JPanel pnlContent;
     private javax.swing.JPanel pnlHeader;
     private javax.swing.JPanel pnlSidebar;
+    private javax.swing.JToggleButton tglFri;
+    private javax.swing.JToggleButton tglMon;
+    private javax.swing.JToggleButton tglSat;
+    private javax.swing.JToggleButton tglSun;
+    private javax.swing.JToggleButton tglThu;
+    private javax.swing.JToggleButton tglTue;
+    private javax.swing.JToggleButton tglWed;
+    private javax.swing.JTextField txtLeaveDate;
+    private javax.swing.JTextField txtShiftEnd;
+    private javax.swing.JTextField txtShiftStart;
     // End of variables declaration//GEN-END:variables
 }
