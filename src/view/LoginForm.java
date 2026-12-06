@@ -28,6 +28,7 @@ public class LoginForm extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        buttonGroup1 = new javax.swing.ButtonGroup();
         pnlHeader = new javax.swing.JPanel();
         lblNameMedicaHub = new javax.swing.JLabel();
         lblHome = new javax.swing.JLabel();
@@ -50,9 +51,15 @@ public class LoginForm extends javax.swing.JFrame {
         txtPassword = new javax.swing.JPasswordField();
         btnLogin = new javax.swing.JButton();
         lblRegister = new javax.swing.JLabel();
+        lblLoginAs = new javax.swing.JLabel();
+        lblSubtitle = new javax.swing.JLabel();
+        tglPatient = new javax.swing.JToggleButton();
+        tglDoctor = new javax.swing.JToggleButton();
+        tglReception = new javax.swing.JToggleButton();
+        lblForgot = new javax.swing.JLabel();
+        tglAdmin = new javax.swing.JToggleButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(1016, 719));
         setResizable(false);
 
         pnlHeader.setBackground(new java.awt.Color(255, 255, 255));
@@ -192,7 +199,7 @@ public class LoginForm extends javax.swing.JFrame {
         pnlCard.setBackground(new java.awt.Color(255, 255, 255));
         pnlCard.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(213, 227, 230)));
 
-        lblTitle.setFont(new java.awt.Font("Helvetica Neue", 1, 30)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Helvetica Neue", 1, 27)); // NOI18N
         lblTitle.setText("Login");
 
         lblEmail.setFont(new java.awt.Font("Helvetica Neue", 0, 20)); // NOI18N
@@ -221,43 +228,94 @@ public class LoginForm extends javax.swing.JFrame {
         lblRegister.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
         lblRegister.setText("<html>Don't have an account? <font color='#2F6F7A'><b>Register</b></font></html>");
 
+        lblLoginAs.setFont(new java.awt.Font("Helvetica Neue", 0, 20)); // NOI18N
+        lblLoginAs.setText("Login as ");
+
+        lblSubtitle.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        lblSubtitle.setForeground(new java.awt.Color(91, 113, 120));
+        lblSubtitle.setText("Sign in to access your Medica Hub account.");
+
+        buttonGroup1.add(tglPatient);
+        tglPatient.setSelected(true);
+        tglPatient.setText("Patient");
+        tglPatient.addActionListener(this::tglPatientActionPerformed);
+
+        buttonGroup1.add(tglDoctor);
+        tglDoctor.setText("Doctor");
+
+        buttonGroup1.add(tglReception);
+        tglReception.setText("Reception");
+        tglReception.addActionListener(this::tglReceptionActionPerformed);
+
+        lblForgot.setForeground(new java.awt.Color(47, 111, 122));
+        lblForgot.setText("Forgot password?");
+
+        buttonGroup1.add(tglAdmin);
+        tglAdmin.setText("Admin");
+
         javax.swing.GroupLayout pnlCardLayout = new javax.swing.GroupLayout(pnlCard);
         pnlCard.setLayout(pnlCardLayout);
         pnlCardLayout.setHorizontalGroup(
             pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlCardLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblRegister, javax.swing.GroupLayout.PREFERRED_SIZE, 232, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(101, 101, 101))
             .addGroup(pnlCardLayout.createSequentialGroup()
                 .addGap(36, 36, 36)
-                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(txtPassword)
-                    .addComponent(lblPassword)
-                    .addComponent(txtEmail, javax.swing.GroupLayout.DEFAULT_SIZE, 368, Short.MAX_VALUE)
-                    .addComponent(lblEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnLogin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlCardLayout.createSequentialGroup()
-                .addContainerGap(104, Short.MAX_VALUE)
-                .addComponent(lblRegister, javax.swing.GroupLayout.PREFERRED_SIZE, 232, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(99, 99, 99))
+                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(pnlCardLayout.createSequentialGroup()
+                        .addComponent(tglPatient, javax.swing.GroupLayout.DEFAULT_SIZE, 88, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(tglDoctor, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(tglReception)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(tglAdmin, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtEmail, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnLogin, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlCardLayout.createSequentialGroup()
+                        .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(lblSubtitle, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblLoginAs, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblPassword, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblTitle, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblEmail, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblForgot, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(txtPassword))
+                .addGap(29, 29, 29))
         );
         pnlCardLayout.setVerticalGroup(
             pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlCardLayout.createSequentialGroup()
-                .addGap(32, 32, 32)
+                .addGap(15, 15, 15)
                 .addComponent(lblTitle)
-                .addGap(30, 30, 30)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblSubtitle)
+                .addGap(18, 18, 18)
+                .addComponent(lblLoginAs, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(tglPatient)
+                    .addComponent(tglDoctor)
+                    .addComponent(tglReception)
+                    .addComponent(tglAdmin))
+                .addGap(24, 24, 24)
                 .addComponent(lblEmail)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(16, 16, 16)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 9, Short.MAX_VALUE)
                 .addComponent(lblPassword)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 39, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblForgot)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(lblRegister, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(67, 67, 67))
+                .addGap(24, 24, 24)
+                .addComponent(lblRegister, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(22, 22, 22))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -279,9 +337,9 @@ public class LoginForm extends javax.swing.JFrame {
                 .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(53, 53, 53)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(pnlLeft, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(pnlCard, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 44, Short.MAX_VALUE)
+                    .addComponent(pnlCard, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(pnlLeft, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
                 .addComponent(pnlFooter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -303,6 +361,14 @@ public class LoginForm extends javax.swing.JFrame {
     private void txtEmailFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusGained
         // TODO add your handling code here:
     }//GEN-LAST:event_txtEmailFocusGained
+
+    private void tglPatientActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tglPatientActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tglPatientActionPerformed
+
+    private void tglReceptionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tglReceptionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tglReceptionActionPerformed
 
     /**
      * @param args the command line arguments
@@ -331,17 +397,21 @@ public class LoginForm extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLogin;
+    private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblAbout;
     private javax.swing.JLabel lblContactUs;
     private javax.swing.JLabel lblCopyright;
     private javax.swing.JLabel lblEmail;
+    private javax.swing.JLabel lblForgot;
     private javax.swing.JLabel lblHome;
     private javax.swing.JLabel lblIllustration;
+    private javax.swing.JLabel lblLoginAs;
     private javax.swing.JLabel lblNameMedicaHub;
     private javax.swing.JLabel lblPassword;
     private javax.swing.JLabel lblPrivacyPolicy;
     private javax.swing.JLabel lblRegister;
+    private javax.swing.JLabel lblSubtitle;
     private javax.swing.JLabel lblTermsAndServices;
     private javax.swing.JLabel lblTitle;
     private javax.swing.JLabel lblWelcome;
@@ -350,6 +420,10 @@ public class LoginForm extends javax.swing.JFrame {
     private javax.swing.JPanel pnlFooter;
     private javax.swing.JPanel pnlHeader;
     private javax.swing.JPanel pnlLeft;
+    private javax.swing.JToggleButton tglAdmin;
+    private javax.swing.JToggleButton tglDoctor;
+    private javax.swing.JToggleButton tglPatient;
+    private javax.swing.JToggleButton tglReception;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JPasswordField txtPassword;
     // End of variables declaration//GEN-END:variables
@@ -374,5 +448,11 @@ public void addLoginListener(java.awt.event.ActionListener listener) {
      */
     public javax.swing.JTextField getPasswordField() {
         return txtPassword;
+    }
+        public void addRoleListener(java.awt.event.ActionListener listener) {
+        tglPatient.addActionListener(listener);
+        tglDoctor.addActionListener(listener);
+        tglReception.addActionListener(listener);
+        tglAdmin.addActionListener(listener);
     }
 } 

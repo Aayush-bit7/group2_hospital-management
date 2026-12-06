@@ -19,11 +19,13 @@ public class LoginController {
 
     private final UserDao userDao = new UserDao();
     private final LoginForm loginView;
+    private String selectedRole = "Patient";
 
     public LoginController(LoginForm loginView) {
         this.loginView = loginView;
         loginView.addLoginListener(new LoginListener());
         loginView.addRegisterLinkListener(new RegisterLinkListener());
+        loginView.addRoleListener(new RoleListener());
     }
 
     public void open() {
@@ -40,6 +42,7 @@ public class LoginController {
         public void actionPerformed(ActionEvent e) {
             String email = loginView.getEmailField().getText().trim();
             String password = loginView.getPasswordField().getText();
+            String role = selectedRole;
 
             if (email.isEmpty() || password.isEmpty()) {
                 JOptionPane.showMessageDialog(loginView, "Please enter email and password.");
@@ -47,13 +50,16 @@ public class LoginController {
             }
 
             Userdata user = userDao.login(email, password);
-            if (user != null) {
-                JOptionPane.showMessageDialog(loginView,
-                        "Welcome, " + user.getFullName() + " (" + user.getRole() + ")");
-                // Later: open the dashboard here, then call close();
-            } else {
+            if (user == null) {
                 JOptionPane.showMessageDialog(loginView, "Invalid email or password.",
                         "Login failed", JOptionPane.ERROR_MESSAGE);
+            } else if (!user.getRole().equalsIgnoreCase(role)) {
+                JOptionPane.showMessageDialog(loginView, "This is not a " + role + " account.",
+                        "Login failed", JOptionPane.ERROR_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(loginView,
+                        "Welcome, " + user.getFullName() + " (" + user.getRole() + ")");
+                // Later: open the dashboard for this role, then close();
             }
         }
     }
@@ -65,6 +71,14 @@ public class LoginController {
             RegisterController registerController = new RegisterController(new RegisterForm());
             registerController.open();
             close();
+        }
+    }
+
+    // Runs when Patient / Doctor / Reception / Admin is clicked
+    class RoleListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            selectedRole = e.getActionCommand();
         }
     }
 }
