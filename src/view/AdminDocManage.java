@@ -77,13 +77,13 @@ public class AdminDocManage extends javax.swing.JFrame {
         title.setForeground(new java.awt.Color(11, 47, 51));
         title.setText("Medica Hub");
         title.setBorder(null);
-        jPanel2.add(title, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 20, -1, -1));
+        jPanel2.add(title, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 10, 160, 50));
 
         Admintitle.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
         Admintitle.setForeground(new java.awt.Color(11, 47, 51));
         Admintitle.setText("Admin");
         Admintitle.setBorder(null);
-        jPanel2.add(Admintitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(950, 20, -1, -1));
+        jPanel2.add(Admintitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(932, 20, 70, 30));
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1020, 70));
 
