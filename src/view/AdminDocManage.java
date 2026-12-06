@@ -30,16 +30,16 @@ public class AdminDocManage extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
-        jToggleButton1 = new javax.swing.JToggleButton();
-        jToggleButton2 = new javax.swing.JToggleButton();
+        title = new javax.swing.JButton();
+        Admintitle = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
-        jButton7 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
+        Dashbutton = new javax.swing.JButton();
+        doctorsbutton = new javax.swing.JButton();
+        appointmentButton = new javax.swing.JButton();
+        morebutton = new javax.swing.JButton();
+        medicinesbutton = new javax.swing.JButton();
+        billingbuttons = new javax.swing.JButton();
+        logoutbutton = new javax.swing.JButton();
         jTextField1 = new javax.swing.JTextField();
         jPanel4 = new javax.swing.JPanel();
         jTextField4 = new javax.swing.JTextField();
@@ -54,9 +54,9 @@ public class AdminDocManage extends javax.swing.JFrame {
         jTextField12 = new javax.swing.JTextField();
         jTextField13 = new javax.swing.JTextField();
         jTextField14 = new javax.swing.JTextField();
-        jButton8 = new javax.swing.JButton();
-        jButton9 = new javax.swing.JButton();
-        jButton10 = new javax.swing.JButton();
+        clearbutton = new javax.swing.JButton();
+        updatebutton = new javax.swing.JButton();
+        addbutton = new javax.swing.JButton();
         jComboBox1 = new javax.swing.JComboBox<>();
         scrollPane1 = new java.awt.ScrollPane();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -73,74 +73,73 @@ public class AdminDocManage extends javax.swing.JFrame {
         jPanel2.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(217, 230, 232)));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jToggleButton1.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
-        jToggleButton1.setForeground(new java.awt.Color(11, 47, 51));
-        jToggleButton1.setText("Medica Hub");
-        jToggleButton1.setBorder(null);
-        jToggleButton1.addActionListener(this::jToggleButton1ActionPerformed);
-        jPanel2.add(jToggleButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(54, 14, 144, 37));
+        title.setFont(new java.awt.Font("Helvetica Neue", 1, 24)); // NOI18N
+        title.setForeground(new java.awt.Color(11, 47, 51));
+        title.setText("Medica Hub");
+        title.setBorder(null);
+        jPanel2.add(title, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 20, -1, -1));
 
-        jToggleButton2.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jToggleButton2.setForeground(new java.awt.Color(11, 47, 51));
-        jToggleButton2.setText("Admin");
-        jToggleButton2.setBorder(null);
-        jPanel2.add(jToggleButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(929, 6, 85, 57));
+        Admintitle.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        Admintitle.setForeground(new java.awt.Color(11, 47, 51));
+        Admintitle.setText("Admin");
+        Admintitle.setBorder(null);
+        jPanel2.add(Admintitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(950, 20, -1, -1));
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1020, 70));
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jButton1.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(11, 47, 51));
-        jButton1.setText("Dashboard");
-        jButton1.setBorder(null);
-        jButton1.addActionListener(this::jButton1ActionPerformed);
-        jPanel3.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 186, 48));
+        Dashbutton.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        Dashbutton.setForeground(new java.awt.Color(11, 47, 51));
+        Dashbutton.setText("Dashboard");
+        Dashbutton.setBorder(null);
+        Dashbutton.addActionListener(this::DashbuttonActionPerformed);
+        jPanel3.add(Dashbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 186, 48));
 
-        jButton2.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(11, 47, 51));
-        jButton2.setText("Doctors");
-        jButton2.setBorder(null);
-        jButton2.addActionListener(this::jButton2ActionPerformed);
-        jPanel3.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, 186, 48));
+        doctorsbutton.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        doctorsbutton.setForeground(new java.awt.Color(11, 47, 51));
+        doctorsbutton.setText("Doctors");
+        doctorsbutton.setBorder(null);
+        doctorsbutton.addActionListener(this::doctorsbuttonActionPerformed);
+        jPanel3.add(doctorsbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, 186, 48));
 
-        jButton3.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jButton3.setForeground(new java.awt.Color(11, 47, 51));
-        jButton3.setText("Appointments");
-        jButton3.setBorder(null);
-        jButton3.addActionListener(this::jButton3ActionPerformed);
-        jPanel3.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 186, 48));
+        appointmentButton.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        appointmentButton.setForeground(new java.awt.Color(11, 47, 51));
+        appointmentButton.setText("Appointments");
+        appointmentButton.setBorder(null);
+        appointmentButton.addActionListener(this::appointmentButtonActionPerformed);
+        jPanel3.add(appointmentButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 186, 48));
 
-        jButton5.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jButton5.setForeground(new java.awt.Color(11, 47, 51));
-        jButton5.setText("More");
-        jButton5.setToolTipText("");
-        jButton5.setBorder(null);
-        jButton5.addActionListener(this::jButton5ActionPerformed);
-        jPanel3.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 290, 186, 50));
+        morebutton.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        morebutton.setForeground(new java.awt.Color(11, 47, 51));
+        morebutton.setText("More");
+        morebutton.setToolTipText("");
+        morebutton.setBorder(null);
+        morebutton.addActionListener(this::morebuttonActionPerformed);
+        jPanel3.add(morebutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 290, 186, 50));
 
-        jButton6.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jButton6.setForeground(new java.awt.Color(11, 47, 51));
-        jButton6.setText("Medicines");
-        jButton6.setBorder(null);
-        jButton6.addActionListener(this::jButton6ActionPerformed);
-        jPanel3.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 170, 186, 50));
+        medicinesbutton.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        medicinesbutton.setForeground(new java.awt.Color(11, 47, 51));
+        medicinesbutton.setText("Medicines");
+        medicinesbutton.setBorder(null);
+        medicinesbutton.addActionListener(this::medicinesbuttonActionPerformed);
+        jPanel3.add(medicinesbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 170, 186, 50));
 
-        jButton7.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jButton7.setForeground(new java.awt.Color(11, 47, 51));
-        jButton7.setText("Billing");
-        jButton7.setBorder(null);
-        jButton7.addActionListener(this::jButton7ActionPerformed);
-        jPanel3.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 230, 186, 50));
+        billingbuttons.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        billingbuttons.setForeground(new java.awt.Color(11, 47, 51));
+        billingbuttons.setText("Billing");
+        billingbuttons.setBorder(null);
+        billingbuttons.addActionListener(this::billingbuttonsActionPerformed);
+        jPanel3.add(billingbuttons, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 230, 186, 50));
 
-        jButton4.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
-        jButton4.setForeground(new java.awt.Color(224, 160, 48));
-        jButton4.setText("[-> Logout");
-        jButton4.setBorder(null);
-        jButton4.setName(""); // NOI18N
-        jButton4.addActionListener(this::jButton4ActionPerformed);
-        jPanel3.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 590, 150, 50));
+        logoutbutton.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+        logoutbutton.setForeground(new java.awt.Color(224, 160, 48));
+        logoutbutton.setText("[-> Logout");
+        logoutbutton.setBorder(null);
+        logoutbutton.setName(""); // NOI18N
+        logoutbutton.addActionListener(this::logoutbuttonActionPerformed);
+        jPanel3.add(logoutbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 590, 150, 50));
 
         jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 210, 650));
 
@@ -213,23 +212,23 @@ public class AdminDocManage extends javax.swing.JFrame {
         jTextField14.setText("name@example.com");
         jPanel4.add(jTextField14, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 151, 222, 40));
 
-        jButton8.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
-        jButton8.setForeground(new java.awt.Color(14, 124, 134));
-        jButton8.setText("Clear");
-        jPanel4.add(jButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 220, -1, 30));
+        clearbutton.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        clearbutton.setForeground(new java.awt.Color(14, 124, 134));
+        clearbutton.setText("Clear");
+        jPanel4.add(clearbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 220, -1, 30));
 
-        jButton9.setBackground(new java.awt.Color(14, 124, 134));
-        jButton9.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
-        jButton9.setForeground(new java.awt.Color(255, 255, 255));
-        jButton9.setText("Update");
-        jPanel4.add(jButton9, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 220, -1, 30));
+        updatebutton.setBackground(new java.awt.Color(14, 124, 134));
+        updatebutton.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        updatebutton.setForeground(new java.awt.Color(255, 255, 255));
+        updatebutton.setText("Update");
+        jPanel4.add(updatebutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 220, -1, 30));
 
-        jButton10.setBackground(new java.awt.Color(14, 124, 134));
-        jButton10.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
-        jButton10.setForeground(new java.awt.Color(255, 255, 255));
-        jButton10.setText("Add");
-        jButton10.addActionListener(this::jButton10ActionPerformed);
-        jPanel4.add(jButton10, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 220, -1, 30));
+        addbutton.setBackground(new java.awt.Color(14, 124, 134));
+        addbutton.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        addbutton.setForeground(new java.awt.Color(255, 255, 255));
+        addbutton.setText("Add");
+        addbutton.addActionListener(this::addbuttonActionPerformed);
+        jPanel4.add(addbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 220, -1, 30));
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Physician", "Gynocologist", "Cardiology", "Pediatrics", " " }));
         jPanel4.add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(263, 64, 222, 40));
@@ -273,41 +272,37 @@ public class AdminDocManage extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jToggleButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton1ActionPerformed
+    private void DashbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DashbuttonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jToggleButton1ActionPerformed
+    }//GEN-LAST:event_DashbuttonActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void doctorsbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_doctorsbuttonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_doctorsbuttonActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void appointmentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_appointmentButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_appointmentButtonActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+    private void morebuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_morebuttonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton3ActionPerformed
+    }//GEN-LAST:event_morebuttonActionPerformed
 
-    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+    private void medicinesbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_medicinesbuttonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton5ActionPerformed
+    }//GEN-LAST:event_medicinesbuttonActionPerformed
 
-    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+    private void billingbuttonsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_billingbuttonsActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton6ActionPerformed
+    }//GEN-LAST:event_billingbuttonsActionPerformed
 
-    private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
+    private void logoutbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutbuttonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton7ActionPerformed
+    }//GEN-LAST:event_logoutbuttonActionPerformed
 
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+    private void addbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addbuttonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton4ActionPerformed
-
-    private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton10ActionPerformed
+    }//GEN-LAST:event_addbuttonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -335,16 +330,13 @@ public class AdminDocManage extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton10;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JButton jButton7;
-    private javax.swing.JButton jButton8;
-    private javax.swing.JButton jButton9;
+    private javax.swing.JButton Admintitle;
+    private javax.swing.JButton Dashbutton;
+    private javax.swing.JButton addbutton;
+    private javax.swing.JButton appointmentButton;
+    private javax.swing.JButton billingbuttons;
+    private javax.swing.JButton clearbutton;
+    private javax.swing.JButton doctorsbutton;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
@@ -366,8 +358,11 @@ public class AdminDocManage extends javax.swing.JFrame {
     private javax.swing.JTextField jTextField7;
     private javax.swing.JTextField jTextField8;
     private javax.swing.JTextField jTextField9;
-    private javax.swing.JToggleButton jToggleButton1;
-    private javax.swing.JToggleButton jToggleButton2;
+    private javax.swing.JButton logoutbutton;
+    private javax.swing.JButton medicinesbutton;
+    private javax.swing.JButton morebutton;
     private java.awt.ScrollPane scrollPane1;
+    private javax.swing.JButton title;
+    private javax.swing.JButton updatebutton;
     // End of variables declaration//GEN-END:variables
 }
