@@ -31,8 +31,8 @@ public class AdminDocManage extends javax.swing.JFrame {
         buttonGroup1 = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
-        title = new javax.swing.JButton();
-        Admintitle = new javax.swing.JButton();
+        Adminlabel = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
         sidebarpanel = new javax.swing.JPanel();
         logoutbutton = new javax.swing.JButton();
         Dashboardbutton = new javax.swing.JToggleButton();
@@ -74,19 +74,15 @@ public class AdminDocManage extends javax.swing.JFrame {
         jPanel2.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(217, 230, 232)));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        title.setFont(new java.awt.Font("Helvetica Neue", 1, 24)); // NOI18N
-        title.setForeground(new java.awt.Color(11, 47, 51));
-        title.setText("Medica Hub");
-        title.setBorder(null);
-        title.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jPanel2.add(title, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 10, 160, 50));
+        Adminlabel.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        Adminlabel.setForeground(new java.awt.Color(11, 47, 51));
+        Adminlabel.setText("Admin");
+        jPanel2.add(Adminlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(932, 20, 70, 30));
 
-        Admintitle.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        Admintitle.setForeground(new java.awt.Color(11, 47, 51));
-        Admintitle.setText("Admin");
-        Admintitle.setBorder(null);
-        Admintitle.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jPanel2.add(Admintitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(932, 20, 70, 30));
+        jLabel6.setFont(new java.awt.Font("Helvetica Neue", 1, 24)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(11, 47, 51));
+        jLabel6.setText("Medica Hub");
+        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 10, 160, 50));
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1020, 80));
 
@@ -302,7 +298,7 @@ public class AdminDocManage extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton Admintitle;
+    private javax.swing.JLabel Adminlabel;
     private javax.swing.JToggleButton Dashboardbutton;
     private javax.swing.JLabel Fullnamaelabel;
     private javax.swing.JButton addbutton;
@@ -319,6 +315,7 @@ public class AdminDocManage extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel4;
@@ -335,7 +332,6 @@ public class AdminDocManage extends javax.swing.JFrame {
     private javax.swing.JToggleButton morebutton;
     private java.awt.ScrollPane scrollPane1;
     private javax.swing.JPanel sidebarpanel;
-    private javax.swing.JButton title;
     private javax.swing.JButton updatebutton;
     // End of variables declaration//GEN-END:variables
 }
