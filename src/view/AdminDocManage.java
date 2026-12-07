@@ -78,12 +78,14 @@ public class AdminDocManage extends javax.swing.JFrame {
         title.setForeground(new java.awt.Color(11, 47, 51));
         title.setText("Medica Hub");
         title.setBorder(null);
+        title.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jPanel2.add(title, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 10, 160, 50));
 
         Admintitle.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
         Admintitle.setForeground(new java.awt.Color(11, 47, 51));
         Admintitle.setText("Admin");
         Admintitle.setBorder(null);
+        Admintitle.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jPanel2.add(Admintitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(932, 20, 70, 30));
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1020, 80));
@@ -95,6 +97,7 @@ public class AdminDocManage extends javax.swing.JFrame {
         logoutbutton.setForeground(new java.awt.Color(224, 160, 48));
         logoutbutton.setText("[-> Logout");
         logoutbutton.setBorder(null);
+        logoutbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         logoutbutton.setName(""); // NOI18N
         logoutbutton.addActionListener(this::logoutbuttonActionPerformed);
         sidebarpanel.add(logoutbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 590, 150, 50));
@@ -104,30 +107,37 @@ public class AdminDocManage extends javax.swing.JFrame {
         Dashboardbutton.setForeground(new java.awt.Color(11, 47, 51));
         Dashboardbutton.setText("Dashboard");
         Dashboardbutton.setBorder(null);
+        Dashboardbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         sidebarpanel.add(Dashboardbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 186, 48));
 
         buttonGroup1.add(appointmentsbutton);
         appointmentsbutton.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
         appointmentsbutton.setText("Appontments");
         appointmentsbutton.setBorder(null);
+        appointmentsbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         sidebarpanel.add(appointmentsbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 186, 48));
 
+        doctorsbutton.setBackground(new java.awt.Color(0, 102, 102));
         buttonGroup1.add(doctorsbutton);
         doctorsbutton.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        doctorsbutton.setForeground(new java.awt.Color(255, 255, 255));
         doctorsbutton.setText("Doctors");
         doctorsbutton.setBorder(null);
+        doctorsbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         sidebarpanel.add(doctorsbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, 186, 48));
 
         buttonGroup1.add(medicinebutton);
         medicinebutton.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
         medicinebutton.setText("Medicine");
         medicinebutton.setBorder(null);
+        medicinebutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         sidebarpanel.add(medicinebutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 186, 48));
 
         buttonGroup1.add(billingbutton);
         billingbutton.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
         billingbutton.setText("Billing");
         billingbutton.setBorder(null);
+        billingbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         sidebarpanel.add(billingbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 186, 48));
         billingbutton.getAccessibleContext().setAccessibleName("button");
 
@@ -135,6 +145,7 @@ public class AdminDocManage extends javax.swing.JFrame {
         morebutton.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
         morebutton.setText("More");
         morebutton.setBorder(null);
+        morebutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         sidebarpanel.add(morebutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 260, 186, 48));
 
         jPanel1.add(sidebarpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 210, 650));
@@ -169,18 +180,21 @@ public class AdminDocManage extends javax.swing.JFrame {
         clearbutton.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
         clearbutton.setForeground(new java.awt.Color(255, 255, 255));
         clearbutton.setText("Clear");
+        clearbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jPanel4.add(clearbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 210, -1, 30));
 
         updatebutton.setBackground(new java.awt.Color(0, 102, 102));
         updatebutton.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
         updatebutton.setForeground(new java.awt.Color(255, 255, 255));
         updatebutton.setText("Update");
+        updatebutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jPanel4.add(updatebutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 210, -1, 30));
 
         addbutton.setBackground(new java.awt.Color(0, 102, 102));
         addbutton.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
         addbutton.setForeground(new java.awt.Color(255, 255, 255));
         addbutton.setText("Add");
+        addbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         addbutton.addActionListener(this::addbuttonActionPerformed);
         jPanel4.add(addbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 210, -1, 30));
 
