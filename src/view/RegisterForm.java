@@ -32,7 +32,7 @@ public class RegisterForm extends javax.swing.JFrame {
         lblNameMedicaHub = new javax.swing.JLabel();
         lblAbout = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
-        btnLogin2 = new javax.swing.JButton();
+        btnLogin = new javax.swing.JButton();
         lblHome = new javax.swing.JLabel();
         lblEmergency = new javax.swing.JLabel();
         pnlCard = new javax.swing.JPanel();
@@ -46,12 +46,12 @@ public class RegisterForm extends javax.swing.JFrame {
         lblPhone = new javax.swing.JLabel();
         txtEmail = new javax.swing.JTextField();
         lblAddress = new javax.swing.JLabel();
-        txtPhone1 = new javax.swing.JTextField();
+        txtAddress = new javax.swing.JTextField();
         txtConfirm = new javax.swing.JPasswordField();
         txtPassword = new javax.swing.JPasswordField();
         lblConfirm = new javax.swing.JLabel();
         lblGender = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        cmbGender = new javax.swing.JComboBox<>();
         lblDob = new javax.swing.JLabel();
         txtDob = new javax.swing.JTextField();
         chkTerms = new javax.swing.JCheckBox();
@@ -80,11 +80,11 @@ public class RegisterForm extends javax.swing.JFrame {
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
 
-        btnLogin2.setBackground(new java.awt.Color(0, 102, 102));
-        btnLogin2.setFont(new java.awt.Font("Helvetica Neue", 1, 15)); // NOI18N
-        btnLogin2.setForeground(new java.awt.Color(255, 255, 255));
-        btnLogin2.setText("Login");
-        btnLogin2.addActionListener(this::btnLogin2ActionPerformed);
+        btnLogin.setBackground(new java.awt.Color(0, 102, 102));
+        btnLogin.setFont(new java.awt.Font("Helvetica Neue", 1, 15)); // NOI18N
+        btnLogin.setForeground(new java.awt.Color(255, 255, 255));
+        btnLogin.setText("Login");
+        btnLogin.addActionListener(this::btnLoginActionPerformed);
 
         lblHome.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
         lblHome.setForeground(new java.awt.Color(51, 51, 51));
@@ -99,38 +99,42 @@ public class RegisterForm extends javax.swing.JFrame {
         pnlHeaderLayout.setHorizontalGroup(
             pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlHeaderLayout.createSequentialGroup()
-                .addGap(55, 55, 55)
+                .addGap(49, 49, 49)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblNameMedicaHub, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(203, 203, 203)
+                .addComponent(lblNameMedicaHub)
+                .addGap(209, 209, 209)
                 .addComponent(lblHome)
-                .addGap(55, 55, 55)
+                .addGap(56, 56, 56)
                 .addComponent(lblEmergency)
-                .addGap(54, 54, 54)
+                .addGap(55, 55, 55)
                 .addComponent(lblAbout)
                 .addGap(67, 67, 67)
-                .addComponent(btnLogin2, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(90, Short.MAX_VALUE))
         );
         pnlHeaderLayout.setVerticalGroup(
             pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlHeaderLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(lblAbout)
-                        .addComponent(lblHome)
-                        .addComponent(lblEmergency)
-                        .addComponent(btnLogin2, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlHeaderLayout.createSequentialGroup()
-                        .addComponent(lblNameMedicaHub)
-                        .addGap(12, 12, 12)))
+                .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblNameMedicaHub, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(11, 11, 11))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlHeaderLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(pnlHeaderLayout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblHome, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblEmergency)
+                            .addComponent(lblAbout)))
+                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
-        getContentPane().add(pnlHeader, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1094, -1));
+        getContentPane().add(pnlHeader, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1094, 60));
 
         pnlCard.setBackground(new java.awt.Color(255, 255, 255));
         pnlCard.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(213, 227, 230)));
@@ -166,8 +170,8 @@ public class RegisterForm extends javax.swing.JFrame {
         lblAddress.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
         lblAddress.setText("Address ");
 
-        txtPhone1.setColumns(20);
-        txtPhone1.addActionListener(this::txtPhone1ActionPerformed);
+        txtAddress.setColumns(20);
+        txtAddress.addActionListener(this::txtAddressActionPerformed);
 
         txtConfirm.addActionListener(this::txtConfirmActionPerformed);
 
@@ -179,9 +183,9 @@ public class RegisterForm extends javax.swing.JFrame {
         lblGender.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
         lblGender.setText("Gender");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Male", "Female", "Other" }));
-        jComboBox1.setToolTipText("");
-        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
+        cmbGender.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Male", "Female", "Other" }));
+        cmbGender.setToolTipText("");
+        cmbGender.addActionListener(this::cmbGenderActionPerformed);
 
         lblDob.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
         lblDob.setText("Date of Birth");
@@ -221,14 +225,14 @@ public class RegisterForm extends javax.swing.JFrame {
                                     .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(lblTitle)
                                     .addComponent(lblPassword1)
-                                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cmbGender, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(lblGender))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE)
                                 .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(lblPhone)
                                     .addComponent(txtPhone, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(lblAddress)
-                                    .addComponent(txtPhone1, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(txtConfirm, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(lblConfirm)
                                     .addComponent(lblDob)
@@ -260,7 +264,7 @@ public class RegisterForm extends javax.swing.JFrame {
                             .addComponent(lblAddress))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(txtPhone1, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblPassword1)
@@ -275,7 +279,7 @@ public class RegisterForm extends javax.swing.JFrame {
                     .addComponent(lblDob))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbGender, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtDob, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(chkTerms)
@@ -385,13 +389,13 @@ public class RegisterForm extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtPhoneActionPerformed
 
-    private void txtPhone1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPhone1ActionPerformed
+    private void txtAddressActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtAddressActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtPhone1ActionPerformed
+    }//GEN-LAST:event_txtAddressActionPerformed
 
-    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+    private void cmbGenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbGenderActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jComboBox1ActionPerformed
+    }//GEN-LAST:event_cmbGenderActionPerformed
 
     private void txtDobActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDobActionPerformed
         // TODO add your handling code here:
@@ -401,9 +405,9 @@ public class RegisterForm extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_chkTermsActionPerformed
 
-    private void btnLogin2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogin2ActionPerformed
+    private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnLogin2ActionPerformed
+    }//GEN-LAST:event_btnLoginActionPerformed
 
     /**
      * @param args the command line arguments
@@ -431,10 +435,10 @@ public class RegisterForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnLogin2;
+    private javax.swing.JButton btnLogin;
     private javax.swing.JButton btnRegister;
     private javax.swing.JCheckBox chkTerms;
-    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JComboBox<String> cmbGender;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblAbout;
     private javax.swing.JLabel lblAddress;
@@ -459,19 +463,23 @@ public class RegisterForm extends javax.swing.JFrame {
     private javax.swing.JPanel pnlFooter;
     private javax.swing.JPanel pnlHeader;
     private javax.swing.JPanel pnlLeft;
+    private javax.swing.JTextField txtAddress;
     private javax.swing.JPasswordField txtConfirm;
     private javax.swing.JTextField txtDob;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtFullName;
     private javax.swing.JPasswordField txtPassword;
     private javax.swing.JTextField txtPhone;
-    private javax.swing.JTextField txtPhone1;
     // End of variables declaration//GEN-END:variables
 
-        public void addRegisterListener(java.awt.event.ActionListener listener) {
+           public void addRegisterListener(java.awt.event.ActionListener listener) {
         btnRegister.addActionListener(listener);
     }
 
+    public void addLoginLinkListener(java.awt.event.ActionListener listener) {
+        btnLogin.addActionListener(listener);
+    }
+    
     /**
      * @return the full name field
      */
@@ -498,5 +506,39 @@ public class RegisterForm extends javax.swing.JFrame {
      */
     public javax.swing.JTextField getPasswordField() {
         return txtPassword;
+    }
+        /**
+     * @return the address field
+     */
+    public javax.swing.JTextField getAddressField() {
+        return txtAddress;
+    }
+
+    /**
+     * @return the confirm password field
+     */
+    public javax.swing.JTextField getConfirmField() {
+        return txtConfirm;
+    }
+
+    /**
+     * @return the gender dropdown
+     */
+    public javax.swing.JComboBox<String> getGenderBox() {
+        return cmbGender;
+    }
+
+    /**
+     * @return the date of birth field
+     */
+    public javax.swing.JTextField getDobField() {
+        return txtDob;
+    }
+
+    /**
+     * @return the terms checkbox
+     */
+    public javax.swing.JCheckBox getTermsBox() {
+        return chkTerms;
     }
 }
