@@ -53,9 +53,9 @@ public class RegisterForm extends javax.swing.JFrame {
         lblGender = new javax.swing.JLabel();
         cmbGender = new javax.swing.JComboBox<>();
         lblDob = new javax.swing.JLabel();
-        txtDob = new javax.swing.JTextField();
         chkTerms = new javax.swing.JCheckBox();
         btnRegister = new javax.swing.JButton();
+        dcDob = new com.toedter.calendar.JDateChooser();
         pnlLeft = new javax.swing.JPanel();
         lblIllustration = new javax.swing.JLabel();
         pnlFooter = new javax.swing.JPanel();
@@ -190,9 +190,6 @@ public class RegisterForm extends javax.swing.JFrame {
         lblDob.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
         lblDob.setText("Date of Birth");
 
-        txtDob.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
-        txtDob.addActionListener(this::txtDobActionPerformed);
-
         chkTerms.setText("I accept the Terms of Service & Privacy Policy (v1.2)");
         chkTerms.addActionListener(this::chkTermsActionPerformed);
 
@@ -201,6 +198,8 @@ public class RegisterForm extends javax.swing.JFrame {
         btnRegister.setForeground(new java.awt.Color(255, 255, 255));
         btnRegister.setText("Register");
         btnRegister.addActionListener(this::btnRegisterActionPerformed);
+
+        dcDob.setDateFormatString("yyyy-MM-dd");
 
         javax.swing.GroupLayout pnlCardLayout = new javax.swing.GroupLayout(pnlCard);
         pnlCard.setLayout(pnlCardLayout);
@@ -227,16 +226,19 @@ public class RegisterForm extends javax.swing.JFrame {
                                     .addComponent(lblPassword1)
                                     .addComponent(cmbGender, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(lblGender))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE)
+                                .addGap(33, 33, 33)
                                 .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(lblPhone)
-                                    .addComponent(txtPhone, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(lblAddress)
-                                    .addComponent(txtAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(txtConfirm, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(lblConfirm)
-                                    .addComponent(lblDob)
-                                    .addComponent(txtDob, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                    .addComponent(txtPhone, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
+                                    .addComponent(txtAddress, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
+                                    .addComponent(txtConfirm, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
+                                    .addComponent(dcDob, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addGroup(pnlCardLayout.createSequentialGroup()
+                                        .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(lblPhone)
+                                            .addComponent(lblAddress)
+                                            .addComponent(lblConfirm)
+                                            .addComponent(lblDob))
+                                        .addGap(0, 0, Short.MAX_VALUE)))))
                         .addGap(27, 27, 27))))
             .addGroup(pnlCardLayout.createSequentialGroup()
                 .addGap(173, 173, 173)
@@ -278,16 +280,16 @@ public class RegisterForm extends javax.swing.JFrame {
                     .addComponent(lblGender)
                     .addComponent(lblDob))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(cmbGender, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtDob, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(dcDob, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(cmbGender, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(chkTerms)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnRegister, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblRegister, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(51, Short.MAX_VALUE))
+                .addContainerGap(52, Short.MAX_VALUE))
         );
 
         getContentPane().add(pnlCard, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 80, 590, 590));
@@ -397,10 +399,6 @@ public class RegisterForm extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_cmbGenderActionPerformed
 
-    private void txtDobActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDobActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtDobActionPerformed
-
     private void chkTermsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkTermsActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_chkTermsActionPerformed
@@ -439,6 +437,7 @@ public class RegisterForm extends javax.swing.JFrame {
     private javax.swing.JButton btnRegister;
     private javax.swing.JCheckBox chkTerms;
     private javax.swing.JComboBox<String> cmbGender;
+    private com.toedter.calendar.JDateChooser dcDob;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblAbout;
     private javax.swing.JLabel lblAddress;
@@ -465,7 +464,6 @@ public class RegisterForm extends javax.swing.JFrame {
     private javax.swing.JPanel pnlLeft;
     private javax.swing.JTextField txtAddress;
     private javax.swing.JPasswordField txtConfirm;
-    private javax.swing.JTextField txtDob;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtFullName;
     private javax.swing.JPasswordField txtPassword;
@@ -528,11 +526,11 @@ public class RegisterForm extends javax.swing.JFrame {
         return cmbGender;
     }
 
-    /**
-     * @return the date of birth field
+       /**
+     * @return the date of birth picker
      */
-    public javax.swing.JTextField getDobField() {
-        return txtDob;
+    public com.toedter.calendar.JDateChooser getDobChooser() {
+        return dcDob;
     }
 
     /**

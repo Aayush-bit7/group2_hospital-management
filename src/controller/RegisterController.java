@@ -42,7 +42,6 @@ public class RegisterController {
             String password = userView.getPasswordField().getText();
             String confirm = userView.getConfirmField().getText();
             String gender = String.valueOf(userView.getGenderBox().getSelectedItem());
-            String dob = userView.getDobField().getText().trim();
 
             if (fullName.isEmpty() || phone.isEmpty() || email.isEmpty() || password.isEmpty()) {
                 showError("Please fill in all required fields (*).");
@@ -64,18 +63,18 @@ public class RegisterController {
                 showError("Passwords do not match.");
                 return;
             }
-            if (!dob.isEmpty()) {
-                try {
-                    java.sql.Date date = java.sql.Date.valueOf(dob);   // expects YYYY-MM-DD
-                    if (!date.before(new java.sql.Date(System.currentTimeMillis()))) {
-                        showError("Date of birth must be in the past.");
-                        return;
-                    }
-                } catch (IllegalArgumentException ex) {
-                    showError("Date of birth must be in the format YYYY-MM-DD.");
+
+            // Date of birth from the calendar (optional, must be in the past)
+            String dob = "";
+            java.util.Date picked = userView.getDobChooser().getDate();
+            if (picked != null) {
+                if (!picked.before(new java.util.Date())) {
+                    showError("Date of birth must be in the past.");
                     return;
                 }
+                dob = new java.text.SimpleDateFormat("yyyy-MM-dd").format(picked);
             }
+
             if (!userView.getTermsBox().isSelected()) {
                 showError("Please accept the Terms of Service & Privacy Policy.");
                 return;

@@ -205,16 +205,21 @@
                                       <Component id="cmbGender" alignment="0" min="-2" pref="250" max="-2" attributes="0"/>
                                       <Component id="lblGender" alignment="0" min="-2" max="-2" attributes="0"/>
                                   </Group>
-                                  <EmptySpace pref="33" max="32767" attributes="0"/>
+                                  <EmptySpace min="-2" pref="33" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lblPhone" min="-2" max="-2" attributes="0"/>
-                                      <Component id="txtPhone" min="-2" pref="250" max="-2" attributes="0"/>
-                                      <Component id="lblAddress" alignment="0" min="-2" max="-2" attributes="0"/>
-                                      <Component id="txtAddress" min="-2" pref="250" max="-2" attributes="0"/>
-                                      <Component id="txtConfirm" alignment="0" min="-2" pref="250" max="-2" attributes="0"/>
-                                      <Component id="lblConfirm" alignment="0" min="-2" max="-2" attributes="0"/>
-                                      <Component id="lblDob" min="-2" max="-2" attributes="0"/>
-                                      <Component id="txtDob" min="-2" pref="250" max="-2" attributes="0"/>
+                                      <Component id="txtPhone" pref="250" max="32767" attributes="0"/>
+                                      <Component id="txtAddress" pref="250" max="32767" attributes="0"/>
+                                      <Component id="txtConfirm" alignment="0" pref="250" max="32767" attributes="0"/>
+                                      <Component id="dcDob" max="32767" attributes="0"/>
+                                      <Group type="102" attributes="0">
+                                          <Group type="103" groupAlignment="0" attributes="0">
+                                              <Component id="lblPhone" min="-2" max="-2" attributes="0"/>
+                                              <Component id="lblAddress" alignment="0" min="-2" max="-2" attributes="0"/>
+                                              <Component id="lblConfirm" alignment="0" min="-2" max="-2" attributes="0"/>
+                                              <Component id="lblDob" min="-2" max="-2" attributes="0"/>
+                                          </Group>
+                                          <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                                      </Group>
                                   </Group>
                               </Group>
                           </Group>
@@ -272,9 +277,9 @@
                       <Component id="lblDob" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="cmbGender" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
-                      <Component id="txtDob" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                      <Component id="dcDob" max="32767" attributes="0"/>
+                      <Component id="cmbGender" pref="40" max="32767" attributes="0"/>
                   </Group>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Component id="chkTerms" min="-2" max="-2" attributes="0"/>
@@ -282,7 +287,7 @@
                   <Component id="btnRegister" min="-2" pref="55" max="-2" attributes="0"/>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Component id="lblRegister" min="-2" pref="25" max="-2" attributes="0"/>
-                  <EmptySpace pref="51" max="32767" attributes="0"/>
+                  <EmptySpace pref="52" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -431,16 +436,6 @@
             <Property name="text" type="java.lang.String" value="Date of Birth"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JTextField" name="txtDob">
-          <Properties>
-            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Helvetica Neue" size="16" style="0"/>
-            </Property>
-          </Properties>
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtDobActionPerformed"/>
-          </Events>
-        </Component>
         <Component class="javax.swing.JCheckBox" name="chkTerms">
           <Properties>
             <Property name="text" type="java.lang.String" value="I accept the Terms of Service &amp; Privacy Policy (v1.2)"/>
@@ -465,6 +460,11 @@
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRegisterActionPerformed"/>
           </Events>
+        </Component>
+        <Component class="com.toedter.calendar.JDateChooser" name="dcDob">
+          <Properties>
+            <Property name="dateFormatString" type="java.lang.String" value="yyyy-MM-dd"/>
+          </Properties>
         </Component>
       </SubComponents>
     </Container>
