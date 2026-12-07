@@ -28,6 +28,8 @@ public class Appointment extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        buttonGroup1 = new javax.swing.ButtonGroup();
+        buttonGroup2 = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
         pnlheader = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -48,6 +50,14 @@ public class Appointment extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
+        jToggleButton2 = new javax.swing.JToggleButton();
+        jToggleButton3 = new javax.swing.JToggleButton();
+        jToggleButton4 = new javax.swing.JToggleButton();
+        jToggleButton5 = new javax.swing.JToggleButton();
+        jToggleButton6 = new javax.swing.JToggleButton();
+        jToggleButton7 = new javax.swing.JToggleButton();
+        jToggleButton8 = new javax.swing.JToggleButton();
+        jButton7 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -146,7 +156,54 @@ public class Appointment extends javax.swing.JFrame {
         jLabel8.setOpaque(true);
         jPanel6.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 30, 130, 32));
 
-        getContentPane().add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 250, 700, 100));
+        getContentPane().add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 250, 750, 100));
+
+        jToggleButton2.setBackground(new java.awt.Color(14, 124, 134));
+        jToggleButton2.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        jToggleButton2.setForeground(new java.awt.Color(255, 255, 255));
+        jToggleButton2.setText("10 Nov");
+        jToggleButton2.addActionListener(this::jToggleButton2ActionPerformed);
+        getContentPane().add(jToggleButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 370, 240, 50));
+
+        jToggleButton3.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        jToggleButton3.setForeground(new java.awt.Color(14, 124, 134));
+        jToggleButton3.setText("12 NOV");
+        jToggleButton3.addActionListener(this::jToggleButton3ActionPerformed);
+        getContentPane().add(jToggleButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 370, 240, 50));
+
+        jToggleButton4.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        jToggleButton4.setForeground(new java.awt.Color(14, 124, 134));
+        jToggleButton4.setText("11 Nov");
+        jToggleButton4.addActionListener(this::jToggleButton4ActionPerformed);
+        getContentPane().add(jToggleButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 370, 240, 50));
+
+        jToggleButton5.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        jToggleButton5.setForeground(new java.awt.Color(14, 124, 134));
+        jToggleButton5.setText("10:00");
+        getContentPane().add(jToggleButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 440, 170, 50));
+
+        jToggleButton6.setBackground(new java.awt.Color(14, 124, 134));
+        jToggleButton6.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        jToggleButton6.setForeground(new java.awt.Color(255, 255, 255));
+        jToggleButton6.setText("11:00");
+        jToggleButton6.addActionListener(this::jToggleButton6ActionPerformed);
+        getContentPane().add(jToggleButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 440, 170, 50));
+
+        jToggleButton7.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        jToggleButton7.setForeground(new java.awt.Color(14, 124, 134));
+        jToggleButton7.setText("12:00");
+        getContentPane().add(jToggleButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 440, 170, 50));
+
+        jToggleButton8.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        jToggleButton8.setForeground(new java.awt.Color(14, 124, 134));
+        jToggleButton8.setText("09:00");
+        getContentPane().add(jToggleButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 440, 170, 50));
+
+        jButton7.setBackground(new java.awt.Color(14, 124, 134));
+        jButton7.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        jButton7.setForeground(new java.awt.Color(255, 255, 255));
+        jButton7.setText("Confirm Booking");
+        getContentPane().add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 543, 750, 60));
 
         setBounds(0, 0, 1016, 719);
     }// </editor-fold>//GEN-END:initComponents
@@ -154,6 +211,22 @@ public class Appointment extends javax.swing.JFrame {
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField1ActionPerformed
+
+    private void jToggleButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jToggleButton2ActionPerformed
+
+    private void jToggleButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jToggleButton3ActionPerformed
+
+    private void jToggleButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jToggleButton4ActionPerformed
+
+    private void jToggleButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton6ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jToggleButton6ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -181,12 +254,15 @@ public class Appointment extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.ButtonGroup buttonGroup2;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
+    private javax.swing.JButton jButton7;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -199,6 +275,13 @@ public class Appointment extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JTextField jTextField1;
+    private javax.swing.JToggleButton jToggleButton2;
+    private javax.swing.JToggleButton jToggleButton3;
+    private javax.swing.JToggleButton jToggleButton4;
+    private javax.swing.JToggleButton jToggleButton5;
+    private javax.swing.JToggleButton jToggleButton6;
+    private javax.swing.JToggleButton jToggleButton7;
+    private javax.swing.JToggleButton jToggleButton8;
     private javax.swing.JLabel lbllogo;
     private javax.swing.JPanel pnlheader;
     // End of variables declaration//GEN-END:variables
