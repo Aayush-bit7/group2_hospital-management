@@ -26,6 +26,7 @@ public class LoginController {
         loginView.addLoginListener(new LoginListener());
         loginView.addRegisterLinkListener(new RegisterLinkListener());
         loginView.addRoleListener(new RoleListener());
+        loginView.addForgotPasswordListener(new ForgotPasswordListener());
     }
 
     public void open() {
@@ -79,6 +80,14 @@ public class LoginController {
         @Override
         public void actionPerformed(ActionEvent e) {
             selectedRole = e.getActionCommand();
+        }
+    }
+        // "Forgot password?"
+    class ForgotPasswordListener extends MouseAdapter {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+            new ForgotPasswordController(new view.ForgotPasswordForm()).open();
+            close();
         }
     }
 }

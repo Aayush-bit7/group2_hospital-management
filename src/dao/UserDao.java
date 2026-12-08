@@ -84,4 +84,36 @@ public class UserDao {
         }
         return false;
     }
+        // Overloads checkUser(Userdata): checks by email only
+    public boolean checkUser(String email) {
+        Connection conn = mysql.openConnection();
+        String sql = "SELECT 1 FROM users WHERE email = ?";
+        try (PreparedStatement pstm = conn.prepareStatement(sql)) {
+            pstm.setString(1, email);
+            try (ResultSet rs = pstm.executeQuery()) {
+                return rs.next();
+            }
+        } catch (Exception e) {
+            System.out.println("Exception: " + e.getMessage());
+            return false;
+        } finally {
+            mysql.closeConnection(conn);
+        }
+    }
+
+    // Saves a new BCrypt-hashed password for this email
+    public boolean resetPassword(String email, String newPassword) {
+        Connection conn = mysql.openConnection();
+        String sql = "UPDATE users SET password_hash = ? WHERE email = ?";
+        try (PreparedStatement pstm = conn.prepareStatement(sql)) {
+            pstm.setString(1, PasswordUtil.hash(newPassword));
+            pstm.setString(2, email);
+            return pstm.executeUpdate() > 0;
+        } catch (Exception e) {
+            System.out.println("Exception: " + e.getMessage());
+            return false;
+        } finally {
+            mysql.closeConnection(conn);
+        }
+    }
 }

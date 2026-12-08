@@ -34,11 +34,6 @@ public class LoginForm extends javax.swing.JFrame {
         lblHome = new javax.swing.JLabel();
         lblAbout = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
-        pnlFooter = new javax.swing.JPanel();
-        lblTermsAndServices = new javax.swing.JLabel();
-        lblPrivacyPolicy = new javax.swing.JLabel();
-        lblContactUs = new javax.swing.JLabel();
-        lblCopyright = new javax.swing.JLabel();
         pnlLeft = new javax.swing.JPanel();
         lblIllustration = new javax.swing.JLabel();
         lblWelcome = new javax.swing.JLabel();
@@ -58,6 +53,11 @@ public class LoginForm extends javax.swing.JFrame {
         tglReception = new javax.swing.JToggleButton();
         lblForgot = new javax.swing.JLabel();
         tglAdmin = new javax.swing.JToggleButton();
+        pnlFooter = new javax.swing.JPanel();
+        lblTermsAndServices = new javax.swing.JLabel();
+        lblPrivacyPolicy = new javax.swing.JLabel();
+        lblContactUs = new javax.swing.JLabel();
+        lblCopyright = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
@@ -83,76 +83,30 @@ public class LoginForm extends javax.swing.JFrame {
         pnlHeaderLayout.setHorizontalGroup(
             pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlHeaderLayout.createSequentialGroup()
-                .addGap(55, 55, 55)
+                .addGap(49, 49, 49)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblNameMedicaHub, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(327, 327, 327)
+                .addGap(333, 333, 333)
                 .addComponent(lblHome)
-                .addGap(96, 96, 96)
+                .addGap(97, 97, 97)
                 .addComponent(lblAbout)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnlHeaderLayout.setVerticalGroup(
             pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlHeaderLayout.createSequentialGroup()
+            .addComponent(lblNameMedicaHub, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlHeaderLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlHeaderLayout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(lblHome)
-                            .addComponent(lblAbout)))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlHeaderLayout.createSequentialGroup()
-                        .addContainerGap(8, Short.MAX_VALUE)
                         .addComponent(jLabel1)
                         .addGap(12, 12, 12))
-                    .addComponent(lblNameMedicaHub, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap())
-        );
-
-        pnlFooter.setBackground(new java.awt.Color(22, 43, 51));
-
-        lblTermsAndServices.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
-        lblTermsAndServices.setForeground(new java.awt.Color(255, 255, 255));
-        lblTermsAndServices.setText("Terms of Service           ");
-
-        lblPrivacyPolicy.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
-        lblPrivacyPolicy.setForeground(new java.awt.Color(255, 255, 255));
-        lblPrivacyPolicy.setText("Privacy Policy");
-
-        lblContactUs.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
-        lblContactUs.setForeground(new java.awt.Color(255, 255, 255));
-        lblContactUs.setText("Contact Us");
-
-        lblCopyright.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
-        lblCopyright.setForeground(new java.awt.Color(255, 255, 255));
-        lblCopyright.setText("(c) 2026 Medica Hub");
-
-        javax.swing.GroupLayout pnlFooterLayout = new javax.swing.GroupLayout(pnlFooter);
-        pnlFooter.setLayout(pnlFooterLayout);
-        pnlFooterLayout.setHorizontalGroup(
-            pnlFooterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlFooterLayout.createSequentialGroup()
-                .addGap(61, 61, 61)
-                .addComponent(lblTermsAndServices, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(lblPrivacyPolicy, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(57, 57, 57)
-                .addComponent(lblContactUs, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(lblCopyright, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(20, 20, 20))
-        );
-        pnlFooterLayout.setVerticalGroup(
-            pnlFooterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlFooterLayout.createSequentialGroup()
-                .addGap(17, 17, 17)
-                .addGroup(pnlFooterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblTermsAndServices)
-                    .addComponent(lblPrivacyPolicy)
-                    .addComponent(lblContactUs)
-                    .addComponent(lblCopyright))
-                .addContainerGap(15, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlHeaderLayout.createSequentialGroup()
+                        .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblHome)
+                            .addComponent(lblAbout))
+                        .addContainerGap())))
         );
 
         pnlLeft.setBackground(new java.awt.Color(230, 241, 243));
@@ -187,7 +141,7 @@ public class LoginForm extends javax.swing.JFrame {
         pnlLeftLayout.setVerticalGroup(
             pnlLeftLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlLeftLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(62, Short.MAX_VALUE)
                 .addComponent(lblIllustration, javax.swing.GroupLayout.PREFERRED_SIZE, 287, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(43, 43, 43)
                 .addComponent(lblWelcome)
@@ -206,7 +160,6 @@ public class LoginForm extends javax.swing.JFrame {
         lblEmail.setText("Email");
 
         txtEmail.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
-        txtEmail.setText("name@example.com");
         txtEmail.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
                 txtEmailFocusGained(evt);
@@ -318,28 +271,73 @@ public class LoginForm extends javax.swing.JFrame {
                 .addGap(22, 22, 22))
         );
 
+        pnlFooter.setBackground(new java.awt.Color(22, 43, 51));
+
+        lblTermsAndServices.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        lblTermsAndServices.setForeground(new java.awt.Color(255, 255, 255));
+        lblTermsAndServices.setText("Terms of Service           ");
+
+        lblPrivacyPolicy.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        lblPrivacyPolicy.setForeground(new java.awt.Color(255, 255, 255));
+        lblPrivacyPolicy.setText("Privacy Policy");
+
+        lblContactUs.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        lblContactUs.setForeground(new java.awt.Color(255, 255, 255));
+        lblContactUs.setText("Contact Us");
+
+        lblCopyright.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        lblCopyright.setForeground(new java.awt.Color(255, 255, 255));
+        lblCopyright.setText("(c) 2026 Medica Hub");
+
+        javax.swing.GroupLayout pnlFooterLayout = new javax.swing.GroupLayout(pnlFooter);
+        pnlFooter.setLayout(pnlFooterLayout);
+        pnlFooterLayout.setHorizontalGroup(
+            pnlFooterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlFooterLayout.createSequentialGroup()
+                .addGap(61, 61, 61)
+                .addComponent(lblTermsAndServices, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblPrivacyPolicy, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(57, 57, 57)
+                .addComponent(lblContactUs, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblCopyright, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20))
+        );
+        pnlFooterLayout.setVerticalGroup(
+            pnlFooterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlFooterLayout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addGroup(pnlFooterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblTermsAndServices)
+                    .addComponent(lblPrivacyPolicy)
+                    .addComponent(lblContactUs)
+                    .addComponent(lblCopyright))
+                .addContainerGap(13, Short.MAX_VALUE))
+        );
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(pnlFooter, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addGap(32, 32, 32)
                 .addComponent(pnlLeft, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 67, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 66, Short.MAX_VALUE)
                 .addComponent(pnlCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(32, 32, 32))
+                .addGap(33, 33, 33))
+            .addComponent(pnlFooter, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(53, 53, 53)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(pnlCard, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(pnlLeft, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 50, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(pnlCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pnlLeft, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(48, 48, 48)
                 .addComponent(pnlFooter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -448,6 +446,9 @@ public void addLoginListener(java.awt.event.ActionListener listener) {
      */
     public javax.swing.JTextField getPasswordField() {
         return txtPassword;
+    }
+        public void addForgotPasswordListener(java.awt.event.MouseListener listener) {
+        lblForgot.addMouseListener(listener);
     }
         public void addRoleListener(java.awt.event.ActionListener listener) {
         tglPatient.addActionListener(listener);

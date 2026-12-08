@@ -99,7 +99,7 @@ public class ForgotPasswordForm extends javax.swing.JFrame {
                 .addComponent(lblAbout)
                 .addGap(77, 77, 77)
                 .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(12, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnlHeaderLayout.setVerticalGroup(
             pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -139,7 +139,6 @@ public class ForgotPasswordForm extends javax.swing.JFrame {
 
         lblPassword.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
         lblPassword.setText("New Password");
-        lblPassword.setEnabled(false);
 
         txtNewPassword.setEnabled(false);
         txtNewPassword.addActionListener(this::txtNewPasswordActionPerformed);
@@ -159,12 +158,11 @@ public class ForgotPasswordForm extends javax.swing.JFrame {
 
         btnSendCode.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
         btnSendCode.setForeground(new java.awt.Color(7, 111, 122));
-        btnSendCode.setText("Send Reset Code");
+        btnSendCode.setText("Send reset Code");
         btnSendCode.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(58, 125, 138)));
 
         lblConfirm.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
         lblConfirm.setText("Confirm New Password");
-        lblConfirm.setEnabled(false);
 
         txtConfirm.setEnabled(false);
         txtConfirm.addActionListener(this::txtConfirmActionPerformed);
@@ -469,4 +467,43 @@ public class ForgotPasswordForm extends javax.swing.JFrame {
     private javax.swing.JTextField txtEmail;
     private javax.swing.JPasswordField txtNewPassword;
     // End of variables declaration//GEN-END:variables
+    public void addSendCodeListener(java.awt.event.ActionListener listener) {
+        btnSendCode.addActionListener(listener);
+    }
+
+    public void addSaveListener(java.awt.event.ActionListener listener) {
+        btnSave.addActionListener(listener);
+    }
+
+    public void addBackListener(java.awt.event.ActionListener listener) {
+        btnBack.addActionListener(listener);
+    }
+
+    /**
+     * @return the email field
+     */
+    public javax.swing.JTextField getEmailField() {
+        return txtEmail;
+    }
+
+    /**
+     * @return the new password field
+     */
+    public javax.swing.JTextField getNewPasswordField() {
+        return txtNewPassword;
+    }
+
+    /**
+     * @return the confirm password field
+     */
+    public javax.swing.JTextField getConfirmField() {
+        return txtConfirm;
+    }
+
+    /**
+     * @return the save button
+     */
+    public javax.swing.JButton getSaveButton() {
+        return btnSave;
+    }
 }
