@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package group2_hospital.management;
-import database.MySqlConnection;
 
 /**
  *
@@ -15,9 +14,16 @@ public class Group2_hospitalManagement {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
-        MySqlConnection mysql =new MySqlConnection();
-        mysql.openConnection();
+        try {
+            javax.swing.UIManager.setLookAndFeel(
+                    javax.swing.UIManager.getCrossPlatformLookAndFeelClassName());
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+
+        view.LoginForm loginForm = new view.LoginForm();
+        controller.LoginController controller = new controller.LoginController(loginForm);
+        controller.open();
     }
-    
+
 }
