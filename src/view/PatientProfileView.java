@@ -91,9 +91,8 @@ public class PatientProfileView extends javax.swing.JFrame {
         pnlSidebar.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 0, 1, new java.awt.Color(217, 230, 232)));
         pnlSidebar.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        btnProfile.setBackground(new java.awt.Color(14, 124, 134));
         btnProfile.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        btnProfile.setForeground(new java.awt.Color(255, 255, 255));
+        btnProfile.setForeground(new java.awt.Color(11, 47, 51));
         btnProfile.setText("Profile");
         btnProfile.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnProfile.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -279,4 +278,32 @@ public class PatientProfileView extends javax.swing.JFrame {
     private javax.swing.JTextField txtName;
     private javax.swing.JTextField txtPhone;
     // End of variables declaration//GEN-END:variables
+
+    public void addSaveListener(java.awt.event.ActionListener listener) {
+        btnSave.addActionListener(listener);
+    }
+
+    public void addLogoutListener(java.awt.event.ActionListener listener) {
+        btnLogout.addActionListener(listener);
+    }
+
+    public javax.swing.JTextField getNameField() {
+        return txtName;
+    }
+
+    public javax.swing.JTextField getPhoneField() {
+        return txtPhone;
+    }
+
+    public javax.swing.JTextField getAddressField() {
+        return txtAddress;
+    }
+
+    public javax.swing.JTextField getEmailField() {
+        return txtEmail;
+    }
+
+    public javax.swing.JLabel getHealthIdLabel() {
+        return lblHealthId;
+    }
 }
