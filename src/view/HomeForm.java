@@ -35,6 +35,53 @@ public class HomeForm extends javax.swing.JFrame {
         btnLogin = new javax.swing.JButton();
         lblHome = new javax.swing.JLabel();
         lblEmergency = new javax.swing.JLabel();
+        scrollPane = new javax.swing.JScrollPane();
+        pnlContent = new javax.swing.JPanel();
+        lblBadge = new javax.swing.JLabel();
+        lblHeroTitle1 = new javax.swing.JLabel();
+        lblHeroTitle2 = new javax.swing.JLabel();
+        lblHeroText = new javax.swing.JLabel();
+        btnHeroLogin = new javax.swing.JButton();
+        btnRegister = new javax.swing.JButton();
+        lblLearnMore = new javax.swing.JLabel();
+        lblStat1 = new javax.swing.JLabel();
+        lblStat1Text = new javax.swing.JLabel();
+        lblStat2 = new javax.swing.JLabel();
+        lblStat2Text = new javax.swing.JLabel();
+        lblStat3 = new javax.swing.JLabel();
+        lblStat3Text = new javax.swing.JLabel();
+        lblHeroImage = new javax.swing.JLabel();
+        pnlAbout = new javax.swing.JPanel();
+        lblAboutIcon = new javax.swing.JLabel();
+        lblAboutTitle = new javax.swing.JLabel();
+        lblAboutText = new javax.swing.JLabel();
+        btnLearnMore = new javax.swing.JButton();
+        lblContactTitle = new javax.swing.JLabel();
+        lblContactSub = new javax.swing.JLabel();
+        pnlContactInfo = new javax.swing.JPanel();
+        lblAddressIcon = new javax.swing.JLabel();
+        lblAddressTitle = new javax.swing.JLabel();
+        lblAddress = new javax.swing.JLabel();
+        lblHoursIcon = new javax.swing.JLabel();
+        lblHoursTitle = new javax.swing.JLabel();
+        lblHours = new javax.swing.JLabel();
+        lblMailIcon = new javax.swing.JLabel();
+        lblMailTitle = new javax.swing.JLabel();
+        lblMail = new javax.swing.JLabel();
+        pnlEmergency = new javax.swing.JPanel();
+        pnlEmergencyStripe = new javax.swing.JPanel();
+        lblEmergencyIcon = new javax.swing.JLabel();
+        lblEmergencyTitle = new javax.swing.JLabel();
+        lblEmergencyPhone = new javax.swing.JLabel();
+        lblEmergencyHours = new javax.swing.JLabel();
+        sepEmergency = new javax.swing.JSeparator();
+        lblReceptionTitle = new javax.swing.JLabel();
+        lblReceptionPhone = new javax.swing.JLabel();
+        pnlFooter = new javax.swing.JPanel();
+        lblTermsAndServices = new javax.swing.JLabel();
+        lblPrivacyPolicy = new javax.swing.JLabel();
+        lblContactUs = new javax.swing.JLabel();
+        lblCopyright = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Medica Hub");
@@ -58,8 +105,9 @@ public class HomeForm extends javax.swing.JFrame {
         btnLogin.addActionListener(this::btnLoginActionPerformed);
 
         lblHome.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        lblHome.setForeground(new java.awt.Color(51, 51, 51));
+        lblHome.setForeground(new java.awt.Color(47, 111, 122));
         lblHome.setText("Home");
+        lblHome.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(47, 111, 122)));
 
         lblEmergency.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
         lblEmergency.setForeground(new java.awt.Color(51, 51, 51));
@@ -82,7 +130,7 @@ public class HomeForm extends javax.swing.JFrame {
                 .addComponent(lblAbout)
                 .addGap(67, 67, 67)
                 .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(16, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnlHeaderLayout.setVerticalGroup(
             pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -104,19 +152,271 @@ public class HomeForm extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
+        scrollPane.setBorder(null);
+        scrollPane.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+
+        pnlContent.setBackground(new java.awt.Color(244, 248, 249));
+        pnlContent.setPreferredSize(new java.awt.Dimension(1000, 1050));
+        pnlContent.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblBadge.setBackground(new java.awt.Color(230, 241, 243));
+        lblBadge.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        lblBadge.setForeground(new java.awt.Color(0, 102, 102));
+        lblBadge.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblBadge.setText("<html><font color='#E0A24A'>●</font> Welcome to Medica Hub</html>");
+        lblBadge.setOpaque(true);
+        pnlContent.add(lblBadge, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 40, 210, 30));
+
+        lblHeroTitle1.setFont(new java.awt.Font("Helvetica Neue", 1, 40)); // NOI18N
+        lblHeroTitle1.setForeground(new java.awt.Color(22, 40, 44));
+        lblHeroTitle1.setText("Caring for you,");
+        pnlContent.add(lblHeroTitle1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 90, 500, 55));
+
+        lblHeroTitle2.setFont(new java.awt.Font("Helvetica Neue", 1, 40)); // NOI18N
+        lblHeroTitle2.setForeground(new java.awt.Color(0, 102, 102));
+        lblHeroTitle2.setText("every step of the way.");
+        pnlContent.add(lblHeroTitle2, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 145, 510, 55));
+
+        lblHeroText.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
+        lblHeroText.setForeground(new java.awt.Color(22, 40, 44));
+        lblHeroText.setText("<html>Book appointments and keep your medical records<br>and prescriptions together in one place.</html>");
+        pnlContent.add(lblHeroText, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 215, 480, 50));
+
+        btnHeroLogin.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
+        btnHeroLogin.setForeground(new java.awt.Color(47, 111, 122));
+        btnHeroLogin.setText("Login");
+        btnHeroLogin.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(58, 125, 138)));
+        btnHeroLogin.setFocusPainted(false);
+        pnlContent.add(btnHeroLogin, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 290, 130, 45));
+
+        btnRegister.setBackground(new java.awt.Color(0, 102, 102));
+        btnRegister.setForeground(new java.awt.Color(255, 255, 255));
+        btnRegister.setText("Register");
+        btnRegister.setBorderPainted(false);
+        btnRegister.setFocusPainted(false);
+        pnlContent.add(btnRegister, new org.netbeans.lib.awtextra.AbsoluteConstraints(195, 290, 140, 45));
+
+        lblLearnMore.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
+        lblLearnMore.setForeground(new java.awt.Color(0, 102, 102));
+        lblLearnMore.setText("<html><u>Learn more &gt;</u></html>");
+        lblLearnMore.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        pnlContent.add(lblLearnMore, new org.netbeans.lib.awtextra.AbsoluteConstraints(355, 300, 120, 25));
+
+        lblStat1.setFont(new java.awt.Font("Helvetica Neue", 1, 20)); // NOI18N
+        lblStat1.setForeground(new java.awt.Color(22, 40, 44));
+        lblStat1.setText("24/7");
+        pnlContent.add(lblStat1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 375, 130, 28));
+
+        lblStat1Text.setText("Emergency care");
+        pnlContent.add(lblStat1Text, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 405, 140, 20));
+
+        lblStat2.setFont(new java.awt.Font("Helvetica Neue", 1, 20)); // NOI18N
+        lblStat2.setForeground(new java.awt.Color(22, 40, 44));
+        lblStat2.setText("Sun - Fri");
+        lblStat2.setToolTipText("");
+        pnlContent.add(lblStat2, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 375, 150, 28));
+
+        lblStat2Text.setText("8:00 AM - 5:00 PM OPD");
+        pnlContent.add(lblStat2Text, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 405, 170, 20));
+
+        lblStat3.setFont(new java.awt.Font("Helvetica Neue", 1, 20)); // NOI18N
+        lblStat3.setForeground(new java.awt.Color(22, 40, 44));
+        lblStat3.setText("1 account");
+        pnlContent.add(lblStat3, new org.netbeans.lib.awtextra.AbsoluteConstraints(385, 375, 140, 28));
+
+        lblStat3Text.setText("for your care");
+        pnlContent.add(lblStat3Text, new org.netbeans.lib.awtextra.AbsoluteConstraints(385, 405, 140, 20));
+
+        lblHeroImage.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/home_hero.png"))); // NOI18N
+        pnlContent.add(lblHeroImage, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 35, 380, 380));
+
+        pnlAbout.setBackground(new java.awt.Color(255, 255, 255));
+        pnlAbout.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(213, 227, 230)));
+        pnlAbout.setToolTipText("");
+        pnlAbout.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblAboutIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon_about.png"))); // NOI18N
+        pnlAbout.add(lblAboutIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 35, 60, 60));
+
+        lblAboutTitle.setFont(new java.awt.Font("Helvetica Neue", 1, 20)); // NOI18N
+        lblAboutTitle.setForeground(new java.awt.Color(22, 40, 44));
+        lblAboutTitle.setText("About Medica Hub");
+        pnlAbout.add(lblAboutTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(115, 22, 400, 32));
+
+        lblAboutText.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
+        lblAboutText.setForeground(new java.awt.Color(22, 40, 44));
+        lblAboutText.setText("<html>Book a visit, manage appointments and access medical records<br>and prescriptions — a simple connection between patients and doctors.</html>");
+        pnlAbout.add(lblAboutText, new org.netbeans.lib.awtextra.AbsoluteConstraints(115, 58, 580, 50));
+
+        btnLearnMore.setBackground(new java.awt.Color(0, 102, 102));
+        btnLearnMore.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
+        btnLearnMore.setForeground(new java.awt.Color(255, 255, 255));
+        btnLearnMore.setText("Learn more");
+        btnLearnMore.setToolTipText("");
+        btnLearnMore.setBorderPainted(false);
+        btnLearnMore.setFocusPainted(false);
+        pnlAbout.add(btnLearnMore, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 44, 140, 42));
+
+        pnlContent.add(pnlAbout, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 470, 900, 130));
+
+        lblContactTitle.setFont(new java.awt.Font("Helvetica Neue", 1, 26)); // NOI18N
+        lblContactTitle.setForeground(new java.awt.Color(22, 40, 44));
+        lblContactTitle.setText("Visit or contact us");
+        pnlContent.add(lblContactTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 645, 400, 36));
+
+        lblContactSub.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
+        lblContactSub.setForeground(new java.awt.Color(22, 40, 44));
+        lblContactSub.setText("Find the hospital and call quickly when you need help.");
+        pnlContent.add(lblContactSub, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 685, 500, 24));
+
+        pnlContactInfo.setBackground(new java.awt.Color(255, 255, 255));
+        pnlContactInfo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(213, 227, 230)));
+        pnlContactInfo.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblAddressIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon_location.png"))); // NOI18N
+        pnlContactInfo.add(lblAddressIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 42, 42));
+
+        lblAddressTitle.setFont(new java.awt.Font("Helvetica Neue", 1, 15)); // NOI18N
+        lblAddressTitle.setText("Address");
+        pnlContactInfo.add(lblAddressTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 18, 300, 22));
+
+        lblAddress.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
+        lblAddress.setText("Hospital Road, Kathmandu");
+        pnlContactInfo.add(lblAddress, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 40, 340, 22));
+
+        lblHoursIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon_clock.png"))); // NOI18N
+        pnlContactInfo.add(lblHoursIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 85, 42, 42));
+
+        lblHoursTitle.setFont(new java.awt.Font("Helvetica Neue", 1, 15)); // NOI18N
+        lblHoursTitle.setText("Working hours");
+        pnlContactInfo.add(lblHoursTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 83, 300, 22));
+
+        lblHours.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
+        lblHours.setText("Sun - Fri, 8:00 AM - 5:00 PM");
+        pnlContactInfo.add(lblHours, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 105, 340, 22));
+
+        lblMailIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon_mail.png"))); // NOI18N
+        pnlContactInfo.add(lblMailIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, 42, 42));
+
+        lblMailTitle.setFont(new java.awt.Font("Helvetica Neue", 1, 15)); // NOI18N
+        lblMailTitle.setText("Email");
+        pnlContactInfo.add(lblMailTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 148, 300, 22));
+
+        lblMail.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
+        lblMail.setText("info@hospital.com");
+        pnlContactInfo.add(lblMail, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 170, 340, 22));
+
+        pnlContent.add(pnlContactInfo, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 730, 440, 215));
+
+        pnlEmergency.setBackground(new java.awt.Color(255, 255, 255));
+        pnlEmergency.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(183, 50, 42)));
+        pnlEmergency.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        pnlEmergencyStripe.setBackground(new java.awt.Color(183, 50, 42));
+
+        javax.swing.GroupLayout pnlEmergencyStripeLayout = new javax.swing.GroupLayout(pnlEmergencyStripe);
+        pnlEmergencyStripe.setLayout(pnlEmergencyStripeLayout);
+        pnlEmergencyStripeLayout.setHorizontalGroup(
+            pnlEmergencyStripeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 6, Short.MAX_VALUE)
+        );
+        pnlEmergencyStripeLayout.setVerticalGroup(
+            pnlEmergencyStripeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 215, Short.MAX_VALUE)
+        );
+
+        pnlEmergency.add(pnlEmergencyStripe, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 6, 215));
+
+        lblEmergencyIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon_emergency.png"))); // NOI18N
+        pnlEmergency.add(lblEmergencyIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 22, 50, 50));
+
+        lblEmergencyTitle.setFont(new java.awt.Font("Helvetica Neue", 1, 15)); // NOI18N
+        lblEmergencyTitle.setText("Emergency / Ambulance");
+        pnlEmergency.add(lblEmergencyTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 20, 300, 22));
+
+        lblEmergencyPhone.setFont(new java.awt.Font("Helvetica Neue", 1, 30)); // NOI18N
+        lblEmergencyPhone.setForeground(new java.awt.Color(183, 50, 42));
+        lblEmergencyPhone.setText("01-XXXXXXX");
+        pnlEmergency.add(lblEmergencyPhone, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 44, 320, 40));
+
+        lblEmergencyHours.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
+        lblEmergencyHours.setText("Open 24 hours, every day");
+        pnlEmergency.add(lblEmergencyHours, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 88, 300, 22));
+        pnlEmergency.add(sepEmergency, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 128, 390, 10));
+
+        lblReceptionTitle.setFont(new java.awt.Font("Helvetica Neue", 1, 15)); // NOI18N
+        lblReceptionTitle.setText("Reception");
+        pnlEmergency.add(lblReceptionTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 145, 200, 22));
+
+        lblReceptionPhone.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
+        lblReceptionPhone.setText("01-XXXXXXX");
+        pnlEmergency.add(lblReceptionPhone, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 170, 200, 22));
+
+        pnlContent.add(pnlEmergency, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 730, 440, 215));
+
+        pnlFooter.setBackground(new java.awt.Color(22, 43, 51));
+
+        lblTermsAndServices.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        lblTermsAndServices.setForeground(new java.awt.Color(255, 255, 255));
+        lblTermsAndServices.setText("Terms of Service           ");
+
+        lblPrivacyPolicy.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        lblPrivacyPolicy.setForeground(new java.awt.Color(255, 255, 255));
+        lblPrivacyPolicy.setText("Privacy Policy");
+
+        lblContactUs.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        lblContactUs.setForeground(new java.awt.Color(255, 255, 255));
+        lblContactUs.setText("Contact Us");
+
+        lblCopyright.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        lblCopyright.setForeground(new java.awt.Color(255, 255, 255));
+        lblCopyright.setText("(c) 2026 Medica Hub");
+
+        javax.swing.GroupLayout pnlFooterLayout = new javax.swing.GroupLayout(pnlFooter);
+        pnlFooter.setLayout(pnlFooterLayout);
+        pnlFooterLayout.setHorizontalGroup(
+            pnlFooterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlFooterLayout.createSequentialGroup()
+                .addGap(61, 61, 61)
+                .addComponent(lblTermsAndServices, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblPrivacyPolicy, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(57, 57, 57)
+                .addComponent(lblContactUs, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 307, Short.MAX_VALUE)
+                .addComponent(lblCopyright, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20))
+        );
+        pnlFooterLayout.setVerticalGroup(
+            pnlFooterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlFooterLayout.createSequentialGroup()
+                .addGap(13, 13, 13)
+                .addGroup(pnlFooterLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblTermsAndServices)
+                    .addComponent(lblPrivacyPolicy)
+                    .addComponent(lblContactUs)
+                    .addComponent(lblCopyright))
+                .addContainerGap(17, Short.MAX_VALUE))
+        );
+
+        pnlContent.add(pnlFooter, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 990, 1010, 50));
+
+        scrollPane.setViewportView(pnlContent);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(scrollPane)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 659, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(scrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 647, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
@@ -152,12 +452,59 @@ public class HomeForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnHeroLogin;
+    private javax.swing.JButton btnLearnMore;
     private javax.swing.JButton btnLogin;
+    private javax.swing.JButton btnRegister;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblAbout;
+    private javax.swing.JLabel lblAboutIcon;
+    private javax.swing.JLabel lblAboutText;
+    private javax.swing.JLabel lblAboutTitle;
+    private javax.swing.JLabel lblAddress;
+    private javax.swing.JLabel lblAddressIcon;
+    private javax.swing.JLabel lblAddressTitle;
+    private javax.swing.JLabel lblBadge;
+    private javax.swing.JLabel lblContactSub;
+    private javax.swing.JLabel lblContactTitle;
+    private javax.swing.JLabel lblContactUs;
+    private javax.swing.JLabel lblCopyright;
     private javax.swing.JLabel lblEmergency;
+    private javax.swing.JLabel lblEmergencyHours;
+    private javax.swing.JLabel lblEmergencyIcon;
+    private javax.swing.JLabel lblEmergencyPhone;
+    private javax.swing.JLabel lblEmergencyTitle;
+    private javax.swing.JLabel lblHeroImage;
+    private javax.swing.JLabel lblHeroText;
+    private javax.swing.JLabel lblHeroTitle1;
+    private javax.swing.JLabel lblHeroTitle2;
     private javax.swing.JLabel lblHome;
+    private javax.swing.JLabel lblHours;
+    private javax.swing.JLabel lblHoursIcon;
+    private javax.swing.JLabel lblHoursTitle;
+    private javax.swing.JLabel lblLearnMore;
+    private javax.swing.JLabel lblMail;
+    private javax.swing.JLabel lblMailIcon;
+    private javax.swing.JLabel lblMailTitle;
     private javax.swing.JLabel lblNameMedicaHub;
+    private javax.swing.JLabel lblPrivacyPolicy;
+    private javax.swing.JLabel lblReceptionPhone;
+    private javax.swing.JLabel lblReceptionTitle;
+    private javax.swing.JLabel lblStat1;
+    private javax.swing.JLabel lblStat1Text;
+    private javax.swing.JLabel lblStat2;
+    private javax.swing.JLabel lblStat2Text;
+    private javax.swing.JLabel lblStat3;
+    private javax.swing.JLabel lblStat3Text;
+    private javax.swing.JLabel lblTermsAndServices;
+    private javax.swing.JPanel pnlAbout;
+    private javax.swing.JPanel pnlContactInfo;
+    private javax.swing.JPanel pnlContent;
+    private javax.swing.JPanel pnlEmergency;
+    private javax.swing.JPanel pnlEmergencyStripe;
+    private javax.swing.JPanel pnlFooter;
     private javax.swing.JPanel pnlHeader;
+    private javax.swing.JScrollPane scrollPane;
+    private javax.swing.JSeparator sepEmergency;
     // End of variables declaration//GEN-END:variables
 }
