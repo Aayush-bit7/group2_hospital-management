@@ -3,6 +3,8 @@ package controller;
 import dao.UserDao;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import javax.swing.JOptionPane;
 import model.Userdata;
 import view.RegisterForm;
@@ -21,15 +23,19 @@ public class RegisterController {
         this.userView = userView;
         userView.addRegisterListener(new RegisterListener());
         userView.addLoginLinkListener(new LoginLinkListener());
+        userView.addHomeLinkListener(new HomeLinkListener());
     }
 
-    public void open() {
+        public void open() {
+        this.userView.setLocationRelativeTo(null);
         this.userView.setVisible(true);
     }
-
+    
+      
     public void close() {
         this.userView.dispose();
     }
+    
 
     // Runs when the Register button is clicked
     class RegisterListener implements ActionListener {
@@ -114,6 +120,15 @@ public class RegisterController {
         public void actionPerformed(ActionEvent e) {
             LoginController loginController = new LoginController(new view.LoginForm());
             loginController.open();
+            close();
+        }
+    }
+
+    // Runs when "Home" in the header is clicked
+    class HomeLinkListener extends MouseAdapter {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+            new HomeController(new view.HomeForm()).open();
             close();
         }
     }

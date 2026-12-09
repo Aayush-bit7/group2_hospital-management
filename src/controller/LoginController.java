@@ -27,9 +27,11 @@ public class LoginController {
         loginView.addRegisterLinkListener(new RegisterLinkListener());
         loginView.addRoleListener(new RoleListener());
         loginView.addForgotPasswordListener(new ForgotPasswordListener());
+        loginView.addHomeLinkListener(new HomeLinkListener());
     }
 
     public void open() {
+        this.loginView.setLocationRelativeTo(null);
         this.loginView.setVisible(true);
     }
 
@@ -82,11 +84,21 @@ public class LoginController {
             selectedRole = e.getActionCommand();
         }
     }
-        // "Forgot password?"
+
+    // "Forgot password?"
     class ForgotPasswordListener extends MouseAdapter {
         @Override
         public void mouseClicked(MouseEvent e) {
             new ForgotPasswordController(new view.ForgotPasswordForm()).open();
+            close();
+        }
+    }
+
+    // "Home" in the header
+    class HomeLinkListener extends MouseAdapter {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+            new HomeController(new view.HomeForm()).open();
             close();
         }
     }

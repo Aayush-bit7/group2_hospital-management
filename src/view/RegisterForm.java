@@ -31,7 +31,7 @@ public class RegisterForm extends javax.swing.JFrame {
         pnlHeader = new javax.swing.JPanel();
         lblNameMedicaHub = new javax.swing.JLabel();
         lblAbout = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
+        lblLogo = new javax.swing.JLabel();
         btnLogin = new javax.swing.JButton();
         lblHome = new javax.swing.JLabel();
         lblEmergency = new javax.swing.JLabel();
@@ -66,6 +66,7 @@ public class RegisterForm extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1016, 719));
+        setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         pnlHeader.setBackground(new java.awt.Color(255, 255, 255));
@@ -78,7 +79,7 @@ public class RegisterForm extends javax.swing.JFrame {
         lblAbout.setForeground(new java.awt.Color(51, 51, 51));
         lblAbout.setText("About");
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
 
         btnLogin.setBackground(new java.awt.Color(0, 102, 102));
         btnLogin.setFont(new java.awt.Font("Helvetica Neue", 1, 15)); // NOI18N
@@ -100,7 +101,7 @@ public class RegisterForm extends javax.swing.JFrame {
             pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlHeaderLayout.createSequentialGroup()
                 .addGap(49, 49, 49)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblNameMedicaHub)
                 .addGap(203, 203, 203)
@@ -129,7 +130,7 @@ public class RegisterForm extends javax.swing.JFrame {
                             .addComponent(lblEmergency)
                             .addComponent(lblAbout)
                             .addComponent(lblNameMedicaHub, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(lblLogo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
@@ -181,7 +182,7 @@ public class RegisterForm extends javax.swing.JFrame {
         lblGender.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
         lblGender.setText("Gender");
 
-        cmbGender.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Male", "Female", "Other" }));
+        cmbGender.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select", "Male", "Female", "Other" }));
         cmbGender.setToolTipText("");
         cmbGender.addActionListener(this::cmbGenderActionPerformed);
 
@@ -435,7 +436,6 @@ public class RegisterForm extends javax.swing.JFrame {
     private javax.swing.JCheckBox chkTerms;
     private javax.swing.JComboBox<String> cmbGender;
     private com.toedter.calendar.JDateChooser dcDob;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblAbout;
     private javax.swing.JLabel lblAddress;
     private javax.swing.JLabel lblConfirm;
@@ -448,6 +448,7 @@ public class RegisterForm extends javax.swing.JFrame {
     private javax.swing.JLabel lblGender;
     private javax.swing.JLabel lblHome;
     private javax.swing.JLabel lblIllustration;
+    private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblNameMedicaHub;
     private javax.swing.JLabel lblPassword1;
     private javax.swing.JLabel lblPhone;
@@ -467,17 +468,18 @@ public class RegisterForm extends javax.swing.JFrame {
     private javax.swing.JTextField txtPhone;
     // End of variables declaration//GEN-END:variables
 
-           public void addRegisterListener(java.awt.event.ActionListener listener) {
+    public void addHomeLinkListener(java.awt.event.MouseListener l) {
+        lblHome.addMouseListener(l);
+    }
+    public void addRegisterListener(java.awt.event.ActionListener listener) {
         btnRegister.addActionListener(listener);
     }
 
     public void addLoginLinkListener(java.awt.event.ActionListener listener) {
         btnLogin.addActionListener(listener);
     }
+     
     
-    /**
-     * @return the full name field
-     */
     public javax.swing.JTextField getFullNameField() {
         return txtFullName;
     }

@@ -13,7 +13,7 @@ public class Group2_hospitalManagement {
     /**
      * @param args the command line arguments
      */
-    public static void main(String[] args) {
+        public static void main(String[] args) {
         try {
             javax.swing.UIManager.setLookAndFeel(
                     javax.swing.UIManager.getCrossPlatformLookAndFeelClassName());
@@ -21,9 +21,9 @@ public class Group2_hospitalManagement {
             System.out.println(e);
         }
 
-               view.HomeForm homeForm = new view.HomeForm();
+        view.HomeForm homeForm = new view.HomeForm();
         controller.HomeController controller = new controller.HomeController(homeForm);
         controller.open();
     }
-
+        
 }

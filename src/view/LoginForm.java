@@ -56,7 +56,7 @@ public class LoginForm extends javax.swing.JFrame {
         pnlHeader = new javax.swing.JPanel();
         lblNameMedicaHub = new javax.swing.JLabel();
         lblAbout = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
+        lblLogo = new javax.swing.JLabel();
         lblHome = new javax.swing.JLabel();
         lblEmergency = new javax.swing.JLabel();
 
@@ -280,7 +280,7 @@ public class LoginForm extends javax.swing.JFrame {
         lblAbout.setForeground(new java.awt.Color(51, 51, 51));
         lblAbout.setText("About");
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
 
         lblHome.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
         lblHome.setForeground(new java.awt.Color(51, 51, 51));
@@ -296,7 +296,7 @@ public class LoginForm extends javax.swing.JFrame {
             pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlHeaderLayout.createSequentialGroup()
                 .addGap(49, 49, 49)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblNameMedicaHub)
                 .addGap(203, 203, 203)
@@ -319,7 +319,7 @@ public class LoginForm extends javax.swing.JFrame {
                             .addComponent(lblEmergency)
                             .addComponent(lblAbout)
                             .addComponent(lblNameMedicaHub, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(lblLogo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
@@ -403,7 +403,6 @@ public class LoginForm extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLogin;
     private javax.swing.ButtonGroup buttonGroup1;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblAbout;
     private javax.swing.JLabel lblContactUs;
     private javax.swing.JLabel lblCopyright;
@@ -413,6 +412,7 @@ public class LoginForm extends javax.swing.JFrame {
     private javax.swing.JLabel lblHome;
     private javax.swing.JLabel lblIllustration;
     private javax.swing.JLabel lblLoginAs;
+    private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblNameMedicaHub;
     private javax.swing.JLabel lblPassword;
     private javax.swing.JLabel lblPrivacyPolicy;
@@ -434,7 +434,10 @@ public class LoginForm extends javax.swing.JFrame {
     private javax.swing.JPasswordField txtPassword;
     // End of variables declaration//GEN-END:variables
 
-public void addLoginListener(java.awt.event.ActionListener listener) {
+    public void addHomeLinkListener(java.awt.event.MouseListener l) {
+        lblHome.addMouseListener(l);
+    }
+    public void addLoginListener(java.awt.event.ActionListener listener) {
         btnLogin.addActionListener(listener);
     }
 
