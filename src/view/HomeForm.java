@@ -31,7 +31,7 @@ public class HomeForm extends javax.swing.JFrame {
         pnlHeader = new javax.swing.JPanel();
         lblNameMedicaHub = new javax.swing.JLabel();
         lblAbout = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
+        lblLogo = new javax.swing.JLabel();
         btnLogin = new javax.swing.JButton();
         lblHome = new javax.swing.JLabel();
         lblEmergency = new javax.swing.JLabel();
@@ -85,6 +85,7 @@ public class HomeForm extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Medica Hub");
+        setResizable(false);
 
         pnlHeader.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -96,7 +97,7 @@ public class HomeForm extends javax.swing.JFrame {
         lblAbout.setForeground(new java.awt.Color(51, 51, 51));
         lblAbout.setText("About");
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
 
         btnLogin.setBackground(new java.awt.Color(0, 102, 102));
         btnLogin.setFont(new java.awt.Font("Helvetica Neue", 1, 15)); // NOI18N
@@ -119,7 +120,7 @@ public class HomeForm extends javax.swing.JFrame {
             pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlHeaderLayout.createSequentialGroup()
                 .addGap(49, 49, 49)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblNameMedicaHub)
                 .addGap(203, 203, 203)
@@ -148,7 +149,7 @@ public class HomeForm extends javax.swing.JFrame {
                             .addComponent(lblEmergency)
                             .addComponent(lblAbout)
                             .addComponent(lblNameMedicaHub, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(lblLogo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
@@ -414,8 +415,8 @@ public class HomeForm extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(scrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 647, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(scrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 655, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
@@ -456,7 +457,6 @@ public class HomeForm extends javax.swing.JFrame {
     private javax.swing.JButton btnLearnMore;
     private javax.swing.JButton btnLogin;
     private javax.swing.JButton btnRegister;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblAbout;
     private javax.swing.JLabel lblAboutIcon;
     private javax.swing.JLabel lblAboutText;
@@ -483,6 +483,7 @@ public class HomeForm extends javax.swing.JFrame {
     private javax.swing.JLabel lblHoursIcon;
     private javax.swing.JLabel lblHoursTitle;
     private javax.swing.JLabel lblLearnMore;
+    private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblMail;
     private javax.swing.JLabel lblMailIcon;
     private javax.swing.JLabel lblMailTitle;
