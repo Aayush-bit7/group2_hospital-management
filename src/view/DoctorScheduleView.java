@@ -48,12 +48,12 @@ public class DoctorScheduleView extends javax.swing.JFrame {
         tglThu = new javax.swing.JToggleButton();
         tglSun = new javax.swing.JToggleButton();
         lblShiftEnd = new javax.swing.JLabel();
-        txtShiftEnd = new javax.swing.JTextField();
         lblLeaveDate = new javax.swing.JLabel();
-        txtLeaveDate = new javax.swing.JTextField();
         lblShiftStart = new javax.swing.JLabel();
-        txtShiftStart = new javax.swing.JTextField();
         btnSaveSchedule = new javax.swing.JButton();
+        dcLeaveDate = new com.toedter.calendar.JDateChooser();
+        tpShiftEnd = new com.github.lgooddatepicker.components.TimePicker();
+        tpShiftStart = new com.github.lgooddatepicker.components.TimePicker();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Medica Hub - Doctor Schedule");
@@ -193,31 +193,15 @@ public class DoctorScheduleView extends javax.swing.JFrame {
         lblShiftEnd.setText("Shift end");
         pnlContent.add(lblShiftEnd, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 150, 360, 26));
 
-        txtShiftEnd.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
-        txtShiftEnd.setText("16:00");
-        txtShiftEnd.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(217, 230, 232), 1, true), javax.swing.BorderFactory.createEmptyBorder(0, 15, 0, 15)));
-        pnlContent.add(txtShiftEnd, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 180, 360, 52));
-
         lblLeaveDate.setFont(new java.awt.Font("Segoe UI", 1, 17)); // NOI18N
         lblLeaveDate.setForeground(new java.awt.Color(11, 47, 51));
         lblLeaveDate.setText("Leave date");
         pnlContent.add(lblLeaveDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, 750, 52));
 
-        txtLeaveDate.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
-        txtLeaveDate.setText("20 Nov 2026");
-        txtLeaveDate.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(217, 230, 232), 1, true), javax.swing.BorderFactory.createEmptyBorder(0, 15, 0, 15)));
-        txtLeaveDate.addActionListener(this::txtLeaveDateActionPerformed);
-        pnlContent.add(txtLeaveDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 300, 750, 52));
-
         lblShiftStart.setFont(new java.awt.Font("Segoe UI", 1, 17)); // NOI18N
         lblShiftStart.setForeground(new java.awt.Color(11, 47, 51));
         lblShiftStart.setText("Shift start");
         pnlContent.add(lblShiftStart, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, 360, 26));
-
-        txtShiftStart.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
-        txtShiftStart.setText("09:00");
-        txtShiftStart.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(217, 230, 232), 1, true), javax.swing.BorderFactory.createEmptyBorder(0, 15, 0, 15)));
-        pnlContent.add(txtShiftStart, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 180, 360, 52));
 
         btnSaveSchedule.setBackground(new java.awt.Color(14, 124, 134));
         btnSaveSchedule.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
@@ -228,6 +212,15 @@ public class DoctorScheduleView extends javax.swing.JFrame {
         btnSaveSchedule.addActionListener(this::btnSaveScheduleActionPerformed);
         pnlContent.add(btnSaveSchedule, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 370, 750, 52));
 
+        dcLeaveDate.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        pnlContent.add(dcLeaveDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 305, 750, 52));
+
+        tpShiftEnd.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        pnlContent.add(tpShiftEnd, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 180, 360, 52));
+
+        tpShiftStart.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        pnlContent.add(tpShiftStart, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 180, 360, 52));
+
         getContentPane().add(pnlContent, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 70, 790, 640));
 
         setSize(new java.awt.Dimension(1016, 719));
@@ -237,10 +230,6 @@ public class DoctorScheduleView extends javax.swing.JFrame {
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnLogoutActionPerformed
-
-    private void txtLeaveDateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtLeaveDateActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtLeaveDateActionPerformed
 
     private void btnSaveScheduleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveScheduleActionPerformed
         // TODO add your handling code here:
@@ -277,6 +266,7 @@ public class DoctorScheduleView extends javax.swing.JFrame {
     private javax.swing.JButton btnPatients;
     private javax.swing.JButton btnSaveSchedule;
     private javax.swing.JButton btnSchedule;
+    private com.toedter.calendar.JDateChooser dcLeaveDate;
     private javax.swing.JLabel lblAppName;
     private javax.swing.JLabel lblAvatar;
     private javax.swing.JLabel lblLeaveDate;
@@ -295,8 +285,27 @@ public class DoctorScheduleView extends javax.swing.JFrame {
     private javax.swing.JToggleButton tglThu;
     private javax.swing.JToggleButton tglTue;
     private javax.swing.JToggleButton tglWed;
-    private javax.swing.JTextField txtLeaveDate;
-    private javax.swing.JTextField txtShiftEnd;
-    private javax.swing.JTextField txtShiftStart;
+    private com.github.lgooddatepicker.components.TimePicker tpShiftEnd;
+    private com.github.lgooddatepicker.components.TimePicker tpShiftStart;
     // End of variables declaration//GEN-END:variables
+    public void addSaveListener(java.awt.event.ActionListener listener) {
+        btnSaveSchedule.addActionListener(listener);
+    }
+
+    public void addLogoutListener(java.awt.event.ActionListener listener) {
+        btnLogout.addActionListener(listener);
+    }
+
+    public javax.swing.JToggleButton getMonButton() { return tglMon; }
+    public javax.swing.JToggleButton getTueButton() { return tglTue; }
+    public javax.swing.JToggleButton getWedButton() { return tglWed; }
+    public javax.swing.JToggleButton getThuButton() { return tglThu; }
+    public javax.swing.JToggleButton getFriButton() { return tglFri; }
+    public javax.swing.JToggleButton getSatButton() { return tglSat; }
+    public javax.swing.JToggleButton getSunButton() { return tglSun; }
+
+    public com.github.lgooddatepicker.components.TimePicker getShiftStartPicker() { return tpShiftStart; }
+    public com.github.lgooddatepicker.components.TimePicker getShiftEndPicker() { return tpShiftEnd; }
+
+    public com.toedter.calendar.JDateChooser getLeaveDateChooser() { return dcLeaveDate; }
 }
