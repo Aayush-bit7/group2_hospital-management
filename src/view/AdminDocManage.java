@@ -33,6 +33,8 @@ public class AdminDocManage extends javax.swing.JFrame {
         jPanel2 = new javax.swing.JPanel();
         Adminlabel = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
         sidebarpanel = new javax.swing.JPanel();
         logoutbutton = new javax.swing.JButton();
         Dashboardbutton = new javax.swing.JToggleButton();
@@ -77,12 +79,25 @@ public class AdminDocManage extends javax.swing.JFrame {
         Adminlabel.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
         Adminlabel.setForeground(new java.awt.Color(11, 47, 51));
         Adminlabel.setText("Admin");
-        jPanel2.add(Adminlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(932, 20, 70, 30));
+        jPanel2.add(Adminlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(920, 25, 70, 30));
 
         jLabel6.setFont(new java.awt.Font("Helvetica Neue", 1, 24)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(11, 47, 51));
         jLabel6.setText("Medica Hub");
-        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 10, 160, 50));
+        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 10, 160, 50));
+
+        jLabel8.setBackground(new java.awt.Color(14, 124, 134));
+        jLabel8.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+        jLabel8.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel8.setText("A");
+        jLabel8.setToolTipText("");
+        jLabel8.setOpaque(true);
+        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(870, 20, 40, 40));
+
+        jLabel7.setIcon(new javax.swing.ImageIcon("/Users/samyampoudel/Downloads/logo-48x48-transparent.png")); // NOI18N
+        jLabel7.setText("jLabel7");
+        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 11, 48, 48));
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1020, 80));
 
@@ -91,12 +106,12 @@ public class AdminDocManage extends javax.swing.JFrame {
 
         logoutbutton.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
         logoutbutton.setForeground(new java.awt.Color(224, 160, 48));
-        logoutbutton.setText("[-> Logout");
+        logoutbutton.setText("Logout");
         logoutbutton.setBorder(null);
         logoutbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         logoutbutton.setName(""); // NOI18N
         logoutbutton.addActionListener(this::logoutbuttonActionPerformed);
-        sidebarpanel.add(logoutbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 590, 150, 50));
+        sidebarpanel.add(logoutbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 580, 150, 50));
 
         buttonGroup1.add(Dashboardbutton);
         Dashboardbutton.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
@@ -144,7 +159,7 @@ public class AdminDocManage extends javax.swing.JFrame {
         morebutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         sidebarpanel.add(morebutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 260, 186, 48));
 
-        jPanel1.add(sidebarpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 210, 650));
+        jPanel1.add(sidebarpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 210, 640));
 
         jTextField1.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         jTextField1.setHorizontalAlignment(javax.swing.JTextField.LEFT);
@@ -316,6 +331,8 @@ public class AdminDocManage extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel4;
