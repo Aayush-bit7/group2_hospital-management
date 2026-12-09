@@ -507,4 +507,38 @@ public class HomeForm extends javax.swing.JFrame {
     private javax.swing.JScrollPane scrollPane;
     private javax.swing.JSeparator sepEmergency;
     // End of variables declaration//GEN-END:variables
+
+    public void addLoginListener(java.awt.event.ActionListener l) {
+        btnLogin.addActionListener(l);
+        btnHeroLogin.addActionListener(l);
+    }
+
+    public void addRegisterListener(java.awt.event.ActionListener l) {
+        btnRegister.addActionListener(l);
+    }
+
+    public void addLearnMoreListener(java.awt.event.ActionListener l) {
+        btnLearnMore.addActionListener(l);
+    }
+
+    public void addAboutLinkListener(java.awt.event.MouseListener l) {
+        lblLearnMore.addMouseListener(l);
+        lblAbout.addMouseListener(l);
+    }
+
+    public void addEmergencyLinkListener(java.awt.event.MouseListener l) {
+        lblEmergency.addMouseListener(l);
+    }
+
+    public javax.swing.JScrollPane getScrollPane() {
+        return scrollPane;
+    }
+
+    public javax.swing.JPanel getAboutPanel() {
+        return pnlAbout;
+    }
+
+    public javax.swing.JLabel getContactTitle() {
+        return lblContactTitle;
+    }
 }

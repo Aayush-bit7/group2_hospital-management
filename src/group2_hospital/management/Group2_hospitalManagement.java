@@ -21,8 +21,8 @@ public class Group2_hospitalManagement {
             System.out.println(e);
         }
 
-        view.LoginForm loginForm = new view.LoginForm();
-        controller.LoginController controller = new controller.LoginController(loginForm);
+               view.HomeForm homeForm = new view.HomeForm();
+        controller.HomeController controller = new controller.HomeController(homeForm);
         controller.open();
     }
 
