@@ -29,11 +29,6 @@ public class LoginForm extends javax.swing.JFrame {
     private void initComponents() {
 
         buttonGroup1 = new javax.swing.ButtonGroup();
-        pnlHeader = new javax.swing.JPanel();
-        lblNameMedicaHub = new javax.swing.JLabel();
-        lblHome = new javax.swing.JLabel();
-        lblAbout = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
         pnlLeft = new javax.swing.JPanel();
         lblIllustration = new javax.swing.JLabel();
         lblWelcome = new javax.swing.JLabel();
@@ -58,56 +53,15 @@ public class LoginForm extends javax.swing.JFrame {
         lblPrivacyPolicy = new javax.swing.JLabel();
         lblContactUs = new javax.swing.JLabel();
         lblCopyright = new javax.swing.JLabel();
+        pnlHeader = new javax.swing.JPanel();
+        lblNameMedicaHub = new javax.swing.JLabel();
+        lblAbout = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        lblHome = new javax.swing.JLabel();
+        lblEmergency = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
-
-        pnlHeader.setBackground(new java.awt.Color(255, 255, 255));
-
-        lblNameMedicaHub.setFont(new java.awt.Font("Helvetica Neue", 1, 23)); // NOI18N
-        lblNameMedicaHub.setForeground(new java.awt.Color(0, 102, 102));
-        lblNameMedicaHub.setText("Medica Hub");
-
-        lblHome.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        lblHome.setForeground(new java.awt.Color(51, 51, 51));
-        lblHome.setText("Home");
-
-        lblAbout.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        lblAbout.setForeground(new java.awt.Color(51, 51, 51));
-        lblAbout.setText("About");
-
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
-
-        javax.swing.GroupLayout pnlHeaderLayout = new javax.swing.GroupLayout(pnlHeader);
-        pnlHeader.setLayout(pnlHeaderLayout);
-        pnlHeaderLayout.setHorizontalGroup(
-            pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlHeaderLayout.createSequentialGroup()
-                .addGap(49, 49, 49)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(lblNameMedicaHub, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(333, 333, 333)
-                .addComponent(lblHome)
-                .addGap(97, 97, 97)
-                .addComponent(lblAbout)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        pnlHeaderLayout.setVerticalGroup(
-            pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(lblNameMedicaHub, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlHeaderLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlHeaderLayout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addGap(12, 12, 12))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlHeaderLayout.createSequentialGroup()
-                        .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(lblHome)
-                            .addComponent(lblAbout))
-                        .addContainerGap())))
-        );
 
         pnlLeft.setBackground(new java.awt.Color(230, 241, 243));
 
@@ -316,6 +270,59 @@ public class LoginForm extends javax.swing.JFrame {
                 .addContainerGap(13, Short.MAX_VALUE))
         );
 
+        pnlHeader.setBackground(new java.awt.Color(255, 255, 255));
+
+        lblNameMedicaHub.setFont(new java.awt.Font("Helvetica Neue", 1, 23)); // NOI18N
+        lblNameMedicaHub.setForeground(new java.awt.Color(0, 102, 102));
+        lblNameMedicaHub.setText("Medica Hub");
+
+        lblAbout.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        lblAbout.setForeground(new java.awt.Color(51, 51, 51));
+        lblAbout.setText("About");
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
+
+        lblHome.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        lblHome.setForeground(new java.awt.Color(51, 51, 51));
+        lblHome.setText("Home");
+
+        lblEmergency.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        lblEmergency.setForeground(new java.awt.Color(51, 51, 51));
+        lblEmergency.setText("Emergency Contacts");
+
+        javax.swing.GroupLayout pnlHeaderLayout = new javax.swing.GroupLayout(pnlHeader);
+        pnlHeader.setLayout(pnlHeaderLayout);
+        pnlHeaderLayout.setHorizontalGroup(
+            pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlHeaderLayout.createSequentialGroup()
+                .addGap(49, 49, 49)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblNameMedicaHub)
+                .addGap(203, 203, 203)
+                .addComponent(lblHome)
+                .addGap(65, 65, 65)
+                .addComponent(lblEmergency)
+                .addGap(57, 57, 57)
+                .addComponent(lblAbout)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        pnlHeaderLayout.setVerticalGroup(
+            pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlHeaderLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(pnlHeaderLayout.createSequentialGroup()
+                        .addGap(0, 5, Short.MAX_VALUE)
+                        .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblHome, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblEmergency)
+                            .addComponent(lblAbout)
+                            .addComponent(lblNameMedicaHub, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -327,13 +334,13 @@ public class LoginForm extends javax.swing.JFrame {
                 .addComponent(pnlCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(33, 33, 33))
             .addComponent(pnlFooter, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlHeader, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 50, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 48, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(pnlCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(pnlLeft, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -401,6 +408,7 @@ public class LoginForm extends javax.swing.JFrame {
     private javax.swing.JLabel lblContactUs;
     private javax.swing.JLabel lblCopyright;
     private javax.swing.JLabel lblEmail;
+    private javax.swing.JLabel lblEmergency;
     private javax.swing.JLabel lblForgot;
     private javax.swing.JLabel lblHome;
     private javax.swing.JLabel lblIllustration;
