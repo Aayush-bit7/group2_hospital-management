@@ -40,8 +40,19 @@ public class PatientHomeView extends javax.swing.JFrame {
         btnMyHealth = new javax.swing.JButton();
         btnBills = new javax.swing.JButton();
         btnLogout = new javax.swing.JButton();
+        pnlContent = new javax.swing.JPanel();
+        lblWelcome = new javax.swing.JLabel();
+        lblUpcoming = new javax.swing.JLabel();
+        scrAppointments = new javax.swing.JScrollPane();
+        tblAppointments = new javax.swing.JTable();
+        btnCancelAppointment = new javax.swing.JButton();
+        btnBookAppointment = new javax.swing.JButton();
+        btnFeedback = new javax.swing.JButton();
+        lblCancelNote = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Medica Hub - Home");
+        setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         pnlHeader.setBackground(new java.awt.Color(255, 255, 255));
@@ -122,7 +133,84 @@ public class PatientHomeView extends javax.swing.JFrame {
 
         getContentPane().add(pnlSidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 210, 640));
 
-        setBounds(0, 0, 1016, 719);
+        pnlContent.setBackground(new java.awt.Color(244, 248, 249));
+        pnlContent.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblWelcome.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblWelcome.setForeground(new java.awt.Color(11, 47, 51));
+        lblWelcome.setText("Hello, Ram");
+        pnlContent.add(lblWelcome, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 600, 40));
+
+        lblUpcoming.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblUpcoming.setForeground(new java.awt.Color(11, 47, 51));
+        lblUpcoming.setText("Upcoming appointments");
+        pnlContent.add(lblUpcoming, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 90, 400, 30));
+
+        tblAppointments.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        tblAppointments.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {"Dr. Sita Sharma", "10 Nov", "10:00", "Confirmed"},
+                {"Dr. Hari Karki", "12 Nov", "14:00", "Pending"},
+                {"Dr. Mina Rai", "02 Nov", "09:00", "Completed"}
+            },
+            new String [] {
+                "Doctor", "Date", "Time", "Status"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblAppointments.setGridColor(new java.awt.Color(217, 230, 232));
+        tblAppointments.setRowHeight(36);
+        scrAppointments.setViewportView(tblAppointments);
+
+        pnlContent.add(scrAppointments, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 135, 740, 200));
+
+        btnCancelAppointment.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnCancelAppointment.setForeground(new java.awt.Color(0, 102, 102));
+        btnCancelAppointment.setText("Cancel selected");
+        btnCancelAppointment.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 102, 102)));
+        btnCancelAppointment.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnCancelAppointment.setFocusPainted(false);
+        pnlContent.add(btnCancelAppointment, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 355, 235, 50));
+
+        btnBookAppointment.setBackground(new java.awt.Color(0, 102, 102));
+        btnBookAppointment.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnBookAppointment.setForeground(new java.awt.Color(255, 255, 255));
+        btnBookAppointment.setText("+ Book appointment");
+        btnBookAppointment.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnBookAppointment.setFocusPainted(false);
+        pnlContent.add(btnBookAppointment, new org.netbeans.lib.awtextra.AbsoluteConstraints(272, 355, 235, 50));
+
+        btnFeedback.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnFeedback.setForeground(new java.awt.Color(0, 102, 102));
+        btnFeedback.setText("Give feedback");
+        btnFeedback.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 102, 102)));
+        btnFeedback.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnFeedback.setFocusPainted(false);
+        pnlContent.add(btnFeedback, new org.netbeans.lib.awtextra.AbsoluteConstraints(525, 355, 235, 50));
+
+        lblCancelNote.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblCancelNote.setForeground(new java.awt.Color(0, 102, 102));
+        lblCancelNote.setText("Cancelled slots become available again");
+        pnlContent.add(lblCancelNote, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 420, 500, 20));
+
+        getContentPane().add(pnlContent, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 70, 790, 640));
+
+        setSize(new java.awt.Dimension(1016, 719));
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnProfileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProfileActionPerformed
@@ -165,15 +253,24 @@ public class PatientHomeView extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAppointments;
     private javax.swing.JButton btnBills;
+    private javax.swing.JButton btnBookAppointment;
+    private javax.swing.JButton btnCancelAppointment;
+    private javax.swing.JButton btnFeedback;
     private javax.swing.JButton btnHome;
     private javax.swing.JButton btnLogout;
     private javax.swing.JButton btnMyHealth;
     private javax.swing.JButton btnProfile;
     private javax.swing.JLabel lblAppName;
     private javax.swing.JLabel lblAvatar;
+    private javax.swing.JLabel lblCancelNote;
     private javax.swing.JLabel lblLogo;
+    private javax.swing.JLabel lblUpcoming;
     private javax.swing.JLabel lblUserName;
+    private javax.swing.JLabel lblWelcome;
+    private javax.swing.JPanel pnlContent;
     private javax.swing.JPanel pnlHeader;
     private javax.swing.JPanel pnlSidebar;
+    private javax.swing.JScrollPane scrAppointments;
+    private javax.swing.JTable tblAppointments;
     // End of variables declaration//GEN-END:variables
 }
