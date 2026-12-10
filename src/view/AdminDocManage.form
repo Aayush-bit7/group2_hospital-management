@@ -128,7 +128,7 @@
             <Component class="javax.swing.JLabel" name="jLabel7">
               <Properties>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="2" name="/Users/samyampoudel/Downloads/logo-48x48-transparent.png"/>
+                  <Image iconType="3" name="/images/logo-48x48-transparent.png"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="jLabel7"/>
               </Properties>
@@ -215,7 +215,7 @@
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Helvetica Neue" size="18" style="0"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Appontments"/>
+                <Property name="text" type="java.lang.String" value="Appointments"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                   <Border info="null"/>
                 </Property>
@@ -379,22 +379,44 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Component class="javax.swing.JTextField" name="jTextField12">
+            <Component class="javax.swing.JComboBox" name="shiftTimeCombo">
               <Properties>
-                <Property name="horizontalAlignment" type="int" value="2"/>
-                <Property name="text" type="java.lang.String" value="e.g.9:00 AM-5:00 PM"/>
-                <Property name="toolTipText" type="java.lang.String" value=""/>
+                <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                  <StringArray count="5">
+                    <StringItem index="0" value="6:00 AM-2:00 PM"/>
+                    <StringItem index="1" value="9:00 AM-5:00 PM"/>
+                    <StringItem index="2" value="10:00 AM-4:00 PM"/>
+                    <StringItem index="3" value="2:00 PM-10:00 PM"/>
+                    <StringItem index="4" value="10:00 PM-6:00 AM"/>
+                  </StringArray>
+                </Property>
               </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+              </AuxValues>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
                   <AbsoluteConstraints x="509" y="151" width="222" height="40"/>
                 </Constraint>
               </Constraints>
             </Component>
-            <Component class="javax.swing.JTextField" name="jTextField13">
+            <Component class="javax.swing.JComboBox" name="workingDaysCombo">
               <Properties>
-                <Property name="text" type="java.lang.String" value="e.g. Sun-Fri"/>
+                <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                  <StringArray count="7">
+                    <StringItem index="0" value="Sun-Fri"/>
+                    <StringItem index="1" value="Sun-Thu"/>
+                    <StringItem index="2" value="Mon-Fri"/>
+                    <StringItem index="3" value="Sun-Wed"/>
+                    <StringItem index="4" value="Wed-Sat"/>
+                    <StringItem index="5" value="Sat-Sun"/>
+                    <StringItem index="6" value="All days"/>
+                  </StringArray>
+                </Property>
               </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+              </AuxValues>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
                   <AbsoluteConstraints x="263" y="151" width="222" height="40"/>
@@ -483,11 +505,15 @@
             <Component class="javax.swing.JComboBox" name="jComboBox1">
               <Properties>
                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                  <StringArray count="4">
-                    <StringItem index="0" value="Physician"/>
-                    <StringItem index="1" value="Gynocologist"/>
-                    <StringItem index="2" value="Cardiology"/>
+                  <StringArray count="8">
+                    <StringItem index="0" value="General Medicine"/>
+                    <StringItem index="1" value="Cardiology"/>
+                    <StringItem index="2" value="Gynecology"/>
                     <StringItem index="3" value="Pediatrics"/>
+                    <StringItem index="4" value="Orthopedics"/>
+                    <StringItem index="5" value="Dermatology"/>
+                    <StringItem index="6" value="ENT"/>
+                    <StringItem index="7" value="Neurology"/>
                   </StringArray>
                 </Property>
               </Properties>

@@ -4,6 +4,22 @@
  */
 package view;
 
+import controller.DoctorController;
+import model.Doctor;
+
+import java.awt.Color;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author samyampoudel
@@ -17,6 +33,7 @@ public class AdminDocManage extends javax.swing.JFrame {
      */
     public AdminDocManage() {
         initComponents();
+        setupDoctorManagement();   // our code runs AFTER NetBeans builds the components
     }
 
     /**
@@ -47,9 +64,9 @@ public class AdminDocManage extends javax.swing.JFrame {
         jPanel4 = new javax.swing.JPanel();
         jTextField7 = new javax.swing.JTextField();
         jTextField8 = new javax.swing.JTextField();
-        jTextField12 = new javax.swing.JTextField();
-        jTextField13 = new javax.swing.JTextField();
         jTextField14 = new javax.swing.JTextField();
+        shiftTimeCombo = new javax.swing.JComboBox<>();
+        workingDaysCombo = new javax.swing.JComboBox<>();
         clearbutton = new javax.swing.JButton();
         updatebutton = new javax.swing.JButton();
         addbutton = new javax.swing.JButton();
@@ -95,7 +112,7 @@ public class AdminDocManage extends javax.swing.JFrame {
         jLabel8.setOpaque(true);
         jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(870, 20, 40, 40));
 
-        jLabel7.setIcon(new javax.swing.ImageIcon("/Users/samyampoudel/Downloads/logo-48x48-transparent.png")); // NOI18N
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo-48x48-transparent.png"))); // NOI18N
         jLabel7.setText("jLabel7");
         jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 11, 48, 48));
 
@@ -123,7 +140,7 @@ public class AdminDocManage extends javax.swing.JFrame {
 
         buttonGroup1.add(appointmentsbutton);
         appointmentsbutton.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        appointmentsbutton.setText("Appontments");
+        appointmentsbutton.setText("Appointments");
         appointmentsbutton.setBorder(null);
         appointmentsbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         sidebarpanel.add(appointmentsbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 186, 48));
@@ -176,13 +193,11 @@ public class AdminDocManage extends javax.swing.JFrame {
         jTextField8.setText("Enter phone number");
         jPanel4.add(jTextField8, new org.netbeans.lib.awtextra.AbsoluteConstraints(509, 64, 222, 40));
 
-        jTextField12.setHorizontalAlignment(javax.swing.JTextField.LEFT);
-        jTextField12.setText("e.g.9:00 AM-5:00 PM");
-        jTextField12.setToolTipText("");
-        jPanel4.add(jTextField12, new org.netbeans.lib.awtextra.AbsoluteConstraints(509, 151, 222, 40));
+        shiftTimeCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "6:00 AM-2:00 PM", "9:00 AM-5:00 PM", "10:00 AM-4:00 PM", "2:00 PM-10:00 PM", "10:00 PM-6:00 AM" }));
+        jPanel4.add(shiftTimeCombo, new org.netbeans.lib.awtextra.AbsoluteConstraints(509, 151, 222, 40));
 
-        jTextField13.setText("e.g. Sun-Fri");
-        jPanel4.add(jTextField13, new org.netbeans.lib.awtextra.AbsoluteConstraints(263, 151, 222, 40));
+        workingDaysCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Sun-Fri", "Sun-Thu", "Mon-Fri", "Sun-Wed", "Wed-Sat", "Sat-Sun", "All days" }));
+        jPanel4.add(workingDaysCombo, new org.netbeans.lib.awtextra.AbsoluteConstraints(263, 151, 222, 40));
 
         jTextField14.setText("name@example.com");
         jPanel4.add(jTextField14, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 151, 222, 40));
@@ -209,7 +224,7 @@ public class AdminDocManage extends javax.swing.JFrame {
         addbutton.addActionListener(this::addbuttonActionPerformed);
         jPanel4.add(addbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 210, -1, 30));
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Physician", "Gynocologist", "Cardiology", "Pediatrics" }));
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "General Medicine", "Cardiology", "Gynecology", "Pediatrics", "Orthopedics", "Dermatology", "ENT", "Neurology" }));
         jPanel4.add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(263, 64, 222, 40));
 
         Fullnamaelabel.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
@@ -284,8 +299,207 @@ public class AdminDocManage extends javax.swing.JFrame {
     }//GEN-LAST:event_logoutbuttonActionPerformed
 
     private void addbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addbuttonActionPerformed
-        // TODO add your handling code here:
+        Doctor d = readForm();
+        String error = controller.addDoctor(d);
+        if (error != null) {
+            JOptionPane.showMessageDialog(this, error, "Cannot add doctor", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        JOptionPane.showMessageDialog(this, "Doctor added.");
+        clearForm();
+        refreshTable();
     }//GEN-LAST:event_addbuttonActionPerformed
+
+    // =====================================================================
+    //  DOCTOR MANAGEMENT LOGIC (written by hand, outside the NetBeans
+    //  generated blocks, so the Form Editor will not overwrite it)
+    // =====================================================================
+
+    private final DoctorController controller = new DoctorController();
+
+    /** The doctors currently shown in the table, in the same order as the rows.
+     *  The table has no ID column, so this list is how we know which
+     *  doctor_id a clicked row belongs to. */
+    private List<Doctor> shownDoctors = new ArrayList<>();
+
+    /** id of the doctor loaded into the form for editing (0 = none selected). */
+    private int selectedDoctorId = 0;
+
+    // Placeholder text the designer put in each field
+    private static final String PH_NAME   = "Enter full name";
+    private static final String PH_PHONE  = "Enter phone number";
+    private static final String PH_EMAIL  = "name@example.com";
+    private static final String PH_SEARCH = "Search name or specialization";
+
+    private void setupDoctorManagement() {
+        // Real table: replaces the hard-coded sample rows from the designer.
+        jTable1.setModel(new DefaultTableModel(
+                new Object[0][0],
+                new String[]{"Name", "Specialization", "Phone", "Availability", "Action"}) {
+            @Override
+            public boolean isCellEditable(int row, int col) {
+                return false;   // rows are edited through the form, not in the cells
+            }
+        });
+
+        // Placeholders that disappear when you click into a field
+        addPlaceholder(jTextField7, PH_NAME);
+        addPlaceholder(jTextField8, PH_PHONE);
+        addPlaceholder(jTextField14, PH_EMAIL);
+        addPlaceholder(jTextField1, PH_SEARCH);
+
+        // Buttons NetBeans did not wire up yet
+        updatebutton.addActionListener(e -> updateDoctor());
+        clearbutton.addActionListener(e -> clearForm());
+
+        // Clicking a row: "Action" column -> Edit/Remove choice; any other column -> load for editing
+        jTable1.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                int row = jTable1.rowAtPoint(e.getPoint());
+                int col = jTable1.columnAtPoint(e.getPoint());
+                if (row < 0 || row >= shownDoctors.size()) return;
+                Doctor d = shownDoctors.get(row);
+                if (col == 4) {
+                    askEditOrRemove(d);
+                } else {
+                    loadIntoForm(d);
+                }
+            }
+        });
+
+        // Live search: the table filters as you type
+        jTextField1.getDocument().addDocumentListener(new DocumentListener() {
+            public void insertUpdate(DocumentEvent e) { refreshTable(); }
+            public void removeUpdate(DocumentEvent e) { refreshTable(); }
+            public void changedUpdate(DocumentEvent e) { refreshTable(); }
+        });
+
+        refreshTable();
+    }
+
+    private void updateDoctor() {
+        Doctor d = readForm();
+        d.setDoctorId(selectedDoctorId);
+        String error = controller.updateDoctor(d);
+        if (error != null) {
+            JOptionPane.showMessageDialog(this, error, "Cannot update doctor", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        JOptionPane.showMessageDialog(this, "Doctor updated.");
+        clearForm();
+        refreshTable();
+    }
+
+    private void askEditOrRemove(Doctor d) {
+        Object[] options = {"Edit", "Remove", "Cancel"};
+        int choice = JOptionPane.showOptionDialog(this,
+                "What do you want to do with " + d.getFullName() + "?", "Doctor",
+                JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
+        if (choice == 0) {
+            loadIntoForm(d);
+        } else if (choice == 1) {
+            int sure = JOptionPane.showConfirmDialog(this,
+                    "Remove " + d.getFullName() + "? This cannot be undone.",
+                    "Confirm remove", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+            if (sure != JOptionPane.YES_OPTION) return;
+            String error = controller.deleteDoctor(d.getDoctorId());
+            if (error != null) {
+                JOptionPane.showMessageDialog(this, error, "Cannot remove", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            if (selectedDoctorId == d.getDoctorId()) clearForm();
+            refreshTable();
+        }
+    }
+
+    /** Reload the table from the database, applying the search box. */
+    private void refreshTable() {
+        DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+        model.setRowCount(0);
+        try {
+            shownDoctors = controller.searchDoctors(valueOf(jTextField1, PH_SEARCH));
+        } catch (Exception ex) {
+            shownDoctors = new ArrayList<>();
+            JOptionPane.showMessageDialog(this, "Could not load doctors: " + ex.getMessage(),
+                    "Database error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        for (Doctor d : shownDoctors) {
+            model.addRow(new Object[]{d.getFullName(), d.getSpecialization(), d.getPhone(),
+                    d.getAvailability(), "Edit / Remove"});
+        }
+        if (shownDoctors.isEmpty() && !valueOf(jTextField1, PH_SEARCH).isEmpty()) {
+            model.addRow(new Object[]{"No doctors match your search", "", "", "", ""});
+        }
+    }
+
+    /** Form fields -> Doctor object. Placeholder text counts as empty. */
+    private Doctor readForm() {
+        return new Doctor(
+                valueOf(jTextField7, PH_NAME),
+                (String) jComboBox1.getSelectedItem(),
+                valueOf(jTextField8, PH_PHONE),
+                valueOf(jTextField14, PH_EMAIL),
+                (String) workingDaysCombo.getSelectedItem(),
+                (String) shiftTimeCombo.getSelectedItem());
+    }
+
+    /** Doctor object -> form fields (for editing). */
+    private void loadIntoForm(Doctor d) {
+        selectedDoctorId = d.getDoctorId();
+        setValue(jTextField7, d.getFullName());
+        jComboBox1.setSelectedItem(d.getSpecialization());
+        setValue(jTextField8, d.getPhone());
+        setValue(jTextField14, d.getEmail());
+        workingDaysCombo.setSelectedItem(d.getWorkingDays());
+        shiftTimeCombo.setSelectedItem(d.getShiftTime());
+    }
+
+    private void clearForm() {
+        selectedDoctorId = 0;
+        showPlaceholder(jTextField7, PH_NAME);
+        showPlaceholder(jTextField8, PH_PHONE);
+        showPlaceholder(jTextField14, PH_EMAIL);
+        jComboBox1.setSelectedIndex(0);
+        workingDaysCombo.setSelectedIndex(0);
+        shiftTimeCombo.setSelectedIndex(0);
+        jTable1.clearSelection();
+    }
+
+    // ---------- placeholder helpers ----------
+
+    private void addPlaceholder(JTextField field, String placeholder) {
+        showPlaceholder(field, placeholder);
+        field.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                if (field.getText().equals(placeholder)) {
+                    field.setText("");
+                    field.setForeground(Color.BLACK);
+                }
+            }
+            @Override
+            public void focusLost(FocusEvent e) {
+                if (field.getText().trim().isEmpty()) showPlaceholder(field, placeholder);
+            }
+        });
+    }
+
+    private void showPlaceholder(JTextField field, String placeholder) {
+        field.setText(placeholder);
+        field.setForeground(Color.GRAY);
+    }
+
+    private void setValue(JTextField field, String value) {
+        field.setText(value);
+        field.setForeground(Color.BLACK);
+    }
+
+    private String valueOf(JTextField field, String placeholder) {
+        String t = field.getText().trim();
+        return t.equals(placeholder) ? "" : t;
+    }
 
     /**
      * @param args the command line arguments
@@ -339,16 +553,16 @@ public class AdminDocManage extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField12;
-    private javax.swing.JTextField jTextField13;
     private javax.swing.JTextField jTextField14;
     private javax.swing.JTextField jTextField7;
     private javax.swing.JTextField jTextField8;
     private javax.swing.JButton logoutbutton;
     private javax.swing.JToggleButton medicinebutton;
     private javax.swing.JToggleButton morebutton;
+    private javax.swing.JComboBox<String> shiftTimeCombo;
     private java.awt.ScrollPane scrollPane1;
     private javax.swing.JPanel sidebarpanel;
     private javax.swing.JButton updatebutton;
+    private javax.swing.JComboBox<String> workingDaysCombo;
     // End of variables declaration//GEN-END:variables
 }
