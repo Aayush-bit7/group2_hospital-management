@@ -217,4 +217,18 @@ public class WalkinRegistrationView extends javax.swing.JFrame {
     private javax.swing.JTextField txtName;
     private javax.swing.JTextField txtPhone;
     // End of variables declaration//GEN-END:variables
+    public void addRegisterListener(java.awt.event.ActionListener listener) {
+        btnRegister.addActionListener(listener);
+    }
+    public void addLogoutListener(java.awt.event.ActionListener listener) {
+        btnLogout.addActionListener(listener);
+    }
+    public void addEmergencyListener(java.awt.event.ActionListener listener) {
+        chkEmergency.addActionListener(listener);
+    }
+    public javax.swing.JTextField getNameField() { return txtName; }
+    public javax.swing.JTextField getPhoneField() { return txtPhone; }
+    public javax.swing.JCheckBox getEmergencyBox() { return chkEmergency; }
+    public javax.swing.JTextField getAssignedDoctorField() { return txtAssignedDoctor; }
+    public javax.swing.JLabel getPriorityLabel() { return lblPriority; }
 }
