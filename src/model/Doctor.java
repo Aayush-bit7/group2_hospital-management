@@ -13,6 +13,9 @@ public class Doctor {
     private String phone;
     private String email;
     private String availability; // read from doctor_schedule
+    private String workingDays;  // e.g. Mon,Tue,Wed (stored in doctor_schedule)
+    private String shiftStart;   // e.g. 09:00
+    private String shiftEnd;     // e.g. 17:00
 
     public Doctor() {
     }
@@ -48,4 +51,13 @@ public class Doctor {
 
     public String getAvailability() { return availability; }
     public void setAvailability(String availability) { this.availability = availability; }
+
+    public String getWorkingDays() { return workingDays; }
+    public void setWorkingDays(String workingDays) { this.workingDays = workingDays; }
+
+    public String getShiftStart() { return shiftStart; }
+    public void setShiftStart(String shiftStart) { this.shiftStart = shiftStart; }
+
+    public String getShiftEnd() { return shiftEnd; }
+    public void setShiftEnd(String shiftEnd) { this.shiftEnd = shiftEnd; }
 }

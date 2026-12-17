@@ -7,6 +7,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,18 +23,44 @@ public class DoctorDao {
     // availability comes from the doctor's own schedule
     private static final String SELECT_DOCTORS =
             "SELECT d.*, CONCAT(s.working_days, ', ', "
-          + "TIME_FORMAT(s.shift_start, '%H:%i'), '-', TIME_FORMAT(s.shift_end, '%H:%i')) AS availability "
+          + "TIME_FORMAT(s.shift_start, '%H:%i'), '-', TIME_FORMAT(s.shift_end, '%H:%i')) AS availability, "
+          + "s.working_days, TIME_FORMAT(s.shift_start, '%H:%i') AS shift_start, "
+          + "TIME_FORMAT(s.shift_end, '%H:%i') AS shift_end "
           + "FROM doctor d LEFT JOIN doctor_schedule s ON s.doctor_id = d.doctor_id ";
 
-    /** Saves a new doctor. */
+    /** Saves a new doctor and puts the new id into d. */
     public boolean addDoctor(Doctor d) throws SQLException {
         String sql = "INSERT INTO doctor (full_name, specialization, phone, email) VALUES (?, ?, ?, ?)";
-        try (Connection conn = open(); PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = open();
+             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, d.getFullName());
             ps.setString(2, d.getSpecialization());
             ps.setString(3, d.getPhone());
             ps.setString(4, d.getEmail());
-            return ps.executeUpdate() == 1;
+            if (ps.executeUpdate() != 1) {
+                return false;
+            }
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                if (keys.next()) {
+                    d.setDoctorId(keys.getInt(1));
+                }
+            }
+            return true;
+        }
+    }
+
+    /** Saves the doctor's working days and shift (one row per doctor). */
+    public boolean saveSchedule(Doctor d) throws SQLException {
+        String sql = "INSERT INTO doctor_schedule (doctor_id, working_days, shift_start, shift_end) "
+                   + "VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE "
+                   + "working_days = VALUES(working_days), shift_start = VALUES(shift_start), "
+                   + "shift_end = VALUES(shift_end)";
+        try (Connection conn = open(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, d.getDoctorId());
+            ps.setString(2, d.getWorkingDays());
+            ps.setString(3, d.getShiftStart());
+            ps.setString(4, d.getShiftEnd());
+            return ps.executeUpdate() > 0;
         }
     }
 
@@ -50,12 +77,21 @@ public class DoctorDao {
         }
     }
 
-    /** Deletes a doctor by id. */
+    /** Deletes a doctor by id, together with their schedule and leave days. */
     public boolean deleteDoctor(int doctorId) throws SQLException {
-        String sql = "DELETE FROM doctor WHERE doctor_id=?";
-        try (Connection conn = open(); PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, doctorId);
-            return ps.executeUpdate() == 1;
+        try (Connection conn = open()) {
+            try (PreparedStatement ps = conn.prepareStatement("DELETE FROM doctor_schedule WHERE doctor_id=?")) {
+                ps.setInt(1, doctorId);
+                ps.executeUpdate();
+            }
+            try (PreparedStatement ps = conn.prepareStatement("DELETE FROM doctor_leave WHERE doctor_id=?")) {
+                ps.setInt(1, doctorId);
+                ps.executeUpdate();
+            }
+            try (PreparedStatement ps = conn.prepareStatement("DELETE FROM doctor WHERE doctor_id=?")) {
+                ps.setInt(1, doctorId);
+                return ps.executeUpdate() == 1;
+            }
         }
     }
 
@@ -102,6 +138,9 @@ public class DoctorDao {
                         rs.getString("phone"),
                         rs.getString("email"));
                 d.setAvailability(rs.getString("availability"));
+                d.setWorkingDays(rs.getString("working_days"));
+                d.setShiftStart(rs.getString("shift_start"));
+                d.setShiftEnd(rs.getString("shift_end"));
                 list.add(d);
             }
         }

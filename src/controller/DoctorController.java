@@ -28,6 +28,7 @@ public class DoctorController {
     private final AdminDocManage view;
     private List<Doctor> shownDoctors = new ArrayList<>();
     private int selectedDoctorId = 0;
+    private final String[] dayNames = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
 
     public DoctorController(AdminDocManage view) {
         this.view = view;
@@ -54,7 +55,7 @@ public class DoctorController {
                 return;
             }
             try {
-                if (doctorDao.addDoctor(d)) {
+                if (doctorDao.addDoctor(d) && doctorDao.saveSchedule(d)) {
                     JOptionPane.showMessageDialog(view, "Doctor added.");
                     clearForm();
                     refreshTable();
@@ -83,7 +84,7 @@ public class DoctorController {
                 return;
             }
             try {
-                if (doctorDao.updateDoctor(d)) {
+                if (doctorDao.updateDoctor(d) && doctorDao.saveSchedule(d)) {
                     JOptionPane.showMessageDialog(view, "Doctor updated.");
                     clearForm();
                     refreshTable();
@@ -172,11 +173,16 @@ public class DoctorController {
     }
 
     private Doctor readForm() {
-        return new Doctor(
+        Doctor d = new Doctor(
                 view.getFullNameField().getText().trim(),
                 (String) view.getSpecializationBox().getSelectedItem(),
                 view.getPhoneField().getText().trim(),
                 view.getEmailField().getText().trim());
+        d.setWorkingDays(toDays((String) view.getWorkingDaysBox().getSelectedItem()));
+        String[] shift = toShift((String) view.getShiftTimeBox().getSelectedItem());
+        d.setShiftStart(shift[0]);
+        d.setShiftEnd(shift[1]);
+        return d;
     }
 
     private void loadIntoForm(Doctor d) {
@@ -185,6 +191,18 @@ public class DoctorController {
         view.getSpecializationBox().setSelectedItem(d.getSpecialization());
         view.getPhoneField().setText(d.getPhone());
         view.getEmailField().setText(d.getEmail());
+        // pick the boxes that match the saved schedule
+        for (int i = 0; i < view.getWorkingDaysBox().getItemCount(); i++) {
+            if (toDays(view.getWorkingDaysBox().getItemAt(i)).equals(d.getWorkingDays())) {
+                view.getWorkingDaysBox().setSelectedIndex(i);
+            }
+        }
+        for (int i = 0; i < view.getShiftTimeBox().getItemCount(); i++) {
+            String[] shift = toShift(view.getShiftTimeBox().getItemAt(i));
+            if (shift[0].equals(d.getShiftStart()) && shift[1].equals(d.getShiftEnd())) {
+                view.getShiftTimeBox().setSelectedIndex(i);
+            }
+        }
     }
 
     private void clearForm() {
@@ -193,6 +211,8 @@ public class DoctorController {
         view.getSpecializationBox().setSelectedIndex(0);
         view.getPhoneField().setText("");
         view.getEmailField().setText("");
+        view.getWorkingDaysBox().setSelectedIndex(0);
+        view.getShiftTimeBox().setSelectedIndex(0);
         view.getDoctorTable().clearSelection();
     }
 
@@ -224,6 +244,9 @@ public class DoctorController {
         if (d.getSpecialization() == null || d.getSpecialization().isEmpty()) return "Specialization is required.";
         if (d.getPhone().isEmpty()) return "Phone is required.";
         if (d.getEmail().isEmpty()) return "Email is required.";
+        if (d.getWorkingDays() == null) return "Choose the working days.";
+        if (d.getShiftStart() == null || d.getShiftStart().compareTo(d.getShiftEnd()) >= 0)
+            return "Shift start must be before shift end.";
 
         if (!d.getFullName().matches("[A-Za-z. ]{3,100}"))
             return "Full name can contain only letters, spaces and dots (min 3 characters).";
@@ -239,6 +262,48 @@ public class DoctorController {
             return "Database error: " + ex.getMessage();
         }
         return null;
+    }
+
+    // "sun-wed" -> "Mon,Tue,Wed,Sun" (same format as the schedule screen)
+    private String toDays(String range) {
+        if (range == null || !range.contains("-")) return null;
+        String[] parts = range.split("-");
+        int start = dayIndex(parts[0]);
+        int end = dayIndex(parts[1]);
+        if (start < 0 || end < 0) return null;
+        boolean[] picked = new boolean[7];
+        for (int i = start; ; i = (i + 1) % 7) {
+            picked[i] = true;
+            if (i == end) break;
+        }
+        List<String> days = new ArrayList<>();
+        for (int i = 0; i < 7; i++) {
+            if (picked[i]) days.add(dayNames[i]);
+        }
+        return String.join(",", days);
+    }
+
+    private int dayIndex(String day) {
+        for (int i = 0; i < 7; i++) {
+            if (dayNames[i].equalsIgnoreCase(day.trim())) return i;
+        }
+        return -1;
+    }
+
+    // "9:00am-12:00pm" -> {"09:00", "12:00"}
+    private String[] toShift(String range) {
+        if (range == null || !range.contains("-")) return new String[]{null, null};
+        String[] parts = range.split("-");
+        return new String[]{to24Hour(parts[0]), to24Hour(parts[1])};
+    }
+
+    private String to24Hour(String time) {
+        String t = time.trim().toLowerCase();
+        boolean pm = t.endsWith("pm");
+        String[] hm = t.substring(0, t.length() - 2).split(":");
+        int hour = Integer.parseInt(hm[0]) % 12;
+        if (pm) hour += 12;
+        return String.format("%02d:%s", hour, hm[1]);
     }
 
     private void showError(String message) {

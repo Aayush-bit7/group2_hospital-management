@@ -57,6 +57,10 @@ public class AdminDocManage extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
+        cmbWorkingDays = new javax.swing.JComboBox<>();
+        cmbShiftTime = new javax.swing.JComboBox<>();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblDoctors = new javax.swing.JTable();
         doctorslabel = new javax.swing.JLabel();
@@ -162,13 +166,8 @@ public class AdminDocManage extends javax.swing.JFrame {
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
         jPanel4.add(txtFullName, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 64, 222, 40));
-
         jPanel4.add(txtPhone, new org.netbeans.lib.awtextra.AbsoluteConstraints(509, 64, 222, 40));
-
-
-
         jPanel4.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 151, 222, 40));
 
         btnClear.setBackground(new java.awt.Color(0, 102, 102));
@@ -215,7 +214,19 @@ public class AdminDocManage extends javax.swing.JFrame {
         jLabel3.setText("Email");
         jPanel4.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 122, -1, -1));
 
+        cmbWorkingDays.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "sun-wed", "fri-sun", "tue-thu", "mon-fri" }));
+        jPanel4.add(cmbWorkingDays, new org.netbeans.lib.awtextra.AbsoluteConstraints(263, 150, 222, 40));
 
+        cmbShiftTime.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "9:00am-12:00pm", "11:00am-1:00pm", "6:00am-10:00am", "2:00pm-5:00pm" }));
+        jPanel4.add(cmbShiftTime, new org.netbeans.lib.awtextra.AbsoluteConstraints(509, 151, 222, 40));
+
+        jLabel4.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        jLabel4.setText("Working days");
+        jPanel4.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 120, -1, -1));
+
+        jLabel5.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        jLabel5.setText("Shift time");
+        jPanel4.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(509, 122, -1, -1));
 
         jPanel1.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 140, 750, 250));
 
@@ -291,18 +302,24 @@ public class AdminDocManage extends javax.swing.JFrame {
     private javax.swing.JLabel Adminlabel;
     private javax.swing.JToggleButton Dashboardbutton;
     private javax.swing.JLabel Fullnamaelabel;
-    private javax.swing.JButton btnAdd;
     private javax.swing.JToggleButton appointmentsbutton;
     private javax.swing.JToggleButton billingbutton;
-    private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.JButton btnAdd;
     private javax.swing.JButton btnClear;
+    private javax.swing.JButton btnLogout;
+    private javax.swing.JButton btnUpdate;
+    private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.JComboBox<String> cmbShiftTime;
+    private javax.swing.JComboBox<String> cmbSpecialization;
+    private javax.swing.JComboBox<String> cmbWorkingDays;
     private javax.swing.JLabel doctordetailslabel;
     private javax.swing.JToggleButton doctorsbutton;
     private javax.swing.JLabel doctorslabel;
-    private javax.swing.JComboBox<String> cmbSpecialization;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
@@ -310,16 +327,14 @@ public class AdminDocManage extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable tblDoctors;
-    private javax.swing.JTextField txtSearch;
-    private javax.swing.JTextField txtEmail;
-    private javax.swing.JTextField txtFullName;
-    private javax.swing.JTextField txtPhone;
-    private javax.swing.JButton btnLogout;
     private javax.swing.JToggleButton medicinebutton;
     private javax.swing.JToggleButton morebutton;
     private javax.swing.JPanel sidebarpanel;
-    private javax.swing.JButton btnUpdate;
+    private javax.swing.JTable tblDoctors;
+    private javax.swing.JTextField txtEmail;
+    private javax.swing.JTextField txtFullName;
+    private javax.swing.JTextField txtPhone;
+    private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
 
     public void addAddListener(java.awt.event.ActionListener l) { btnAdd.addActionListener(l); }
@@ -336,4 +351,6 @@ public class AdminDocManage extends javax.swing.JFrame {
     public javax.swing.JTextField getEmailField() { return txtEmail; }
     public javax.swing.JTextField getSearchField() { return txtSearch; }
     public javax.swing.JTable getDoctorTable() { return tblDoctors; }
+    public javax.swing.JComboBox<String> getWorkingDaysBox() { return cmbWorkingDays; }
+    public javax.swing.JComboBox<String> getShiftTimeBox() { return cmbShiftTime; }
 }
