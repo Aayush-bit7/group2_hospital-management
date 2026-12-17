@@ -11,52 +11,46 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * DAO (Data Access Object): the ONLY class that writes SQL for doctors.
- * Each method: open connection, run one query, close connection.
+ * Saves and loads rows of the doctor table.
  *
- * PreparedStatement with ? placeholders is used everywhere, never string
- * concatenation. The driver sends the values separately from the SQL, so input
- * like  ' OR 1=1 --  is treated as text, not as SQL (this prevents SQL injection).
- *
- * try-with-resources  try (Connection c = ...) { }  closes the connection
- * automatically, even if an error happens.
+ * @author samyam
  */
 public class DoctorDao {
 
     private final MySqlConnection mysql = new MySqlConnection();
 
-    /** INSERT a new doctor. Returns true if one row was saved. */
-    public boolean addDoctor(Doctor d) throws SQLException {
-        String sql = "INSERT INTO doctor (full_name, specialization, phone, email, working_days, shift_time) "
-                   + "VALUES (?, ?, ?, ?, ?, ?)";
-        try (Connection conn = open(); PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, d.getFullName());
-            ps.setString(2, d.getSpecialization());
-            ps.setString(3, d.getPhone());
-            ps.setString(4, d.getEmail());
-            ps.setString(5, d.getWorkingDays());
-            ps.setString(6, d.getShiftTime());
-            return ps.executeUpdate() == 1;   // executeUpdate returns how many rows changed
-        }
-    }
+    // availability comes from the doctor's own schedule
+    private static final String SELECT_DOCTORS =
+            "SELECT d.*, CONCAT(s.working_days, ', ', "
+          + "TIME_FORMAT(s.shift_start, '%H:%i'), '-', TIME_FORMAT(s.shift_end, '%H:%i')) AS availability "
+          + "FROM doctor d LEFT JOIN doctor_schedule s ON s.doctor_id = d.doctor_id ";
 
-    /** UPDATE an existing doctor, matched by id. */
-    public boolean updateDoctor(Doctor d) throws SQLException {
-        String sql = "UPDATE doctor SET full_name=?, specialization=?, phone=?, email=?, "
-                   + "working_days=?, shift_time=? WHERE doctor_id=?";
+    /** Saves a new doctor. */
+    public boolean addDoctor(Doctor d) throws SQLException {
+        String sql = "INSERT INTO doctor (full_name, specialization, phone, email) VALUES (?, ?, ?, ?)";
         try (Connection conn = open(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, d.getFullName());
             ps.setString(2, d.getSpecialization());
             ps.setString(3, d.getPhone());
             ps.setString(4, d.getEmail());
-            ps.setString(5, d.getWorkingDays());
-            ps.setString(6, d.getShiftTime());
-            ps.setInt(7, d.getDoctorId());
             return ps.executeUpdate() == 1;
         }
     }
 
-    /** DELETE a doctor by id. */
+    /** Updates a doctor by id. */
+    public boolean updateDoctor(Doctor d) throws SQLException {
+        String sql = "UPDATE doctor SET full_name=?, specialization=?, phone=?, email=? WHERE doctor_id=?";
+        try (Connection conn = open(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, d.getFullName());
+            ps.setString(2, d.getSpecialization());
+            ps.setString(3, d.getPhone());
+            ps.setString(4, d.getEmail());
+            ps.setInt(5, d.getDoctorId());
+            return ps.executeUpdate() == 1;
+        }
+    }
+
+    /** Deletes a doctor by id. */
     public boolean deleteDoctor(int doctorId) throws SQLException {
         String sql = "DELETE FROM doctor WHERE doctor_id=?";
         try (Connection conn = open(); PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -65,17 +59,17 @@ public class DoctorDao {
         }
     }
 
-    /** SELECT every doctor, ordered by name. */
+    /** Gets all doctors ordered by name. */
     public List<Doctor> getAllDoctors() throws SQLException {
-        String sql = "SELECT * FROM doctor ORDER BY full_name";
+        String sql = SELECT_DOCTORS + "ORDER BY d.full_name";
         try (Connection conn = open(); PreparedStatement ps = conn.prepareStatement(sql)) {
             return readRows(ps);
         }
     }
 
-    /** SEARCH by name OR specialization. LIKE '%text%' means "contains text". */
+    /** Searches by name or specialization. */
     public List<Doctor> searchDoctors(String keyword) throws SQLException {
-        String sql = "SELECT * FROM doctor WHERE full_name LIKE ? OR specialization LIKE ? ORDER BY full_name";
+        String sql = SELECT_DOCTORS + "WHERE d.full_name LIKE ? OR d.specialization LIKE ? ORDER BY d.full_name";
         try (Connection conn = open(); PreparedStatement ps = conn.prepareStatement(sql)) {
             String pattern = "%" + keyword + "%";
             ps.setString(1, pattern);
@@ -84,7 +78,7 @@ public class DoctorDao {
         }
     }
 
-    /** Used to stop two doctors having the same phone/email. excludeId lets an update keep its own values. */
+    /** Checks if another doctor already has this phone or email. */
     public boolean phoneOrEmailExists(String phone, String email, int excludeId) throws SQLException {
         String sql = "SELECT COUNT(*) FROM doctor WHERE (phone=? OR email=?) AND doctor_id<>?";
         try (Connection conn = open(); PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -97,32 +91,27 @@ public class DoctorDao {
         }
     }
 
-    // ---------- helpers ----------
-
-    /** Turns each ResultSet row into a Doctor object (database row -> model). */
     private List<Doctor> readRows(PreparedStatement ps) throws SQLException {
         List<Doctor> list = new ArrayList<>();
         try (ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                list.add(new Doctor(
+                Doctor d = new Doctor(
                         rs.getInt("doctor_id"),
                         rs.getString("full_name"),
                         rs.getString("specialization"),
                         rs.getString("phone"),
-                        rs.getString("email"),
-                        rs.getString("working_days"),
-                        rs.getString("shift_time")));
+                        rs.getString("email"));
+                d.setAvailability(rs.getString("availability"));
+                list.add(d);
             }
         }
         return list;
     }
 
-    /** MySqlConnection returns null when it fails, so turn that into a clear error. */
     private Connection open() throws SQLException {
         Connection conn = mysql.openConnection();
         if (conn == null) {
-            throw new SQLException("Could not connect to MySQL. Is the server running, and are the "
-                    + "database name/password in MySqlConnection correct?");
+            throw new SQLException("Could not connect to the database.");
         }
         return conn;
     }
