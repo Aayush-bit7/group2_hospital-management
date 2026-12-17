@@ -320,4 +320,64 @@ public class BookAppointmentForm extends javax.swing.JFrame {
     private javax.swing.JToggleButton tglSlot8;
     private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
+    // ---------- listeners ----------
+    public void addSearchListener(javax.swing.event.DocumentListener l) {
+        txtSearch.getDocument().addDocumentListener(l);
+    }
+
+    public void addSearchFocusListener(java.awt.event.FocusListener l) {
+        txtSearch.addFocusListener(l);
+    }
+
+    public void addDoctorSelectListener(javax.swing.event.ListSelectionListener l) {
+        lstDoctors.addListSelectionListener(l);
+    }
+
+    public void addDateListener(java.beans.PropertyChangeListener l) {
+        dcDate.addPropertyChangeListener("date", l);
+    }
+
+    public void addSlotListener(java.awt.event.ActionListener l) {
+        for (javax.swing.JToggleButton b : getSlotButtons()) {
+            b.addActionListener(l);
+        }
+    }
+
+    public void addConfirmListener(java.awt.event.ActionListener l) {
+        btnConfirm.addActionListener(l);
+    }
+
+    public void addHomeLinkListener(java.awt.event.MouseListener l) {
+        lblNavHome.addMouseListener(l);
+    }
+
+    public void addLogoutListener(java.awt.event.MouseListener l) {
+        lblLogout.addMouseListener(l);
+    }
+
+    public void addComingSoonListener(java.awt.event.MouseListener l) {
+        lblNavHealth.addMouseListener(l);
+        lblNavBills.addMouseListener(l);
+        lblNavProfile.addMouseListener(l);
+    }
+
+    // ---------- getters ----------
+    public javax.swing.JTextField getSearchField() { return txtSearch; }
+    public javax.swing.JList getDoctorList() { return lstDoctors; }
+    public javax.swing.JLabel getDoctorAvatar() { return lblDoctorAvatar; }
+    public javax.swing.JLabel getDoctorName() { return lblDoctorName; }
+    public javax.swing.JLabel getDoctorSpec() { return lblDoctorSpec; }
+    public javax.swing.JLabel getSelectedPill() { return lblSelected; }
+    public com.toedter.calendar.JDateChooser getDateChooser() { return dcDate; }
+    public javax.swing.JLabel getSlotsLeft() { return lblSlotsLeft; }
+    public javax.swing.JLabel getAvatarLabel() { return lblAvatar; }
+    public javax.swing.JLabel getUserNameLabel() { return lblUserName; }
+    public javax.swing.ButtonGroup getSlotGroup() { return grpSlots; }
+
+    public javax.swing.JToggleButton[] getSlotButtons() {
+        return new javax.swing.JToggleButton[] {
+            tglSlot1, tglSlot2, tglSlot3, tglSlot4, tglSlot5, tglSlot6, tglSlot7, tglSlot8
+        };
+    }
 }
+

@@ -59,10 +59,15 @@ public class LoginController {
             } else if (!user.getRole().equalsIgnoreCase(role)) {
                 JOptionPane.showMessageDialog(loginView, "This is not a " + role + " account.",
                         "Login failed", JOptionPane.ERROR_MESSAGE);
-            } else {
-                JOptionPane.showMessageDialog(loginView,
-                        "Welcome, " + user.getFullName() + " (" + user.getRole() + ")");
-                // Later: open the dashboard for this role, then close();
+                      } else {
+                util.Session.login(user);
+                if (user.getRole().equalsIgnoreCase("Patient")) {
+                    new BookAppointmentController(new view.BookAppointmentForm()).open();
+                    close();
+                } else {
+                    JOptionPane.showMessageDialog(loginView,
+                            "Welcome, " + user.getFullName() + " (" + user.getRole() + ")");
+                }
             }
         }
     }
