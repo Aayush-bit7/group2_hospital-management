@@ -332,4 +332,31 @@ public class AdminBillingView extends javax.swing.JFrame {
     private javax.swing.JTextField txtOther;
     private javax.swing.JTextField txtTreatment;
     // End of variables declaration//GEN-END:variables
+
+    public void addCreateBillListener(java.awt.event.ActionListener listener) {
+        btnCreateBill.addActionListener(listener);
+    }
+
+    public void addUpdateStatusListener(java.awt.event.ActionListener listener) {
+        btnUpdateStatus.addActionListener(listener);
+    }
+
+    public void addLogoutListener(java.awt.event.ActionListener listener) {
+        btnLogout.addActionListener(listener);
+    }
+
+    // runs when any of the three fee boxes changes (for the total)
+    public void addFeeListener(javax.swing.event.DocumentListener listener) {
+        txtConsultation.getDocument().addDocumentListener(listener);
+        txtTreatment.getDocument().addDocumentListener(listener);
+        txtOther.getDocument().addDocumentListener(listener);
+    }
+
+    public javax.swing.JComboBox<String> getPatientBox() { return cmbPatient; }
+    public javax.swing.JTextField getConsultationField() { return txtConsultation; }
+    public javax.swing.JTextField getTreatmentField() { return txtTreatment; }
+    public javax.swing.JTextField getOtherField() { return txtOther; }
+    public javax.swing.JLabel getTotalLabel() { return lblTotal; }
+    public javax.swing.JTable getBillsTable() { return tblBills; }
+    public javax.swing.JComboBox<String> getStatusBox() { return cmbStatus; }
 }
