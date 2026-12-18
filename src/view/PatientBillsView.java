@@ -242,4 +242,13 @@ public class PatientBillsView extends javax.swing.JFrame {
     private javax.swing.JScrollPane scrBills;
     private javax.swing.JTable tblBills;
     // End of variables declaration//GEN-END:variables
+
+    public void addLogoutListener(java.awt.event.ActionListener listener) {
+        btnLogout.addActionListener(listener);
+    }
+
+    public javax.swing.JTable getBillsTable() { return tblBills; }
+    public javax.swing.JLabel getTotalDueLabel() { return lblTotalDue; }
+    public javax.swing.JLabel getUserNameLabel() { return lblUserName; }
+    public javax.swing.JLabel getAvatarLabel() { return lblAvatar; }
 }
