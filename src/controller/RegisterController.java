@@ -61,8 +61,8 @@ public class RegisterController {
                 showError("Please enter a valid email address.");
                 return;
             }
-            if (password.length() < 6) {
-                showError("Password must be at least 6 characters.");
+            if (!PasswordUtil.isStrong(password)) {
+                showError("Password must be at least 8 characters with 1 number and 1 symbol.");
                 return;
             }
             if (!password.equals(confirm)) {

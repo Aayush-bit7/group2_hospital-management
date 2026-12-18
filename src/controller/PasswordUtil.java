@@ -24,7 +24,7 @@ public class PasswordUtil {
     /**
      * Checks a typed password against the stored BCrypt hash.
      */
-    public static boolean verify(String password, String storedHash) {
+    public static boolean verify(String password, String storedHash){
         if (storedHash == null || !storedHash.startsWith("$2")) {
             return false;   // not a BCrypt hash (e.g. an old account)
         }
@@ -33,5 +33,10 @@ public class PasswordUtil {
         } catch (IllegalArgumentException e) {
             return false;
         }
+    }
+    
+        // At least 8 characters, 1 number and 1 symbol
+    public static boolean isStrong(String password) {
+        return password != null && password.matches("^(?=.*\\d)(?=.*[^A-Za-z0-9]).{8,}$");
     }
 }

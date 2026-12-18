@@ -129,7 +129,7 @@ public class ForgotPasswordController {
             String newPassword = forgotView.getNewPasswordField().getText();
             String confirm = forgotView.getConfirmField().getText();
 
-            if (!newPassword.matches(PASSWORD_RULE)) {
+            if (!PasswordUtil.isStrong(newPassword)) {
                 showError("Password must be at least 8 characters and include 1 number and 1 symbol.");
                 return;
             }
