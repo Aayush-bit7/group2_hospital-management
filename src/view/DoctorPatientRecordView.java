@@ -340,4 +340,37 @@ public class DoctorPatientRecordView extends javax.swing.JFrame {
     private javax.swing.JTextField txtMedicine;
     private javax.swing.JTextField txtNotes;
     // End of variables declaration//GEN-END:variables
+
+    public void addPatientListener(java.awt.event.ActionListener listener) {
+        cmbPatient.addActionListener(listener);
+    }
+
+    public void addRecordListener(java.awt.event.ActionListener listener) {
+        cmbRecord.addActionListener(listener);
+    }
+
+    public void addAddMedicineListener(java.awt.event.ActionListener listener) {
+        btnAddMedicine.addActionListener(listener);
+    }
+
+    public void addRemoveMedicineListener(java.awt.event.ActionListener listener) {
+        btnRemoveMedicine.addActionListener(listener);
+    }
+
+    public void addSaveListener(java.awt.event.ActionListener listener) {
+        btnSave.addActionListener(listener);
+    }
+
+    public void addLogoutListener(java.awt.event.ActionListener listener) {
+        btnLogout.addActionListener(listener);
+    }
+
+    public javax.swing.JComboBox<String> getPatientBox() { return cmbPatient; }
+    public javax.swing.JComboBox<String> getRecordBox() { return cmbRecord; }
+    public javax.swing.JTextField getDiagnosisField() { return txtDiagnosis; }
+    public javax.swing.JTextArea getHistoryArea() { return txtHistory; }
+    public javax.swing.JTextField getMedicineField() { return txtMedicine; }
+    public javax.swing.JTextField getDoseField() { return txtDose; }
+    public javax.swing.JTextField getNotesField() { return txtNotes; }
+    public javax.swing.JTable getMedicinesTable() { return tblMedicines; }
 }
