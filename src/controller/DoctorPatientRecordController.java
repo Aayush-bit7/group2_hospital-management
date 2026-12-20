@@ -4,27 +4,36 @@
  */
 package controller;
 
+import dao.MedicalDocumentDao;
+import dao.MedicalDocumentDaoImpl;
 import dao.MedicalRecordDao;
 import dao.MedicalRecordDaoImpl;
+import java.awt.Desktop;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import model.MedicalDocument;
 import model.MedicalRecord;
 import model.Prescription;
 import view.DoctorPatientRecordView;
 
 /**
- * Connects DoctorPatientRecordView (view) to MedicalRecordDao (database).
+ * Connects DoctorPatientRecordView (view) to the records and documents in the database.
  *
  * @author abhas
  */
 public class DoctorPatientRecordController {
 
     private final MedicalRecordDao recordDao = new MedicalRecordDaoImpl();
+    private final MedicalDocumentDao documentDao = new MedicalDocumentDaoImpl();
     private final DoctorPatientRecordView recordView;
     private final int doctorId;
     private final List<Integer> patientIds = new ArrayList<>();
@@ -39,6 +48,7 @@ public class DoctorPatientRecordController {
         recordView.addAddMedicineListener(new AddMedicineListener());
         recordView.addRemoveMedicineListener(new RemoveMedicineListener());
         recordView.addSaveListener(new SaveListener());
+        recordView.addDocumentsListener(new DocumentsListener());
         recordView.addLogoutListener(new LogoutListener());
         loadPatients();
         loadRecords();
@@ -137,6 +147,41 @@ public class DoctorPatientRecordController {
         }
     }
 
+    class DocumentsListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            int patientIndex = recordView.getPatientBox().getSelectedIndex();
+            if (patientIndex <= 0) {
+                JOptionPane.showMessageDialog(recordView, "Please select a patient.");
+                return;
+            }
+            List<MedicalDocument> documents = documentDao.getDocumentsByPatient(patientIds.get(patientIndex - 1));
+            if (documents.isEmpty()) {
+                JOptionPane.showMessageDialog(recordView, "This patient has no documents.");
+                return;
+            }
+            List<String> names = new ArrayList<>();
+            for (MedicalDocument document : documents) {
+                names.add(document.getDocumentName() + " - version " + document.getVersion()
+                        + " (" + document.getUploadedAt() + ")");
+            }
+            Object chosen = JOptionPane.showInputDialog(recordView, "Choose a document:", "Patient documents",
+                    JOptionPane.PLAIN_MESSAGE, null, names.toArray(), names.get(0));
+            if (chosen == null) {
+                return;
+            }
+            MedicalDocument document = documents.get(names.indexOf(chosen.toString()));
+            String[] buttons = {"View", "Download", "Cancel"};
+            int choice = JOptionPane.showOptionDialog(recordView, chosen, "Patient documents",
+                    JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, buttons, buttons[0]);
+            if (choice == 0) {
+                viewDocument(document);
+            } else if (choice == 1) {
+                downloadDocument(document);
+            }
+        }
+    }
+
     class LogoutListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
@@ -188,6 +233,49 @@ public class DoctorPatientRecordController {
         for (Prescription medicine : recordDao.getPrescriptions(record.getRecordId())) {
             medicinesModel().addRow(new Object[]{medicine.getMedicine(), medicine.getDose(), medicine.getNotes()});
         }
+    }
+
+    private void viewDocument(MedicalDocument document) {
+        try {
+            String fileName = document.getFileName();
+            File file = File.createTempFile("medicahub", fileName.substring(fileName.lastIndexOf('.')));
+            file.deleteOnExit();
+            if (writeFile(document, file)) {
+                Desktop.getDesktop().open(file);
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(recordView, "Could not open the document.");
+        }
+    }
+
+    private void downloadDocument(MedicalDocument document) {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setSelectedFile(new File(document.getFileName()));
+        if (chooser.showSaveDialog(recordView) != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+        File file = chooser.getSelectedFile();
+        if (file.exists() && JOptionPane.showConfirmDialog(recordView, "This file already exists. Replace it?",
+                "Download", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
+            return;
+        }
+        try {
+            if (writeFile(document, file)) {
+                JOptionPane.showMessageDialog(recordView, "Document downloaded.");
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(recordView, "Could not download the document.");
+        }
+    }
+
+    private boolean writeFile(MedicalDocument document, File file) throws IOException {
+        byte[] data = documentDao.getFileData(document.getDocumentId());
+        if (data == null) {
+            JOptionPane.showMessageDialog(recordView, "Could not get the document. Please try again.");
+            return false;
+        }
+        Files.write(file.toPath(), data);
+        return true;
     }
 
     private List<Prescription> readMedicines() {

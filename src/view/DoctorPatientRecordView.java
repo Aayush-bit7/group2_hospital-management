@@ -62,6 +62,7 @@ public class DoctorPatientRecordView extends javax.swing.JFrame {
         tblMedicines = new javax.swing.JTable();
         btnRemoveMedicine = new javax.swing.JButton();
         btnSave = new javax.swing.JButton();
+        btnDocuments = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Medica Hub - Patient Records");
@@ -216,7 +217,7 @@ public class DoctorPatientRecordView extends javax.swing.JFrame {
         txtNotes.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         pnlContent.add(txtNotes, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 314, 240, 38));
 
-        btnAddMedicine.setBackground(new java.awt.Color(255, 255, 255));
+        btnAddMedicine.setBackground(new java.awt.Color(254, 254, 254));
         btnAddMedicine.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         btnAddMedicine.setForeground(new java.awt.Color(14, 124, 134));
         btnAddMedicine.setText("+ Add");
@@ -256,7 +257,7 @@ public class DoctorPatientRecordView extends javax.swing.JFrame {
 
         pnlContent.add(scrMedicines, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 365, 750, 170));
 
-        btnRemoveMedicine.setBackground(new java.awt.Color(255, 255, 255));
+        btnRemoveMedicine.setBackground(new java.awt.Color(254, 254, 254));
         btnRemoveMedicine.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         btnRemoveMedicine.setForeground(new java.awt.Color(14, 124, 134));
         btnRemoveMedicine.setText("Remove medicine");
@@ -272,6 +273,15 @@ public class DoctorPatientRecordView extends javax.swing.JFrame {
         btnSave.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnSave.setFocusPainted(false);
         pnlContent.add(btnSave, new org.netbeans.lib.awtextra.AbsoluteConstraints(405, 548, 365, 42));
+
+        btnDocuments.setBackground(new java.awt.Color(254, 254, 254));
+        btnDocuments.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnDocuments.setForeground(new java.awt.Color(14, 124, 134));
+        btnDocuments.setText("Documents");
+        btnDocuments.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(14, 124, 134), 1, true));
+        btnDocuments.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnDocuments.setFocusPainted(false);
+        pnlContent.add(btnDocuments, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 256, 150, 32));
 
         getContentPane().add(pnlContent, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 70, 790, 640));
 
@@ -307,6 +317,7 @@ public class DoctorPatientRecordView extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAddMedicine;
     private javax.swing.JButton btnAppointments;
+    private javax.swing.JButton btnDocuments;
     private javax.swing.JButton btnLogout;
     private javax.swing.JButton btnPatients;
     private javax.swing.JButton btnRemoveMedicine;
@@ -359,6 +370,10 @@ public class DoctorPatientRecordView extends javax.swing.JFrame {
 
     public void addSaveListener(java.awt.event.ActionListener listener) {
         btnSave.addActionListener(listener);
+    }
+
+    public void addDocumentsListener(java.awt.event.ActionListener listener) {
+        btnDocuments.addActionListener(listener);
     }
 
     public void addLogoutListener(java.awt.event.ActionListener listener) {
