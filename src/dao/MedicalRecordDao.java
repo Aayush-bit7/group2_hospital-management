@@ -25,4 +25,6 @@ public interface MedicalRecordDao {
     List<Prescription> getPrescriptions(int recordId);
 
     Map<Integer, String> getPatients();
+
+    Map<Integer, String> getDoctors();
 }

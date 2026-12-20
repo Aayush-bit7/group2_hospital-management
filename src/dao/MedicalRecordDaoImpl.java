@@ -142,6 +142,22 @@ public class MedicalRecordDaoImpl implements MedicalRecordDao {
         return patients;
     }
 
+    @Override
+    public Map<Integer, String> getDoctors() {
+        Map<Integer, String> doctors = new LinkedHashMap<>();
+        String sql = "SELECT doctor_id, full_name FROM doctor ORDER BY full_name";
+        try (Connection conn = mysql.openConnection();
+             PreparedStatement pstm = conn.prepareStatement(sql);
+             ResultSet rs = pstm.executeQuery()) {
+            while (rs.next()) {
+                doctors.put(rs.getInt("doctor_id"), rs.getString("full_name"));
+            }
+        } catch (Exception e) {
+            System.out.println("Exception: " + e.getMessage());
+        }
+        return doctors;
+    }
+
     private void saveMedicines(Connection conn, int recordId, List<Prescription> medicines) throws SQLException {
         String sql = "INSERT INTO prescription (record_id, medicine, dose, notes) VALUES (?, ?, ?, ?)";
         try (PreparedStatement pstm = conn.prepareStatement(sql)) {

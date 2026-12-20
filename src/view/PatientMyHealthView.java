@@ -77,7 +77,8 @@ public class PatientMyHealthView extends javax.swing.JFrame {
         lblAvatar.setBackground(new java.awt.Color(14, 124, 134));
         lblAvatar.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblAvatar.setForeground(new java.awt.Color(255, 255, 255));
-        lblAvatar.setText("   R");
+        lblAvatar.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblAvatar.setText("R");
         lblAvatar.setOpaque(true);
         pnlHeader.add(lblAvatar, new org.netbeans.lib.awtextra.AbsoluteConstraints(820, 14, 40, 40));
 
@@ -264,7 +265,7 @@ public class PatientMyHealthView extends javax.swing.JFrame {
         btnUpload.setFocusPainted(false);
         pnlDocuments.add(btnUpload, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 375, 150, 42));
 
-        btnDownload.setBackground(new java.awt.Color(255, 255, 255));
+        btnDownload.setBackground(new java.awt.Color(254, 254, 254));
         btnDownload.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         btnDownload.setForeground(new java.awt.Color(14, 124, 134));
         btnDownload.setText("Download");
@@ -273,7 +274,7 @@ public class PatientMyHealthView extends javax.swing.JFrame {
         btnDownload.setFocusPainted(false);
         pnlDocuments.add(btnDownload, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 375, 195, 42));
 
-        btnUploadVersion.setBackground(new java.awt.Color(255, 255, 255));
+        btnUploadVersion.setBackground(new java.awt.Color(254, 254, 254));
         btnUploadVersion.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         btnUploadVersion.setForeground(new java.awt.Color(14, 124, 134));
         btnUploadVersion.setText("Upload new version");
@@ -282,7 +283,7 @@ public class PatientMyHealthView extends javax.swing.JFrame {
         btnUploadVersion.setFocusPainted(false);
         pnlDocuments.add(btnUploadVersion, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 375, 200, 42));
 
-        btnView.setBackground(new java.awt.Color(255, 255, 255));
+        btnView.setBackground(new java.awt.Color(254, 254, 254));
         btnView.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         btnView.setForeground(new java.awt.Color(14, 124, 134));
         btnView.setText("View");
@@ -362,4 +363,30 @@ public class PatientMyHealthView extends javax.swing.JFrame {
     private javax.swing.JTable tblPrescriptions;
     private javax.swing.JTable tblRecords;
     // End of variables declaration//GEN-END:variables
+
+    public void addUploadListener(java.awt.event.ActionListener listener) {
+        btnUpload.addActionListener(listener);
+    }
+
+    public void addUploadVersionListener(java.awt.event.ActionListener listener) {
+        btnUploadVersion.addActionListener(listener);
+    }
+
+    public void addViewListener(java.awt.event.ActionListener listener) {
+        btnView.addActionListener(listener);
+    }
+
+    public void addDownloadListener(java.awt.event.ActionListener listener) {
+        btnDownload.addActionListener(listener);
+    }
+
+    public void addLogoutListener(java.awt.event.ActionListener listener) {
+        btnLogout.addActionListener(listener);
+    }
+
+    public javax.swing.JLabel getUserNameLabel() { return lblUserName; }
+    public javax.swing.JLabel getAvatarLabel() { return lblAvatar; }
+    public javax.swing.JTable getRecordsTable() { return tblRecords; }
+    public javax.swing.JTable getPrescriptionsTable() { return tblPrescriptions; }
+    public javax.swing.JTable getDocumentsTable() { return tblDocuments; }
 }
