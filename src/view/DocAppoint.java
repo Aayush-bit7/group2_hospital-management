@@ -130,6 +130,7 @@ public class DocAppoint extends javax.swing.JFrame {
         Patientsearch.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
         Patientsearch.setText("Search patient");
         Patientsearch.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(214, 228, 230)), javax.swing.BorderFactory.createEmptyBorder(0, 16, 0, 16)));
+        Patientsearch.addActionListener(this::PatientsearchActionPerformed);
         jPanel3.add(Patientsearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 766, 50));
 
         jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(214, 228, 230)));
@@ -185,6 +186,10 @@ public class DocAppoint extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
 
+    private void PatientsearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PatientsearchActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_PatientsearchActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -228,4 +233,15 @@ public class DocAppoint extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
+
+    public void addLogoutListener(java.awt.event.ActionListener l) { jButton1.addActionListener(l); }
+    public void addTableClickListener(java.awt.event.MouseListener l) { PateintTable.addMouseListener(l); }
+    public void addSearchListener(javax.swing.event.DocumentListener l) {
+        Patientsearch.getDocument().addDocumentListener(l);
+    }
+    public void addSearchFocusListener(java.awt.event.FocusListener l) { Patientsearch.addFocusListener(l); }
+    public javax.swing.JTextField getSearchField() { return Patientsearch; }
+    public javax.swing.JTable getAppointmentTable() { return PateintTable; }
+    public javax.swing.JLabel getDoctorNameLabel() { return jLabel3; }
+    public javax.swing.JLabel getAvatarLabel() { return jLabel4; }
 }
