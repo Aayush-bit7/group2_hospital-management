@@ -178,6 +178,7 @@ public class AdminReportsView extends javax.swing.JFrame {
         btnPatientReport.setBackground(new java.awt.Color(14, 124, 134));
         btnPatientReport.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         btnPatientReport.setForeground(new java.awt.Color(255, 255, 255));
+        btnPatientReport.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(14, 124, 134), 1, true));
         btnPatientReport.setText("Patients");
         btnPatientReport.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnPatientReport.setFocusPainted(false);
@@ -308,4 +309,40 @@ public class AdminReportsView extends javax.swing.JFrame {
     private javax.swing.JScrollPane scrReport;
     private javax.swing.JTable tblReport;
     // End of variables declaration//GEN-END:variables
+
+    public void addPatientReportListener(java.awt.event.ActionListener listener) {
+        btnPatientReport.addActionListener(listener);
+    }
+
+    public void addAppointmentReportListener(java.awt.event.ActionListener listener) {
+        btnAppointmentReport.addActionListener(listener);
+    }
+
+    public void addBillingReportListener(java.awt.event.ActionListener listener) {
+        btnBillingReport.addActionListener(listener);
+    }
+
+    public void addDateListener(java.beans.PropertyChangeListener listener) {
+        dcFrom.addPropertyChangeListener("date", listener);
+        dcTo.addPropertyChangeListener("date", listener);
+    }
+
+    public void addPrintListener(java.awt.event.ActionListener listener) {
+        btnPrint.addActionListener(listener);
+    }
+
+    public void addDownloadListener(java.awt.event.ActionListener listener) {
+        btnDownload.addActionListener(listener);
+    }
+
+    public void addLogoutListener(java.awt.event.ActionListener listener) {
+        btnLogout.addActionListener(listener);
+    }
+
+    public com.toedter.calendar.JDateChooser getFromChooser() { return dcFrom; }
+    public com.toedter.calendar.JDateChooser getToChooser() { return dcTo; }
+    public javax.swing.JButton getPatientReportButton() { return btnPatientReport; }
+    public javax.swing.JButton getAppointmentReportButton() { return btnAppointmentReport; }
+    public javax.swing.JButton getBillingReportButton() { return btnBillingReport; }
+    public javax.swing.JTable getReportTable() { return tblReport; }
 }
