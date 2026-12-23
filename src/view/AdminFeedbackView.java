@@ -457,4 +457,49 @@ public class AdminFeedbackView extends javax.swing.JFrame {
     private javax.swing.JTextArea txtComplaint;
     private javax.swing.JTextArea txtReply;
     // End of variables declaration//GEN-END:variables
+
+    public void addFeedbackSelectionListener(javax.swing.event.ListSelectionListener listener) {
+        tblFeedback.getSelectionModel().addListSelectionListener(listener);
+    }
+
+    public void addSaveFeedbackListener(java.awt.event.ActionListener listener) {
+        btnSaveFeedback.addActionListener(listener);
+    }
+
+    public void addDateListener(java.beans.PropertyChangeListener listener) {
+        dcDate.addPropertyChangeListener("date", listener);
+    }
+
+    public void addDepartmentListener(java.awt.event.ActionListener listener) {
+        cmbDepartment.addActionListener(listener);
+    }
+
+    public void addAttendanceSelectionListener(javax.swing.event.ListSelectionListener listener) {
+        tblAttendance.getSelectionModel().addListSelectionListener(listener);
+    }
+
+    public void addSaveAttendanceListener(java.awt.event.ActionListener listener) {
+        btnSaveAttendance.addActionListener(listener);
+    }
+
+    public void addMonthlySummaryListener(java.awt.event.ActionListener listener) {
+        btnMonthlySummary.addActionListener(listener);
+    }
+
+    public void addLogoutListener(java.awt.event.ActionListener listener) {
+        btnLogout.addActionListener(listener);
+    }
+
+    public javax.swing.JTable getFeedbackTable() { return tblFeedback; }
+    public javax.swing.JLabel getComplaintFromLabel() { return lblComplaintFrom; }
+    public javax.swing.JTextArea getComplaintArea() { return txtComplaint; }
+    public javax.swing.JComboBox<String> getCategoryBox() { return cmbCategory; }
+    public javax.swing.JComboBox<String> getStatusBox() { return cmbStatus; }
+    public javax.swing.JTextArea getReplyArea() { return txtReply; }
+    public com.toedter.calendar.JDateChooser getDateChooser() { return dcDate; }
+    public javax.swing.JComboBox<String> getDepartmentBox() { return cmbDepartment; }
+    public javax.swing.JTable getAttendanceTable() { return tblAttendance; }
+    public javax.swing.JLabel getSelectedStaffLabel() { return lblSelectedStaff; }
+    public javax.swing.JComboBox<String> getShiftBox() { return cmbShift; }
+    public javax.swing.JComboBox<String> getAttendanceBox() { return cmbAttendance; }
 }
