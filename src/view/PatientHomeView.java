@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package view;
 
 /**
@@ -49,6 +45,7 @@ public class PatientHomeView extends javax.swing.JFrame {
         btnBookAppointment = new javax.swing.JButton();
         btnFeedback = new javax.swing.JButton();
         lblCancelNote = new javax.swing.JLabel();
+        btnNotifications = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Medica Hub - Home");
@@ -139,7 +136,7 @@ public class PatientHomeView extends javax.swing.JFrame {
         lblWelcome.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblWelcome.setForeground(new java.awt.Color(11, 47, 51));
         lblWelcome.setText("Hello, Ram");
-        pnlContent.add(lblWelcome, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 600, 40));
+        pnlContent.add(lblWelcome, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 490, 40));
 
         lblUpcoming.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblUpcoming.setForeground(new java.awt.Color(11, 47, 51));
@@ -207,6 +204,14 @@ public class PatientHomeView extends javax.swing.JFrame {
         lblCancelNote.setText("Cancelled slots become available again");
         pnlContent.add(lblCancelNote, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 420, 500, 20));
 
+        btnNotifications.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnNotifications.setForeground(new java.awt.Color(0, 102, 102));
+        btnNotifications.setText("Notifications");
+        btnNotifications.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 102, 102)));
+        btnNotifications.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnNotifications.setFocusPainted(false);
+        pnlContent.add(btnNotifications, new org.netbeans.lib.awtextra.AbsoluteConstraints(525, 20, 235, 40));
+
         getContentPane().add(pnlContent, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 70, 790, 640));
 
         setSize(new java.awt.Dimension(1016, 719));
@@ -259,6 +264,7 @@ public class PatientHomeView extends javax.swing.JFrame {
     private javax.swing.JButton btnHome;
     private javax.swing.JButton btnLogout;
     private javax.swing.JButton btnMyHealth;
+    private javax.swing.JButton btnNotifications;
     private javax.swing.JButton btnProfile;
     private javax.swing.JLabel lblAppName;
     private javax.swing.JLabel lblAvatar;
@@ -290,4 +296,10 @@ public class PatientHomeView extends javax.swing.JFrame {
     public javax.swing.JLabel getUserNameLabel() { return lblUserName; }
     public javax.swing.JLabel getAvatarLabel() { return lblAvatar; }
     public javax.swing.JTable getAppointmentsTable() { return tblAppointments; }
+
+    public void addNotificationsListener(java.awt.event.ActionListener listener) {
+        btnNotifications.addActionListener(listener);
+    }
+
+    public javax.swing.JButton getNotificationsButton() { return btnNotifications; }
 }
