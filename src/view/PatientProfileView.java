@@ -306,4 +306,8 @@ public class PatientProfileView extends javax.swing.JFrame {
     public javax.swing.JLabel getHealthIdLabel() {
         return lblHealthId;
     }
+
+    public void addHomeListener(java.awt.event.ActionListener listener) {
+        btnHome.addActionListener(listener);
+    }
 }

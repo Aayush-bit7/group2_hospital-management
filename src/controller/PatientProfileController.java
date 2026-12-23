@@ -10,6 +10,7 @@ import java.awt.event.ActionListener;
 import javax.swing.JOptionPane;
 import model.Userdata;
 import view.LoginForm;
+import view.PatientHomeView;
 import view.PatientProfileView;
 
 /**
@@ -28,6 +29,7 @@ public class PatientProfileController {
         this.userId = userId;
         profileView.addSaveListener(new SaveListener());
         profileView.addLogoutListener(new LogoutListener());
+        profileView.addHomeListener(new HomeListener());
         loadProfile();
     }
 
@@ -97,6 +99,14 @@ public class PatientProfileController {
         public void actionPerformed(ActionEvent e) {
             LoginController loginController = new LoginController(new LoginForm());
             loginController.open();
+            close();
+        }
+    }
+
+    class HomeListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            new PatientHomeController(new PatientHomeView(), userId).open();
             close();
         }
     }

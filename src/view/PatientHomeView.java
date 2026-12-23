@@ -273,4 +273,21 @@ public class PatientHomeView extends javax.swing.JFrame {
     private javax.swing.JScrollPane scrAppointments;
     private javax.swing.JTable tblAppointments;
     // End of variables declaration//GEN-END:variables
+
+    public void addProfileListener(java.awt.event.ActionListener listener) {
+        btnProfile.addActionListener(listener);
+    }
+
+    public void addFeedbackListener(java.awt.event.ActionListener listener) {
+        btnFeedback.addActionListener(listener);
+    }
+
+    public void addLogoutListener(java.awt.event.ActionListener listener) {
+        btnLogout.addActionListener(listener);
+    }
+
+    public javax.swing.JLabel getWelcomeLabel() { return lblWelcome; }
+    public javax.swing.JLabel getUserNameLabel() { return lblUserName; }
+    public javax.swing.JLabel getAvatarLabel() { return lblAvatar; }
+    public javax.swing.JTable getAppointmentsTable() { return tblAppointments; }
 }
