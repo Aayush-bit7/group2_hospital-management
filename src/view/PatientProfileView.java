@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package view;
 
 /**
@@ -51,9 +47,17 @@ public class PatientProfileView extends javax.swing.JFrame {
         txtAddress = new javax.swing.JTextField();
         lblEmail = new javax.swing.JLabel();
         txtEmail = new javax.swing.JTextField();
-        lblHealthIdTitle = new javax.swing.JLabel();
-        lblHealthId = new javax.swing.JLabel();
         btnSave = new javax.swing.JButton();
+        lblCardTitle = new javax.swing.JLabel();
+        pnlCard = new javax.swing.JPanel();
+        lblCardHospital = new javax.swing.JLabel();
+        lblCardName = new javax.swing.JLabel();
+        lblHealthId = new javax.swing.JLabel();
+        lblCardIssued = new javax.swing.JLabel();
+        lblCardStatus = new javax.swing.JLabel();
+        lblQrCode = new javax.swing.JLabel();
+        lblCardHint = new javax.swing.JLabel();
+        btnLostCard = new javax.swing.JButton();
 
         jLabel1.setText("jLabel1");
 
@@ -185,23 +189,65 @@ public class PatientProfileView extends javax.swing.JFrame {
         txtEmail.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(217, 230, 232), 1, true), javax.swing.BorderFactory.createEmptyBorder(0, 15, 0, 15)));
         pnlContent.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 210, 360, 52));
 
-        lblHealthIdTitle.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        lblHealthIdTitle.setForeground(new java.awt.Color(11, 47, 51));
-        lblHealthIdTitle.setText("Health ID");
-        pnlContent.add(lblHealthIdTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 284, 100, 30));
-
-        lblHealthId.setBackground(new java.awt.Color(232, 163, 61));
-        lblHealthId.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblHealthId.setForeground(new java.awt.Color(11, 47, 51));
-        lblHealthId.setText("  MH-0001");
-        lblHealthId.setOpaque(true);
-        pnlContent.add(lblHealthId, new org.netbeans.lib.awtextra.AbsoluteConstraints(132, 284, 90, 30));
-
         btnSave.setBackground(new java.awt.Color(14, 124, 134));
         btnSave.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         btnSave.setForeground(new java.awt.Color(255, 255, 255));
         btnSave.setText("Save changes");
-        pnlContent.add(btnSave, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 334, 760, 52));
+        pnlContent.add(btnSave, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 284, 760, 52));
+
+        lblCardTitle.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblCardTitle.setForeground(new java.awt.Color(11, 47, 51));
+        lblCardTitle.setText("My health card");
+        pnlContent.add(lblCardTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 350, 300, 28));
+
+        pnlCard.setBackground(new java.awt.Color(10, 88, 96));
+        pnlCard.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblCardHospital.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblCardHospital.setForeground(new java.awt.Color(213, 236, 238));
+        lblCardHospital.setText("Medica Hub");
+        pnlCard.add(lblCardHospital, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 16, 230, 22));
+
+        lblCardName.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblCardName.setForeground(new java.awt.Color(255, 255, 255));
+        lblCardName.setText("Ram Shrestha");
+        pnlCard.add(lblCardName, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 240, 32));
+
+        lblHealthId.setBackground(new java.awt.Color(232, 163, 61));
+        lblHealthId.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblHealthId.setForeground(new java.awt.Color(11, 47, 51));
+        lblHealthId.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblHealthId.setText("MH-0001");
+        lblHealthId.setOpaque(true);
+        pnlCard.add(lblHealthId, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 82, 100, 30));
+
+        lblCardIssued.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblCardIssued.setForeground(new java.awt.Color(213, 236, 238));
+        lblCardIssued.setText("Issued 23 Dec 2026");
+        pnlCard.add(lblCardIssued, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 124, 230, 22));
+
+        lblCardStatus.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblCardStatus.setForeground(new java.awt.Color(213, 236, 238));
+        lblCardStatus.setText("Status: Active");
+        pnlCard.add(lblCardStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 148, 230, 22));
+
+        lblQrCode.setBackground(new java.awt.Color(255, 255, 255));
+        lblQrCode.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblQrCode.setOpaque(true);
+        pnlCard.add(lblQrCode, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 20, 150, 150));
+
+        pnlContent.add(pnlCard, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 386, 440, 190));
+
+        lblCardHint.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblCardHint.setForeground(new java.awt.Color(11, 47, 51));
+        lblCardHint.setText("Show this card at the front desk.");
+        pnlContent.add(lblCardHint, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 396, 300, 24));
+
+        btnLostCard.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnLostCard.setForeground(new java.awt.Color(14, 124, 134));
+        btnLostCard.setText("I lost my card");
+        btnLostCard.setFocusPainted(false);
+        pnlContent.add(btnLostCard, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 430, 170, 42));
 
         getContentPane().add(pnlContent, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 70, 790, 640));
 
@@ -255,6 +301,7 @@ public class PatientProfileView extends javax.swing.JFrame {
     private javax.swing.JButton btnBills;
     private javax.swing.JButton btnHome;
     private javax.swing.JButton btnLogout;
+    private javax.swing.JButton btnLostCard;
     private javax.swing.JButton btnMyHealth;
     private javax.swing.JButton btnProfile;
     private javax.swing.JButton btnSave;
@@ -262,14 +309,21 @@ public class PatientProfileView extends javax.swing.JFrame {
     private javax.swing.JLabel lblAddress;
     private javax.swing.JLabel lblAppName;
     private javax.swing.JLabel lblAvatar;
+    private javax.swing.JLabel lblCardHint;
+    private javax.swing.JLabel lblCardHospital;
+    private javax.swing.JLabel lblCardIssued;
+    private javax.swing.JLabel lblCardName;
+    private javax.swing.JLabel lblCardStatus;
+    private javax.swing.JLabel lblCardTitle;
     private javax.swing.JLabel lblEmail;
     private javax.swing.JLabel lblHealthId;
-    private javax.swing.JLabel lblHealthIdTitle;
     private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblName;
     private javax.swing.JLabel lblPhone;
+    private javax.swing.JLabel lblQrCode;
     private javax.swing.JLabel lblTitle;
     private javax.swing.JLabel lblUserName;
+    private javax.swing.JPanel pnlCard;
     private javax.swing.JPanel pnlContent;
     private javax.swing.JPanel pnlHeader;
     private javax.swing.JPanel pnlSidebar;
@@ -310,4 +364,14 @@ public class PatientProfileView extends javax.swing.JFrame {
     public void addHomeListener(java.awt.event.ActionListener listener) {
         btnHome.addActionListener(listener);
     }
+
+    public void addLostCardListener(java.awt.event.ActionListener listener) {
+        btnLostCard.addActionListener(listener);
+    }
+
+    public javax.swing.JButton getLostCardButton() { return btnLostCard; }
+    public javax.swing.JLabel getCardNameLabel() { return lblCardName; }
+    public javax.swing.JLabel getCardIssuedLabel() { return lblCardIssued; }
+    public javax.swing.JLabel getCardStatusLabel() { return lblCardStatus; }
+    public javax.swing.JLabel getQrCodeLabel() { return lblQrCode; }
 }

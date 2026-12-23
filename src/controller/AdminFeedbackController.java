@@ -47,6 +47,7 @@ public class AdminFeedbackController {
         feedbackView.addLogoutListener(new LogoutListener());
         loadFeedback();
         loadAttendance();
+        new HealthCardController(feedbackView);
     }
 
     public void open() {

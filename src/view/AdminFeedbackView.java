@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package view;
 
 /**
@@ -74,9 +70,22 @@ public class AdminFeedbackView extends javax.swing.JFrame {
         cmbAttendance = new javax.swing.JComboBox<>();
         btnSaveAttendance = new javax.swing.JButton();
         btnMonthlySummary = new javax.swing.JButton();
+        pnlCards = new javax.swing.JPanel();
+        lblCardId = new javax.swing.JLabel();
+        txtCardId = new javax.swing.JTextField();
+        btnFindCard = new javax.swing.JButton();
+        scrCards = new javax.swing.JScrollPane();
+        tblCards = new javax.swing.JTable();
+        pnlCardDetails = new javax.swing.JPanel();
+        lblSelectedCard = new javax.swing.JLabel();
+        lblCardPhone = new javax.swing.JLabel();
+        lblCardBirthDate = new javax.swing.JLabel();
+        lblCardAddress = new javax.swing.JLabel();
+        lblCardLastVisit = new javax.swing.JLabel();
+        btnNewCard = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Medica Hub - Feedback and attendance");
+        setTitle("Medica Hub - Feedback, attendance and cards");
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -174,7 +183,7 @@ public class AdminFeedbackView extends javax.swing.JFrame {
 
         lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(11, 47, 51));
-        lblTitle.setText("More › Feedback and attendance");
+        lblTitle.setText("More › Feedback, attendance and cards");
         pnlContent.add(lblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 15, 700, 40));
 
         tabFeedback.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -376,6 +385,97 @@ public class AdminFeedbackView extends javax.swing.JFrame {
 
         tabFeedback.addTab("Attendance", pnlAttendance);
 
+        pnlCards.setBackground(new java.awt.Color(244, 248, 249));
+        pnlCards.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblCardId.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblCardId.setForeground(new java.awt.Color(11, 47, 51));
+        lblCardId.setText("Card ID (scan or type)");
+        pnlCards.add(lblCardId, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 8, 355, 20));
+
+        txtCardId.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        pnlCards.add(txtCardId, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 355, 38));
+
+        btnFindCard.setBackground(new java.awt.Color(14, 124, 134));
+        btnFindCard.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnFindCard.setForeground(new java.awt.Color(255, 255, 255));
+        btnFindCard.setText("Find");
+        btnFindCard.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnFindCard.setFocusPainted(false);
+        pnlCards.add(btnFindCard, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 30, 140, 38));
+
+        tblCards.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tblCards.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Patient", "Card ID", "Status", "Issued"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblCards.setGridColor(new java.awt.Color(217, 230, 232));
+        tblCards.setRowHeight(30);
+        tblCards.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        scrCards.setViewportView(tblCards);
+
+        pnlCards.add(scrCards, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 80, 725, 230));
+
+        pnlCardDetails.setBackground(new java.awt.Color(255, 255, 255));
+        pnlCardDetails.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(217, 230, 232), 1, true));
+        pnlCardDetails.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblSelectedCard.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblSelectedCard.setForeground(new java.awt.Color(11, 47, 51));
+        lblSelectedCard.setText("Select a card in the table");
+        pnlCardDetails.add(lblSelectedCard, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 10, 690, 22));
+
+        lblCardPhone.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblCardPhone.setForeground(new java.awt.Color(11, 47, 51));
+        lblCardPhone.setText("Phone: -");
+        pnlCardDetails.add(lblCardPhone, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 40, 335, 22));
+
+        lblCardBirthDate.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblCardBirthDate.setForeground(new java.awt.Color(11, 47, 51));
+        lblCardBirthDate.setText("Date of birth: -");
+        pnlCardDetails.add(lblCardBirthDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(365, 40, 345, 22));
+
+        lblCardAddress.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblCardAddress.setForeground(new java.awt.Color(11, 47, 51));
+        lblCardAddress.setText("Address: -");
+        pnlCardDetails.add(lblCardAddress, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 68, 335, 22));
+
+        lblCardLastVisit.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblCardLastVisit.setForeground(new java.awt.Color(11, 47, 51));
+        lblCardLastVisit.setText("Last visit: -");
+        pnlCardDetails.add(lblCardLastVisit, new org.netbeans.lib.awtextra.AbsoluteConstraints(365, 68, 345, 22));
+
+        btnNewCard.setBackground(new java.awt.Color(14, 124, 134));
+        btnNewCard.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnNewCard.setForeground(new java.awt.Color(255, 255, 255));
+        btnNewCard.setText("Give new card");
+        btnNewCard.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnNewCard.setFocusPainted(false);
+        pnlCardDetails.add(btnNewCard, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 110, 190, 38));
+
+        pnlCards.add(pnlCardDetails, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 320, 725, 160));
+
+        tabFeedback.addTab("Health cards", pnlCards);
+
         pnlContent.add(tabFeedback, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 65, 750, 525));
 
         getContentPane().add(pnlContent, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 70, 790, 640));
@@ -414,10 +514,12 @@ public class AdminFeedbackView extends javax.swing.JFrame {
     private javax.swing.JButton btnBilling;
     private javax.swing.JButton btnDashboard;
     private javax.swing.JButton btnDoctors;
+    private javax.swing.JButton btnFindCard;
     private javax.swing.JButton btnLogout;
     private javax.swing.JButton btnMedicines;
     private javax.swing.JButton btnMonthlySummary;
     private javax.swing.JButton btnMore;
+    private javax.swing.JButton btnNewCard;
     private javax.swing.JButton btnSaveAttendance;
     private javax.swing.JButton btnSaveFeedback;
     private javax.swing.JComboBox<String> cmbAttendance;
@@ -429,12 +531,18 @@ public class AdminFeedbackView extends javax.swing.JFrame {
     private javax.swing.JLabel lblAppName;
     private javax.swing.JLabel lblAttendance;
     private javax.swing.JLabel lblAvatar;
+    private javax.swing.JLabel lblCardAddress;
+    private javax.swing.JLabel lblCardBirthDate;
+    private javax.swing.JLabel lblCardId;
+    private javax.swing.JLabel lblCardLastVisit;
+    private javax.swing.JLabel lblCardPhone;
     private javax.swing.JLabel lblCategory;
     private javax.swing.JLabel lblComplaintFrom;
     private javax.swing.JLabel lblDate;
     private javax.swing.JLabel lblDepartment;
     private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblReply;
+    private javax.swing.JLabel lblSelectedCard;
     private javax.swing.JLabel lblSelectedStaff;
     private javax.swing.JLabel lblShift;
     private javax.swing.JLabel lblStatus;
@@ -442,18 +550,23 @@ public class AdminFeedbackView extends javax.swing.JFrame {
     private javax.swing.JLabel lblUserName;
     private javax.swing.JPanel pnlAttendance;
     private javax.swing.JPanel pnlAttendanceEdit;
+    private javax.swing.JPanel pnlCardDetails;
+    private javax.swing.JPanel pnlCards;
     private javax.swing.JPanel pnlComplaint;
     private javax.swing.JPanel pnlContent;
     private javax.swing.JPanel pnlFeedback;
     private javax.swing.JPanel pnlHeader;
     private javax.swing.JPanel pnlSidebar;
     private javax.swing.JScrollPane scrAttendance;
+    private javax.swing.JScrollPane scrCards;
     private javax.swing.JScrollPane scrComplaint;
     private javax.swing.JScrollPane scrFeedback;
     private javax.swing.JScrollPane scrReply;
     private javax.swing.JTabbedPane tabFeedback;
     private javax.swing.JTable tblAttendance;
+    private javax.swing.JTable tblCards;
     private javax.swing.JTable tblFeedback;
+    private javax.swing.JTextField txtCardId;
     private javax.swing.JTextArea txtComplaint;
     private javax.swing.JTextArea txtReply;
     // End of variables declaration//GEN-END:variables
@@ -502,4 +615,25 @@ public class AdminFeedbackView extends javax.swing.JFrame {
     public javax.swing.JLabel getSelectedStaffLabel() { return lblSelectedStaff; }
     public javax.swing.JComboBox<String> getShiftBox() { return cmbShift; }
     public javax.swing.JComboBox<String> getAttendanceBox() { return cmbAttendance; }
+
+    public void addFindCardListener(java.awt.event.ActionListener listener) {
+        btnFindCard.addActionListener(listener);
+        txtCardId.addActionListener(listener);
+    }
+
+    public void addNewCardListener(java.awt.event.ActionListener listener) {
+        btnNewCard.addActionListener(listener);
+    }
+
+    public void addCardSelectionListener(javax.swing.event.ListSelectionListener listener) {
+        tblCards.getSelectionModel().addListSelectionListener(listener);
+    }
+
+    public javax.swing.JTextField getCardIdField() { return txtCardId; }
+    public javax.swing.JTable getCardsTable() { return tblCards; }
+    public javax.swing.JLabel getSelectedCardLabel() { return lblSelectedCard; }
+    public javax.swing.JLabel getCardPhoneLabel() { return lblCardPhone; }
+    public javax.swing.JLabel getCardBirthDateLabel() { return lblCardBirthDate; }
+    public javax.swing.JLabel getCardAddressLabel() { return lblCardAddress; }
+    public javax.swing.JLabel getCardLastVisitLabel() { return lblCardLastVisit; }
 }
