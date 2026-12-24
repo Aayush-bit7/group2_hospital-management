@@ -45,6 +45,7 @@ public class PatientBillsView extends javax.swing.JFrame {
         lblSubtitle = new javax.swing.JLabel();
         scrBills = new javax.swing.JScrollPane();
         tblBills = new javax.swing.JTable();
+        btnDownloadBill = new javax.swing.JButton();
         pnlTotalDue = new javax.swing.JPanel();
         lblTotalDueText = new javax.swing.JLabel();
         lblTotalDue = new javax.swing.JLabel();
@@ -173,6 +174,14 @@ public class PatientBillsView extends javax.swing.JFrame {
 
         pnlContent.add(scrBills, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 95, 750, 400));
 
+        btnDownloadBill.setBackground(new java.awt.Color(14, 124, 134));
+        btnDownloadBill.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnDownloadBill.setForeground(new java.awt.Color(255, 255, 255));
+        btnDownloadBill.setText("Download bill");
+        btnDownloadBill.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnDownloadBill.setFocusPainted(false);
+        pnlContent.add(btnDownloadBill, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 30, 180, 44));
+
         pnlTotalDue.setBackground(new java.awt.Color(255, 255, 255));
         pnlTotalDue.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(217, 230, 232), 1, true));
         pnlTotalDue.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -223,6 +232,7 @@ public class PatientBillsView extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAppointments;
     private javax.swing.JButton btnBills;
+    private javax.swing.JButton btnDownloadBill;
     private javax.swing.JButton btnHome;
     private javax.swing.JButton btnLogout;
     private javax.swing.JButton btnMyHealth;
@@ -251,4 +261,8 @@ public class PatientBillsView extends javax.swing.JFrame {
     public javax.swing.JLabel getTotalDueLabel() { return lblTotalDue; }
     public javax.swing.JLabel getUserNameLabel() { return lblUserName; }
     public javax.swing.JLabel getAvatarLabel() { return lblAvatar; }
+
+    public void addDownloadListener(java.awt.event.ActionListener listener) {
+        btnDownloadBill.addActionListener(listener);
+    }
 }

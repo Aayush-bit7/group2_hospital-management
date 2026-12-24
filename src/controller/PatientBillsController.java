@@ -1,20 +1,21 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package controller;
 
 import dao.BillDao;
 import dao.BillDaoImpl;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.Bill;
 import view.PatientBillsView;
 
 /**
- * Shows the logged-in patient's bills and payment history.
+ * Shows the logged-in patient's bills and downloads a bill as a PDF.
  *
  * @author abhas
  */
@@ -22,11 +23,13 @@ public class PatientBillsController {
 
     private final BillDao billDao = new BillDaoImpl();
     private final PatientBillsView billsView;
-    private final int userId;   // the logged-in patient
+    private final int userId;
+    private List<Bill> bills = new ArrayList<>();
 
     public PatientBillsController(PatientBillsView billsView, int userId) {
         this.billsView = billsView;
         this.userId = userId;
+        billsView.addDownloadListener(new DownloadListener());
         billsView.addLogoutListener(new LogoutListener());
         showPatientName();
         loadBills();
@@ -40,15 +43,48 @@ public class PatientBillsController {
         billsView.dispose();
     }
 
-    // Runs when Logout is clicked
-    class LogoutListener implements ActionListener {
+    class DownloadListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
-            close(); // will open Login after the branches are merged
+            if (bills.isEmpty()) {
+                JOptionPane.showMessageDialog(billsView, "You have no bills to download.");
+                return;
+            }
+            int row = billsView.getBillsTable().getSelectedRow();
+            if (row < 0) {
+                JOptionPane.showMessageDialog(billsView, "Please select a bill in the table first.");
+                return;
+            }
+            Bill bill = bills.get(billsView.getBillsTable().convertRowIndexToModel(row));
+            JFileChooser chooser = new JFileChooser();
+            chooser.setSelectedFile(new File("Bill " + bill.getBillId() + ".pdf"));
+            if (chooser.showSaveDialog(billsView) != JFileChooser.APPROVE_OPTION) {
+                return;
+            }
+            File file = chooser.getSelectedFile();
+            if (!file.getName().toLowerCase().endsWith(".pdf")) {
+                file = new File(file.getPath() + ".pdf");
+            }
+            if (file.exists() && JOptionPane.showConfirmDialog(billsView, "This file already exists. Replace it?",
+                    "Download bill", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
+                return;
+            }
+            try {
+                new BillPdf().save(bill, file);
+                JOptionPane.showMessageDialog(billsView, "Bill downloaded.");
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(billsView, "Could not save the bill. If the file is open, close it and try again.");
+            }
         }
     }
 
-    // Puts the patient's name and first letter in the header
+    class LogoutListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            close();
+        }
+    }
+
     private void showPatientName() {
         String name = billDao.getPatients().get(userId);
         if (name != null && !name.isEmpty()) {
@@ -57,11 +93,10 @@ public class PatientBillsController {
         }
     }
 
-    // Fills the table and adds up everything not paid yet
     private void loadBills() {
         DefaultTableModel model = (DefaultTableModel) billsView.getBillsTable().getModel();
         model.setRowCount(0);
-        List<Bill> bills = billDao.getBillsByPatient(userId);
+        bills = billDao.getBillsByPatient(userId);
         double totalDue = 0;
 
         for (Bill bill : bills) {
