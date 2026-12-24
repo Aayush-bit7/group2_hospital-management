@@ -62,6 +62,7 @@ public class AdminDashMoreCont extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(245, 250, 251));
+        setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
@@ -286,4 +287,11 @@ public class AdminDashMoreCont extends javax.swing.JFrame {
     private javax.swing.JToggleButton jToggleButton5;
     private javax.swing.JToggleButton jToggleButton6;
     // End of variables declaration//GEN-END:variables
+
+    public void addAnnouncementsListener(java.awt.event.ActionListener l) { btnAnnouncements.addActionListener(l); }
+    public void addEmergencyListener(java.awt.event.ActionListener l) { btnEmergency.addActionListener(l); }
+    public void addHospitalInfoListener(java.awt.event.ActionListener l) { btnHospitalInfo.addActionListener(l); }
+    public void addTermsListener(java.awt.event.ActionListener l) { btnTerms.addActionListener(l); }
+    public void addLogoutListener(java.awt.event.ActionListener l) { btnLogout.addActionListener(l); }
+    public javax.swing.JLabel getTermsVersionLabel() { return jLabel11; }
 }
