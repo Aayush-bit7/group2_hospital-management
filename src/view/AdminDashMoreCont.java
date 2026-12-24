@@ -28,203 +28,209 @@ public class AdminDashMoreCont extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        buttonGroup1 = new javax.swing.ButtonGroup();
-        jPanel1 = new javax.swing.JPanel();
-        jToggleButton1 = new javax.swing.JToggleButton();
-        jToggleButton2 = new javax.swing.JToggleButton();
-        jToggleButton3 = new javax.swing.JToggleButton();
-        jToggleButton4 = new javax.swing.JToggleButton();
-        jToggleButton5 = new javax.swing.JToggleButton();
-        jToggleButton6 = new javax.swing.JToggleButton();
+        grpMenu = new javax.swing.ButtonGroup();
+        pnlMain = new javax.swing.JPanel();
+        pnlSidebar = new javax.swing.JPanel();
+        tglDashboard = new javax.swing.JToggleButton();
+        tglAppointments = new javax.swing.JToggleButton();
+        tglDoctors = new javax.swing.JToggleButton();
+        tglMedicines = new javax.swing.JToggleButton();
+        tglBilling = new javax.swing.JToggleButton();
+        tglMore = new javax.swing.JToggleButton();
         btnLogout = new javax.swing.JButton();
-        jPanel2 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
-        jPanel3 = new javax.swing.JPanel();
-        jLabel8 = new javax.swing.JLabel();
-        jLabel11 = new javax.swing.JLabel();
+        pnlHeader = new javax.swing.JPanel();
+        lblAppName = new javax.swing.JLabel();
+        lblAdmin = new javax.swing.JLabel();
+        lblAvatar = new javax.swing.JLabel();
+        lblLogo = new javax.swing.JLabel();
+        pnlTerms = new javax.swing.JPanel();
+        lblTerms = new javax.swing.JLabel();
+        lblTermsVersion = new javax.swing.JLabel();
         btnTerms = new javax.swing.JButton();
-        jPanel4 = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel12 = new javax.swing.JLabel();
+        pnlAnnouncements = new javax.swing.JPanel();
+        lblAnnouncements = new javax.swing.JLabel();
+        lblAnnouncementsDetails = new javax.swing.JLabel();
         btnAnnouncements = new javax.swing.JButton();
-        jPanel5 = new javax.swing.JPanel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
+        pnlEmergency = new javax.swing.JPanel();
+        lblEmergency = new javax.swing.JLabel();
+        lblEmergencyDetails = new javax.swing.JLabel();
         btnEmergency = new javax.swing.JButton();
-        jPanel6 = new javax.swing.JPanel();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
+        pnlHospitalInfo = new javax.swing.JPanel();
+        lblHospitalInfo = new javax.swing.JLabel();
+        lblHospitalInfoDetails = new javax.swing.JLabel();
         btnHospitalInfo = new javax.swing.JButton();
-        jLabel4 = new javax.swing.JLabel();
+        lblHeading = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(245, 250, 251));
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 1, 1, 1, new java.awt.Color(217, 230, 232)));
-        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlMain.setBackground(new java.awt.Color(245, 250, 251));
+        pnlMain.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        buttonGroup1.add(jToggleButton1);
-        jToggleButton1.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jToggleButton1.setText("Dashboard");
-        jToggleButton1.setBorder(null);
-        jPanel1.add(jToggleButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 186, 48));
+        pnlSidebar.setBackground(new java.awt.Color(255, 255, 255));
+        pnlSidebar.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 1, 1, 1, new java.awt.Color(217, 230, 232)));
+        pnlSidebar.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        buttonGroup1.add(jToggleButton2);
-        jToggleButton2.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jToggleButton2.setText("Appointments");
-        jToggleButton2.setToolTipText("");
-        jToggleButton2.setBorder(null);
-        jPanel1.add(jToggleButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 186, 48));
+        grpMenu.add(tglDashboard);
+        tglDashboard.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        tglDashboard.setText("Dashboard");
+        tglDashboard.setBorder(null);
+        pnlSidebar.add(tglDashboard, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 186, 48));
 
-        buttonGroup1.add(jToggleButton3);
-        jToggleButton3.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jToggleButton3.setText("Doctors");
-        jToggleButton3.setBorder(null);
-        jPanel1.add(jToggleButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, 186, 48));
+        grpMenu.add(tglAppointments);
+        tglAppointments.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        tglAppointments.setText("Appointments");
+        tglAppointments.setToolTipText("");
+        tglAppointments.setBorder(null);
+        pnlSidebar.add(tglAppointments, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 186, 48));
 
-        buttonGroup1.add(jToggleButton4);
-        jToggleButton4.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jToggleButton4.setText("Medicines");
-        jToggleButton4.setBorder(null);
-        jPanel1.add(jToggleButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 186, 48));
+        grpMenu.add(tglDoctors);
+        tglDoctors.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        tglDoctors.setText("Doctors");
+        tglDoctors.setBorder(null);
+        pnlSidebar.add(tglDoctors, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, 186, 48));
 
-        buttonGroup1.add(jToggleButton5);
-        jToggleButton5.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jToggleButton5.setText("Billing");
-        jToggleButton5.setBorder(null);
-        jPanel1.add(jToggleButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 186, 48));
+        grpMenu.add(tglMedicines);
+        tglMedicines.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        tglMedicines.setText("Medicines");
+        tglMedicines.setBorder(null);
+        pnlSidebar.add(tglMedicines, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 186, 48));
 
-        jToggleButton6.setBackground(new java.awt.Color(0, 102, 102));
-        buttonGroup1.add(jToggleButton6);
-        jToggleButton6.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jToggleButton6.setForeground(new java.awt.Color(255, 255, 255));
-        jToggleButton6.setText("More");
-        jToggleButton6.setBorder(null);
-        jPanel1.add(jToggleButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 260, 186, 48));
+        grpMenu.add(tglBilling);
+        tglBilling.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        tglBilling.setText("Billing");
+        tglBilling.setBorder(null);
+        pnlSidebar.add(tglBilling, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 186, 48));
+
+        tglMore.setBackground(new java.awt.Color(0, 102, 102));
+        grpMenu.add(tglMore);
+        tglMore.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        tglMore.setForeground(new java.awt.Color(255, 255, 255));
+        tglMore.setText("More");
+        tglMore.setBorder(null);
+        pnlSidebar.add(tglMore, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 260, 186, 48));
 
         btnLogout.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
         btnLogout.setForeground(new java.awt.Color(224, 160, 48));
         btnLogout.setText("Logout");
         btnLogout.setBorder(null);
-        jPanel1.add(btnLogout, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 580, 150, 50));
+        pnlSidebar.add(btnLogout, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 580, 150, 50));
 
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 210, 639));
+        pnlMain.add(pnlSidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 210, 639));
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 1, 1, 1, new java.awt.Color(217, 230, 232)));
-        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlHeader.setBackground(new java.awt.Color(255, 255, 255));
+        pnlHeader.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 1, 1, 1, new java.awt.Color(217, 230, 232)));
+        pnlHeader.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Helvetica Neue", 1, 24)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(11, 47, 51));
-        jLabel1.setText("Medica Hub");
-        jLabel1.setToolTipText("");
-        jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 10, 160, 50));
+        lblAppName.setFont(new java.awt.Font("Helvetica Neue", 1, 24)); // NOI18N
+        lblAppName.setForeground(new java.awt.Color(11, 47, 51));
+        lblAppName.setText("Medica Hub");
+        lblAppName.setToolTipText("");
+        pnlHeader.add(lblAppName, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 10, 160, 50));
 
-        jLabel2.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(11, 47, 51));
-        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel2.setText("Admin");
-        jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(920, 25, 70, 30));
+        lblAdmin.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        lblAdmin.setForeground(new java.awt.Color(11, 47, 51));
+        lblAdmin.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblAdmin.setText("Admin");
+        pnlHeader.add(lblAdmin, new org.netbeans.lib.awtextra.AbsoluteConstraints(920, 25, 70, 30));
 
-        jLabel3.setBackground(new java.awt.Color(14, 124, 134));
-        jLabel3.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel3.setText("A");
-        jLabel3.setOpaque(true);
-        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(870, 20, 40, 40));
+        lblAvatar.setBackground(new java.awt.Color(14, 124, 134));
+        lblAvatar.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+        lblAvatar.setForeground(new java.awt.Color(255, 255, 255));
+        lblAvatar.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblAvatar.setText("A");
+        lblAvatar.setOpaque(true);
+        pnlHeader.add(lblAvatar, new org.netbeans.lib.awtextra.AbsoluteConstraints(870, 20, 40, 40));
 
-        jLabel13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
-        jPanel2.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 11, 48, 48));
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
+        pnlHeader.add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 11, 48, 48));
 
-        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1016, 80));
+        pnlMain.add(pnlHeader, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1016, 80));
 
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlTerms.setBackground(new java.awt.Color(255, 255, 255));
+        pnlTerms.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel8.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
-        jLabel8.setText("Terms and Privacy");
-        jPanel3.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 15, 400, 24));
+        lblTerms.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        lblTerms.setText("Terms and Privacy");
+        pnlTerms.add(lblTerms, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 15, 400, 24));
 
-        jLabel11.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
-        jLabel11.setForeground(new java.awt.Color(102, 102, 102));
-        jLabel11.setText("Version v1.0 01 Nov 2026");
-        jPanel3.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 43, 450, 24));
+        lblTermsVersion.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        lblTermsVersion.setForeground(new java.awt.Color(102, 102, 102));
+        lblTermsVersion.setText("Version v1.0 01 Nov 2026");
+        pnlTerms.add(lblTermsVersion, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 43, 450, 24));
 
         btnTerms.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
         btnTerms.setForeground(new java.awt.Color(0, 102, 102));
         btnTerms.setText("Edit");
-        jPanel3.add(btnTerms, new org.netbeans.lib.awtextra.AbsoluteConstraints(521, 20, 211, 50));
+        pnlTerms.add(btnTerms, new org.netbeans.lib.awtextra.AbsoluteConstraints(521, 20, 211, 50));
 
-        getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 464, 750, 90));
+        pnlMain.add(pnlTerms, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 464, 750, 90));
 
-        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlAnnouncements.setBackground(new java.awt.Color(255, 255, 255));
+        pnlAnnouncements.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel5.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
-        jLabel5.setText("Announcements");
-        jPanel4.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 15, 400, 24));
+        lblAnnouncements.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        lblAnnouncements.setText("Announcements");
+        pnlAnnouncements.add(lblAnnouncements, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 15, 400, 24));
 
-        jLabel12.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
-        jLabel12.setForeground(new java.awt.Color(102, 102, 102));
-        jLabel12.setText("Post, Edit, Delete");
-        jPanel4.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 43, 450, 24));
+        lblAnnouncementsDetails.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        lblAnnouncementsDetails.setForeground(new java.awt.Color(102, 102, 102));
+        lblAnnouncementsDetails.setText("Post, Edit, Delete");
+        pnlAnnouncements.add(lblAnnouncementsDetails, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 43, 450, 24));
 
         btnAnnouncements.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
         btnAnnouncements.setForeground(new java.awt.Color(0, 102, 102));
         btnAnnouncements.setText("Manage");
-        jPanel4.add(btnAnnouncements, new org.netbeans.lib.awtextra.AbsoluteConstraints(521, 20, 211, 50));
+        pnlAnnouncements.add(btnAnnouncements, new org.netbeans.lib.awtextra.AbsoluteConstraints(521, 20, 211, 50));
 
-        getContentPane().add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 140, 750, 90));
+        pnlMain.add(pnlAnnouncements, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 140, 750, 90));
 
-        jPanel5.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlEmergency.setBackground(new java.awt.Color(255, 255, 255));
+        pnlEmergency.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel6.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
-        jLabel6.setText("Emergency Contacts");
-        jPanel5.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 15, 400, 24));
+        lblEmergency.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        lblEmergency.setText("Emergency Contacts");
+        pnlEmergency.add(lblEmergency, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 15, 400, 24));
 
-        jLabel9.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(102, 102, 102));
-        jLabel9.setText("Ambulance, Blood bank, Fire, Police");
-        jPanel5.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 43, 450, 24));
+        lblEmergencyDetails.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        lblEmergencyDetails.setForeground(new java.awt.Color(102, 102, 102));
+        lblEmergencyDetails.setText("Ambulance, Blood bank, Fire, Police");
+        pnlEmergency.add(lblEmergencyDetails, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 43, 450, 24));
 
         btnEmergency.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
         btnEmergency.setForeground(new java.awt.Color(0, 102, 102));
         btnEmergency.setText("Manage");
-        jPanel5.add(btnEmergency, new org.netbeans.lib.awtextra.AbsoluteConstraints(521, 20, 211, 50));
+        pnlEmergency.add(btnEmergency, new org.netbeans.lib.awtextra.AbsoluteConstraints(521, 20, 211, 50));
 
-        getContentPane().add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 248, 750, 90));
+        pnlMain.add(pnlEmergency, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 248, 750, 90));
 
-        jPanel6.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel6.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlHospitalInfo.setBackground(new java.awt.Color(255, 255, 255));
+        pnlHospitalInfo.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel7.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
-        jLabel7.setText("Hospital info");
-        jPanel6.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 15, 400, 24));
+        lblHospitalInfo.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        lblHospitalInfo.setText("Hospital info");
+        pnlHospitalInfo.add(lblHospitalInfo, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 15, 400, 24));
 
-        jLabel10.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(102, 102, 102));
-        jLabel10.setText("Address, Hours, Departments");
-        jPanel6.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 43, 450, 24));
+        lblHospitalInfoDetails.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        lblHospitalInfoDetails.setForeground(new java.awt.Color(102, 102, 102));
+        lblHospitalInfoDetails.setText("Address, Hours, Departments");
+        pnlHospitalInfo.add(lblHospitalInfoDetails, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 43, 450, 24));
 
         btnHospitalInfo.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
         btnHospitalInfo.setForeground(new java.awt.Color(0, 102, 102));
         btnHospitalInfo.setText("Edit");
-        jPanel6.add(btnHospitalInfo, new org.netbeans.lib.awtextra.AbsoluteConstraints(521, 20, 211, 50));
+        pnlHospitalInfo.add(btnHospitalInfo, new org.netbeans.lib.awtextra.AbsoluteConstraints(521, 20, 211, 50));
 
-        getContentPane().add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 356, 750, 90));
+        pnlMain.add(pnlHospitalInfo, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 356, 750, 90));
 
-        jLabel4.setFont(new java.awt.Font("Helvetica Neue", 1, 30)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(11, 47, 51));
-        jLabel4.setText("More > Content");
-        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 90, 400, 38));
+        lblHeading.setFont(new java.awt.Font("Helvetica Neue", 1, 30)); // NOI18N
+        lblHeading.setForeground(new java.awt.Color(11, 47, 51));
+        lblHeading.setText("More > Content");
+        pnlMain.add(lblHeading, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 90, 400, 38));
+
+        getContentPane().add(pnlMain, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1016, 719));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -260,32 +266,33 @@ public class AdminDashMoreCont extends javax.swing.JFrame {
     private javax.swing.JButton btnHospitalInfo;
     private javax.swing.JButton btnLogout;
     private javax.swing.JButton btnTerms;
-    private javax.swing.ButtonGroup buttonGroup1;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
-    private javax.swing.JToggleButton jToggleButton1;
-    private javax.swing.JToggleButton jToggleButton2;
-    private javax.swing.JToggleButton jToggleButton3;
-    private javax.swing.JToggleButton jToggleButton4;
-    private javax.swing.JToggleButton jToggleButton5;
-    private javax.swing.JToggleButton jToggleButton6;
+    private javax.swing.ButtonGroup grpMenu;
+    private javax.swing.JLabel lblAdmin;
+    private javax.swing.JLabel lblAnnouncements;
+    private javax.swing.JLabel lblAnnouncementsDetails;
+    private javax.swing.JLabel lblAppName;
+    private javax.swing.JLabel lblAvatar;
+    private javax.swing.JLabel lblEmergency;
+    private javax.swing.JLabel lblEmergencyDetails;
+    private javax.swing.JLabel lblHeading;
+    private javax.swing.JLabel lblHospitalInfo;
+    private javax.swing.JLabel lblHospitalInfoDetails;
+    private javax.swing.JLabel lblLogo;
+    private javax.swing.JLabel lblTerms;
+    private javax.swing.JLabel lblTermsVersion;
+    private javax.swing.JPanel pnlAnnouncements;
+    private javax.swing.JPanel pnlEmergency;
+    private javax.swing.JPanel pnlHeader;
+    private javax.swing.JPanel pnlHospitalInfo;
+    private javax.swing.JPanel pnlMain;
+    private javax.swing.JPanel pnlSidebar;
+    private javax.swing.JPanel pnlTerms;
+    private javax.swing.JToggleButton tglAppointments;
+    private javax.swing.JToggleButton tglBilling;
+    private javax.swing.JToggleButton tglDashboard;
+    private javax.swing.JToggleButton tglDoctors;
+    private javax.swing.JToggleButton tglMedicines;
+    private javax.swing.JToggleButton tglMore;
     // End of variables declaration//GEN-END:variables
 
     public void addAnnouncementsListener(java.awt.event.ActionListener l) { btnAnnouncements.addActionListener(l); }
@@ -293,5 +300,5 @@ public class AdminDashMoreCont extends javax.swing.JFrame {
     public void addHospitalInfoListener(java.awt.event.ActionListener l) { btnHospitalInfo.addActionListener(l); }
     public void addTermsListener(java.awt.event.ActionListener l) { btnTerms.addActionListener(l); }
     public void addLogoutListener(java.awt.event.ActionListener l) { btnLogout.addActionListener(l); }
-    public javax.swing.JLabel getTermsVersionLabel() { return jLabel11; }
+    public javax.swing.JLabel getTermsVersionLabel() { return lblTermsVersion; }
 }

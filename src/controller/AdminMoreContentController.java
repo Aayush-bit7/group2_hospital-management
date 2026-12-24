@@ -4,6 +4,8 @@ import dao.TermsPolicyDao;
 import dao.TermsPolicyDaoImpl;
 import model.TermsPolicy;
 import view.AdminDashMoreCont;
+import view.AnnouncementDialog;
+import view.EmergencyContactDialog;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -27,9 +29,9 @@ public class AdminMoreContentController {
 
     public AdminMoreContentController(AdminDashMoreCont view) {
         this.view = view;
+        view.addAnnouncementsListener(new AnnouncementsListener());
+        view.addEmergencyListener(new EmergencyListener());
         // these will open their own screens when the screens are ready
-        view.addAnnouncementsListener(new ComingSoonListener());
-        view.addEmergencyListener(new ComingSoonListener());
         view.addHospitalInfoListener(new ComingSoonListener());
         view.addTermsListener(new ComingSoonListener());
         view.addLogoutListener(new LogoutListener());
@@ -53,6 +55,22 @@ public class AdminMoreContentController {
             view.getTermsVersionLabel().setText("Version not available");
             JOptionPane.showMessageDialog(view, "Database error: " + ex.getMessage(),
                     "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    // Opens the announcements popup
+    class AnnouncementsListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            new AnnouncementController(new AnnouncementDialog(view, true)).open();
+        }
+    }
+
+    // Opens the emergency contacts popup
+    class EmergencyListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            new EmergencyContactController(new EmergencyContactDialog(view, true)).open();
         }
     }
 

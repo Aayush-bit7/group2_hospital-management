@@ -23,19 +23,19 @@ public class AnnouncementDialog extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
+        pnlMain = new javax.swing.JPanel();
+        lblHeading = new javax.swing.JLabel();
+        pnlForm = new javax.swing.JPanel();
+        lblTitle = new javax.swing.JLabel();
         txtTitle = new javax.swing.JTextField();
-        jLabel3 = new javax.swing.JLabel();
-        jScrollPane2 = new javax.swing.JScrollPane();
+        lblMessage = new javax.swing.JLabel();
+        scrMessage = new javax.swing.JScrollPane();
         txtMessage = new javax.swing.JTextArea();
         btnPost = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
         btnClear = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
+        scrAnnouncements = new javax.swing.JScrollPane();
         tblAnnouncements = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -43,78 +43,87 @@ public class AnnouncementDialog extends javax.swing.JDialog {
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(245, 250, 251));
-        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlMain.setBackground(new java.awt.Color(245, 250, 251));
+        pnlMain.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Helvetica Neue", 1, 30)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(11, 47, 51));
-        jLabel1.setText("Announcements");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 15, 500, 38));
+        lblHeading.setFont(new java.awt.Font("Helvetica Neue", 1, 30)); // NOI18N
+        lblHeading.setForeground(new java.awt.Color(11, 47, 51));
+        lblHeading.setText("Announcements");
+        pnlMain.add(lblHeading, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 15, 500, 38));
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlForm.setBackground(new java.awt.Color(255, 255, 255));
+        pnlForm.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel2.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(11, 47, 51));
-        jLabel2.setText("Title");
-        jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 12, 200, 24));
-        jPanel2.add(txtTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 40, 716, 36));
+        lblTitle.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        lblTitle.setForeground(new java.awt.Color(11, 47, 51));
+        lblTitle.setText("Title");
+        pnlForm.add(lblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 12, 200, 24));
 
-        jLabel3.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(11, 47, 51));
-        jLabel3.setText("Message");
-        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 84, 200, 24));
+        txtTitle.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        pnlForm.add(txtTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 40, 716, 36));
+
+        lblMessage.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        lblMessage.setForeground(new java.awt.Color(11, 47, 51));
+        lblMessage.setText("Message");
+        pnlForm.add(lblMessage, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 84, 200, 24));
 
         txtMessage.setColumns(20);
         txtMessage.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
-        txtMessage.setRows(5);
-        jScrollPane2.setViewportView(txtMessage);
+        txtMessage.setLineWrap(true);
+        txtMessage.setRows(2);
+        txtMessage.setWrapStyleWord(true);
+        scrMessage.setViewportView(txtMessage);
 
-        jPanel2.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 110, 716, 64));
+        pnlForm.add(scrMessage, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 110, 716, 64));
 
         btnPost.setBackground(new java.awt.Color(0, 102, 102));
         btnPost.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
         btnPost.setForeground(new java.awt.Color(255, 255, 255));
         btnPost.setText("Post");
-        jPanel2.add(btnPost, new org.netbeans.lib.awtextra.AbsoluteConstraints(309, 185, 100, 34));
+        pnlForm.add(btnPost, new org.netbeans.lib.awtextra.AbsoluteConstraints(309, 185, 100, 34));
 
         btnUpdate.setBackground(new java.awt.Color(0, 102, 102));
         btnUpdate.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
         btnUpdate.setForeground(new java.awt.Color(255, 255, 255));
         btnUpdate.setText("Update");
-        jPanel2.add(btnUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(417, 185, 100, 34));
+        pnlForm.add(btnUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(417, 185, 100, 34));
 
         btnDelete.setBackground(new java.awt.Color(0, 102, 102));
         btnDelete.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
         btnDelete.setForeground(new java.awt.Color(255, 255, 255));
         btnDelete.setText("Delete");
-        jPanel2.add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(525, 185, 100, 34));
+        pnlForm.add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(525, 185, 100, 34));
 
         btnClear.setBackground(new java.awt.Color(0, 102, 102));
         btnClear.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
         btnClear.setForeground(new java.awt.Color(255, 255, 255));
         btnClear.setText("Clear");
-        jPanel2.add(btnClear, new org.netbeans.lib.awtextra.AbsoluteConstraints(633, 185, 100, 34));
+        pnlForm.add(btnClear, new org.netbeans.lib.awtextra.AbsoluteConstraints(633, 185, 100, 34));
 
-        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 65, 750, 230));
+        pnlMain.add(pnlForm, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 65, 750, 230));
 
         tblAnnouncements.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
+
             },
             new String [] {
                 "Title", "Message", "Date Posted"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         tblAnnouncements.setRowHeight(40);
-        jScrollPane1.setViewportView(tblAnnouncements);
+        scrAnnouncements.setViewportView(tblAnnouncements);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 310, 750, 270));
+        pnlMain.add(scrAnnouncements, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 310, 750, 270));
 
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 790, 600));
+        getContentPane().add(pnlMain, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 790, 600));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -161,16 +170,26 @@ public class AnnouncementDialog extends javax.swing.JDialog {
     private javax.swing.JButton btnDelete;
     private javax.swing.JButton btnPost;
     private javax.swing.JButton btnUpdate;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JLabel lblHeading;
+    private javax.swing.JLabel lblMessage;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JPanel pnlForm;
+    private javax.swing.JPanel pnlMain;
+    private javax.swing.JScrollPane scrAnnouncements;
+    private javax.swing.JScrollPane scrMessage;
     private javax.swing.JTable tblAnnouncements;
     private javax.swing.JTextArea txtMessage;
     private javax.swing.JTextField txtTitle;
     // End of variables declaration//GEN-END:variables
 
+    public void addPostListener(java.awt.event.ActionListener l) { btnPost.addActionListener(l); }
+    public void addUpdateListener(java.awt.event.ActionListener l) { btnUpdate.addActionListener(l); }
+    public void addDeleteListener(java.awt.event.ActionListener l) { btnDelete.addActionListener(l); }
+    public void addClearListener(java.awt.event.ActionListener l) { btnClear.addActionListener(l); }
+    public void addTableSelectListener(javax.swing.event.ListSelectionListener l) {
+        tblAnnouncements.getSelectionModel().addListSelectionListener(l);
+    }
+    public javax.swing.JTextField getTitleField() { return txtTitle; }
+    public javax.swing.JTextArea getMessageArea() { return txtMessage; }
+    public javax.swing.JTable getAnnouncementTable() { return tblAnnouncements; }
 }

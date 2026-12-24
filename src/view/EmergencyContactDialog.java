@@ -23,108 +23,105 @@ public class EmergencyContactDialog extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
-        jLabel3 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
-        jLabel5 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        pnlMain = new javax.swing.JPanel();
+        lblHeading = new javax.swing.JLabel();
+        pnlForm = new javax.swing.JPanel();
+        lblCategory = new javax.swing.JLabel();
+        cmbCategory = new javax.swing.JComboBox<>();
+        lblName = new javax.swing.JLabel();
+        txtName = new javax.swing.JTextField();
+        lblDepartment = new javax.swing.JLabel();
+        txtDepartment = new javax.swing.JTextField();
+        lblPhone = new javax.swing.JLabel();
+        txtPhone = new javax.swing.JTextField();
+        btnAdd = new javax.swing.JButton();
+        btnUpdate = new javax.swing.JButton();
+        btnDelete = new javax.swing.JButton();
+        btnClear = new javax.swing.JButton();
+        scrContacts = new javax.swing.JScrollPane();
+        tblContacts = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Emergency Contacts");
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(245, 250, 251));
-        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlMain.setBackground(new java.awt.Color(245, 250, 251));
+        pnlMain.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Helvetica Neue", 1, 30)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(11, 47, 51));
-        jLabel1.setText("Emergency Contacts");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 15, 500, 38));
+        lblHeading.setFont(new java.awt.Font("Helvetica Neue", 1, 30)); // NOI18N
+        lblHeading.setForeground(new java.awt.Color(11, 47, 51));
+        lblHeading.setText("Emergency Contacts");
+        pnlMain.add(lblHeading, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 15, 500, 38));
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlForm.setBackground(new java.awt.Color(255, 255, 255));
+        pnlForm.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel2.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(11, 47, 51));
-        jLabel2.setText("Category");
-        jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 12, 200, 24));
+        lblCategory.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        lblCategory.setForeground(new java.awt.Color(11, 47, 51));
+        lblCategory.setText("Category");
+        pnlForm.add(lblCategory, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 12, 200, 24));
 
-        jComboBox1.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel2.add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 40, 350, 36));
+        cmbCategory.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        cmbCategory.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Ambulance", "Blood bank", "Fire", "Police" }));
+        pnlForm.add(cmbCategory, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 40, 350, 36));
 
-        jLabel3.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(11, 47, 51));
-        jLabel3.setText("Name");
-        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(383, 12, 200, 24));
+        lblName.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        lblName.setForeground(new java.awt.Color(11, 47, 51));
+        lblName.setText("Name");
+        pnlForm.add(lblName, new org.netbeans.lib.awtextra.AbsoluteConstraints(383, 12, 200, 24));
 
-        jTextField1.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
-        jPanel2.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(383, 40, 350, 36));
+        txtName.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        pnlForm.add(txtName, new org.netbeans.lib.awtextra.AbsoluteConstraints(383, 40, 350, 36));
 
-        jLabel4.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(11, 47, 51));
-        jLabel4.setText("Department");
-        jPanel2.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 92, 200, 24));
+        lblDepartment.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        lblDepartment.setForeground(new java.awt.Color(11, 47, 51));
+        lblDepartment.setText("Department");
+        pnlForm.add(lblDepartment, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 92, 200, 24));
 
-        jTextField2.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
-        jPanel2.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 120, 350, 36));
+        txtDepartment.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        pnlForm.add(txtDepartment, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 120, 350, 36));
 
-        jLabel5.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(11, 47, 51));
-        jLabel5.setText("Phone");
-        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(383, 92, 200, 24));
+        lblPhone.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        lblPhone.setForeground(new java.awt.Color(11, 47, 51));
+        lblPhone.setText("Phone");
+        pnlForm.add(lblPhone, new org.netbeans.lib.awtextra.AbsoluteConstraints(383, 92, 200, 24));
 
-        jTextField3.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
-        jPanel2.add(jTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(383, 120, 350, 36));
+        txtPhone.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        pnlForm.add(txtPhone, new org.netbeans.lib.awtextra.AbsoluteConstraints(383, 120, 350, 36));
 
-        jButton1.setBackground(new java.awt.Color(0, 102, 102));
-        jButton1.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Add");
-        jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(309, 185, 100, 34));
+        btnAdd.setBackground(new java.awt.Color(0, 102, 102));
+        btnAdd.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        btnAdd.setForeground(new java.awt.Color(255, 255, 255));
+        btnAdd.setText("Add");
+        pnlForm.add(btnAdd, new org.netbeans.lib.awtextra.AbsoluteConstraints(309, 185, 100, 34));
 
-        jButton2.setBackground(new java.awt.Color(0, 102, 102));
-        jButton2.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setText("Update");
-        jPanel2.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(417, 185, 100, 34));
+        btnUpdate.setBackground(new java.awt.Color(0, 102, 102));
+        btnUpdate.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        btnUpdate.setForeground(new java.awt.Color(255, 255, 255));
+        btnUpdate.setText("Update");
+        pnlForm.add(btnUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(417, 185, 100, 34));
 
-        jButton3.setBackground(new java.awt.Color(0, 102, 102));
-        jButton3.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
-        jButton3.setForeground(new java.awt.Color(255, 255, 255));
-        jButton3.setText("Delete");
-        jPanel2.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(525, 185, 100, 34));
+        btnDelete.setBackground(new java.awt.Color(0, 102, 102));
+        btnDelete.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        btnDelete.setForeground(new java.awt.Color(255, 255, 255));
+        btnDelete.setText("Delete");
+        pnlForm.add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(525, 185, 100, 34));
 
-        jButton4.setBackground(new java.awt.Color(0, 102, 102));
-        jButton4.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
-        jButton4.setForeground(new java.awt.Color(255, 255, 255));
-        jButton4.setText("Clear");
-        jPanel2.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(633, 185, 100, 34));
+        btnClear.setBackground(new java.awt.Color(0, 102, 102));
+        btnClear.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        btnClear.setForeground(new java.awt.Color(255, 255, 255));
+        btnClear.setText("Clear");
+        pnlForm.add(btnClear, new org.netbeans.lib.awtextra.AbsoluteConstraints(633, 185, 100, 34));
 
-        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 65, 750, 230));
+        pnlMain.add(pnlForm, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 65, 750, 230));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblContacts.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Category", "Name", "Department", "Phone"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -135,12 +132,12 @@ public class EmergencyContactDialog extends javax.swing.JDialog {
                 return canEdit [columnIndex];
             }
         });
-        jTable1.setRowHeight(40);
-        jScrollPane1.setViewportView(jTable1);
+        tblContacts.setRowHeight(40);
+        scrContacts.setViewportView(tblContacts);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 310, 750, 270));
+        pnlMain.add(scrContacts, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 310, 750, 270));
 
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 790, 600));
+        getContentPane().add(pnlMain, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 790, 600));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -183,23 +180,35 @@ public class EmergencyContactDialog extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
+    private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnClear;
+    private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnUpdate;
+    private javax.swing.JComboBox<String> cmbCategory;
+    private javax.swing.JLabel lblCategory;
+    private javax.swing.JLabel lblDepartment;
+    private javax.swing.JLabel lblHeading;
+    private javax.swing.JLabel lblName;
+    private javax.swing.JLabel lblPhone;
+    private javax.swing.JPanel pnlForm;
+    private javax.swing.JPanel pnlMain;
+    private javax.swing.JScrollPane scrContacts;
+    private javax.swing.JTable tblContacts;
+    private javax.swing.JTextField txtDepartment;
+    private javax.swing.JTextField txtName;
+    private javax.swing.JTextField txtPhone;
     // End of variables declaration//GEN-END:variables
 
+    public void addAddListener(java.awt.event.ActionListener l) { btnAdd.addActionListener(l); }
+    public void addUpdateListener(java.awt.event.ActionListener l) { btnUpdate.addActionListener(l); }
+    public void addDeleteListener(java.awt.event.ActionListener l) { btnDelete.addActionListener(l); }
+    public void addClearListener(java.awt.event.ActionListener l) { btnClear.addActionListener(l); }
+    public void addTableSelectListener(javax.swing.event.ListSelectionListener l) {
+        tblContacts.getSelectionModel().addListSelectionListener(l);
+    }
+    public javax.swing.JComboBox<String> getCategoryBox() { return cmbCategory; }
+    public javax.swing.JTextField getNameField() { return txtName; }
+    public javax.swing.JTextField getDepartmentField() { return txtDepartment; }
+    public javax.swing.JTextField getPhoneField() { return txtPhone; }
+    public javax.swing.JTable getContactTable() { return tblContacts; }
 }
