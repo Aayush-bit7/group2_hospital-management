@@ -6,6 +6,7 @@ import model.TermsPolicy;
 import view.AdminDashMoreCont;
 import view.AnnouncementDialog;
 import view.EmergencyContactDialog;
+import view.HospitalInfoDialog;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -32,7 +33,7 @@ public class AdminMoreContentController {
         view.addAnnouncementsListener(new AnnouncementsListener());
         view.addEmergencyListener(new EmergencyListener());
         // these will open their own screens when the screens are ready
-        view.addHospitalInfoListener(new ComingSoonListener());
+        view.addHospitalInfoListener(new HospitalInfoListener());
         view.addTermsListener(new ComingSoonListener());
         view.addLogoutListener(new LogoutListener());
         showTermsVersion();
@@ -71,6 +72,13 @@ public class AdminMoreContentController {
         @Override
         public void actionPerformed(ActionEvent e) {
             new EmergencyContactController(new EmergencyContactDialog(view, true)).open();
+        }
+    }
+
+    class HospitalInfoListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            new HospitalInfoController(new HospitalInfoDialog(view, true)).open();
         }
     }
 
