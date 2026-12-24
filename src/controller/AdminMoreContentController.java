@@ -7,6 +7,7 @@ import view.AdminDashMoreCont;
 import view.AnnouncementDialog;
 import view.EmergencyContactDialog;
 import view.HospitalInfoDialog;
+import view.TermsPolicyDialog;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -32,9 +33,8 @@ public class AdminMoreContentController {
         this.view = view;
         view.addAnnouncementsListener(new AnnouncementsListener());
         view.addEmergencyListener(new EmergencyListener());
-        // these will open their own screens when the screens are ready
         view.addHospitalInfoListener(new HospitalInfoListener());
-        view.addTermsListener(new ComingSoonListener());
+        view.addTermsListener(new TermsListener());
         view.addLogoutListener(new LogoutListener());
         showTermsVersion();
     }
@@ -82,10 +82,11 @@ public class AdminMoreContentController {
         }
     }
 
-    class ComingSoonListener implements ActionListener {
+    class TermsListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
-            JOptionPane.showMessageDialog(view, "This page is coming soon.");
+            new TermsPolicyController(new TermsPolicyDialog(view, true)).open();
+            showTermsVersion();
         }
     }
 
