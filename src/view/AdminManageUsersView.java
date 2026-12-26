@@ -327,4 +327,27 @@ public class AdminManageUsersView extends javax.swing.JFrame {
     private javax.swing.JTable tblActivity;
     private javax.swing.JTable tblUsers;
     // End of variables declaration//GEN-END:variables
+    public void addUserSelectionListener(javax.swing.event.ListSelectionListener listener) {
+        tblUsers.getSelectionModel().addListSelectionListener(listener);
+    }
+
+    public void addSaveRoleListener(java.awt.event.ActionListener listener) {
+        btnSaveRole.addActionListener(listener);
+    }
+
+    public void addToggleStatusListener(java.awt.event.ActionListener listener) {
+        btnToggleStatus.addActionListener(listener);
+    }
+
+    public void addLogoutListener(java.awt.event.ActionListener listener) {
+        btnLogout.addActionListener(listener);
+    }
+
+    public javax.swing.JTable getUsersTable() { return tblUsers; }
+    public javax.swing.JTable getActivityTable() { return tblActivity; }
+    public javax.swing.JLabel getSelectedNameLabel() { return lblSelectedName; }
+    public javax.swing.JComboBox<String> getRoleBox() { return cmbRole; }
+    public javax.swing.JButton getToggleStatusButton() { return btnToggleStatus; }
+    public javax.swing.JLabel getAvatarLabel() { return lblAvatar; }
+    public javax.swing.JLabel getUserNameLabel() { return lblUserName; }
 }

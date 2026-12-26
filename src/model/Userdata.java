@@ -18,6 +18,7 @@ public class Userdata {
     private String gender;
     private String dateOfBirth; 
     private String role;
+    private String status;
         public Userdata() {
         this.role = "Patient";
     }
@@ -48,4 +49,7 @@ public class Userdata {
 
     public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
 }

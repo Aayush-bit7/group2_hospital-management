@@ -56,6 +56,9 @@ public class LoginController {
             if (user == null) {
                 JOptionPane.showMessageDialog(loginView, "Invalid email or password.",
                         "Login failed", JOptionPane.ERROR_MESSAGE);
+            } else if ("Blocked".equals(user.getStatus())) {
+                JOptionPane.showMessageDialog(loginView, "This account is blocked. Please contact the hospital.",
+                        "Login failed", JOptionPane.ERROR_MESSAGE);
             } else if (!user.getRole().equalsIgnoreCase(role)) {
                 JOptionPane.showMessageDialog(loginView, "This is not a " + role + " account.",
                         "Login failed", JOptionPane.ERROR_MESSAGE);

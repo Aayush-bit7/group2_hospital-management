@@ -57,6 +57,7 @@ public class UserDao {
                     user.setFullName(rs.getString("full_name"));
                     user.setEmail(rs.getString("email"));
                     user.setRole(rs.getString("role"));
+                    user.setStatus(rs.getString("status"));
                     return user;
                 }
             }
