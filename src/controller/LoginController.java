@@ -40,6 +40,7 @@ public class LoginController {
     }
 
     // Runs when the Login button is clicked
+     // Runs when the Login button is clicked
     class LoginListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
@@ -59,19 +60,23 @@ public class LoginController {
             } else if (!user.getRole().equalsIgnoreCase(role)) {
                 JOptionPane.showMessageDialog(loginView, "This is not a " + role + " account.",
                         "Login failed", JOptionPane.ERROR_MESSAGE);
-                      } else {
+            } else {
                 util.Session.login(user);
                 if (user.getRole().equalsIgnoreCase("Patient")) {
                     new BookAppointmentController(new view.BookAppointmentForm()).open();
                     close();
+                } else if (user.getRole().equalsIgnoreCase("Admin")) {
+                    new AdminController(new view.AdminForm()).open();
+                    close();
                 } else {
+                    // Doctor and Reception: no dashboard yet
                     JOptionPane.showMessageDialog(loginView,
                             "Welcome, " + user.getFullName() + " (" + user.getRole() + ")");
                 }
             }
         }
     }
-
+    
     // Runs when "Don't have an account? Register" is clicked
     class RegisterLinkListener extends MouseAdapter {
         @Override

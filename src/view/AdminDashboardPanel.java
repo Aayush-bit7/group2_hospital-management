@@ -174,4 +174,18 @@ public class AdminDashboardPanel extends javax.swing.JPanel {
     private javax.swing.JTable tblAppointments;
     private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
+    public void addSearchListener(javax.swing.event.DocumentListener l) {
+        txtSearch.getDocument().addDocumentListener(l);
+    }
+
+    public void addSearchFocusListener(java.awt.event.FocusListener l) {
+        txtSearch.addFocusListener(l);
+    }
+
+    public javax.swing.JTextField getSearchField() { return txtSearch; }
+    public javax.swing.JTable getTable() { return tblAppointments; }
+    public javax.swing.JLabel getPatientsValue() { return lblPatientsValue; }
+    public javax.swing.JLabel getDoctorsValue() { return lblDoctorsValue; }
+    public javax.swing.JLabel getAppointmentsValue() { return lblAppointmentsValue; }
+    public javax.swing.JLabel getPaymentsValue() { return lblPaymentsValue; }
 }

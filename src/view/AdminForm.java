@@ -32,7 +32,7 @@ public class AdminForm extends javax.swing.JFrame {
         lblLogo = new javax.swing.JLabel();
         lblNameMedicaHub = new javax.swing.JLabel();
         lblAvatar = new javax.swing.JLabel();
-        lblAdmin = new javax.swing.JLabel();
+        lblUserName = new javax.swing.JLabel();
         pnlSidebar = new javax.swing.JPanel();
         lblNavDashboard = new javax.swing.JLabel();
         lblNavAppointments = new javax.swing.JLabel();
@@ -66,8 +66,8 @@ public class AdminForm extends javax.swing.JFrame {
         lblAvatar.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         pnlTopBar.add(lblAvatar, new org.netbeans.lib.awtextra.AbsoluteConstraints(820, 16, 40, 40));
 
-        lblAdmin.setText("Admin");
-        pnlTopBar.add(lblAdmin, new org.netbeans.lib.awtextra.AbsoluteConstraints(872, 24, 130, 24));
+        lblUserName.setText("Admin");
+        pnlTopBar.add(lblUserName, new org.netbeans.lib.awtextra.AbsoluteConstraints(872, 24, 130, 24));
 
         getContentPane().add(pnlTopBar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1016, 72));
 
@@ -150,7 +150,6 @@ public class AdminForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel lblAdmin;
     private javax.swing.JLabel lblAvatar;
     private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblLogout;
@@ -161,9 +160,32 @@ public class AdminForm extends javax.swing.JFrame {
     private javax.swing.JLabel lblNavDoctors;
     private javax.swing.JLabel lblNavMedicines;
     private javax.swing.JLabel lblNavMore;
+    private javax.swing.JLabel lblUserName;
     private javax.swing.JPanel pnlContent;
     private view.AdminDashboardPanel pnlDashboard;
     private javax.swing.JPanel pnlSidebar;
     private javax.swing.JPanel pnlTopBar;
     // End of variables declaration//GEN-END:variables
+    public void addNavListener(java.awt.event.MouseListener l) {
+        for (javax.swing.JLabel nav : getNavLabels()) {
+            nav.addMouseListener(l);
+        }
+    }
+
+    public void addLogoutListener(java.awt.event.MouseListener l) {
+        lblLogout.addMouseListener(l);
+    }
+
+    public javax.swing.JLabel[] getNavLabels() {
+        return new javax.swing.JLabel[] {
+            lblNavDashboard, lblNavAppointments, lblNavDoctors,
+            lblNavMedicines, lblNavBilling, lblNavMore
+        };
+    }
+
+    public javax.swing.JLabel getDashboardNav() { return lblNavDashboard; }
+    public javax.swing.JPanel getContentPanel() { return pnlContent; }
+    public AdminDashboardPanel getDashboardPanel() { return pnlDashboard; }
+    public javax.swing.JLabel getAvatarLabel() { return lblAvatar; }
+    public javax.swing.JLabel getUserNameLabel() { return lblUserName; }
 }
