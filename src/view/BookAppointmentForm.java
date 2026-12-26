@@ -124,7 +124,7 @@ public class BookAppointmentForm extends javax.swing.JFrame {
         lblLogout.setText("Logout");
         pnlSidebar.add(lblLogout, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 580, 150, 30));
 
-        getContentPane().add(pnlSidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 72, 210, 647));
+        getContentPane().add(pnlSidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 69, 210, 650));
 
         pnlMain.setBackground(new java.awt.Color(244, 248, 249));
         pnlMain.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -250,7 +250,7 @@ public class BookAppointmentForm extends javax.swing.JFrame {
         dcDate.setDateFormatString("yyyy-MM-dd");
         pnlMain.add(dcDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 360, 300, 52));
 
-        getContentPane().add(pnlMain, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 72, 806, 647));
+        getContentPane().add(pnlMain, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 69, 806, 650));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
